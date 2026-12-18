@@ -264,6 +264,52 @@
       ]
     },
     {
+      "name": "pyseed",
+      "displayName": "pyseed",
+      "origin": "first-party",
+      "kind": "library",
+      "status": "ready",
+      "domains": [
+        "infra"
+      ],
+      "order": 15,
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "summary": "面向生产交付的 Python 工程模板：pyproject 单一配置入口、三平台 CLI 轮子、文档与安全门禁开箱即用。",
+      "description": "面向生产交付的 Python 工程模板：pyproject 单一配置入口、三平台 CLI 轮子、文档与安全门禁开箱即用。 由 pyproject.toml 的 [tool.pyseed] 统一驱动 Cython 范围编译、C/Cython/Fortran 扩展与 stub、SWIG 互操作和可选 GUI 打包；内置统一门禁、emoji 编排、semantic-release 与模板实例化 bootstrap。",
+      "highlights": [
+        "pyproject 单配置",
+        "Cython / C / SWIG",
+        "三平台 CI"
+      ],
+      "tags": [
+        "Python",
+        "工程模板",
+        "DevSecOps"
+      ],
+      "url": "docs/pyseed/",
+      "monogram": "P",
+      "color": "#2563EB",
+      "note": "",
+      "author": "zc0718",
+      "cover": "assets/covers/pyseed.webp",
+      "logo": "assets/logos/pyseed.png",
+      "badges": [
+        {
+          "preset": "author",
+          "value": "zc0718"
+        },
+        {
+          "preset": "version",
+          "value": "0.1.0"
+        },
+        {
+          "preset": "license",
+          "value": "Apache-2.0"
+        }
+      ]
+    },
+    {
       "name": "IE",
       "displayName": "IE",
       "origin": "first-party",
