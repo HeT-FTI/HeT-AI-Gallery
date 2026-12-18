@@ -31,3 +31,6 @@ repos:
 
   - name: foc
     url: git@github.com:HeT-FTI/foc.git
+
+  - name: pyseed
+    url: git@github.com:zc0718/pyseed.git
