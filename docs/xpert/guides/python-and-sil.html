@@ -1,0 +1,702 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8. What Python can do, and what it cannot &mdash; xpert 0.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=db4ced98" />
+
+  
+    <link rel="shortcut icon" href="../_static/ALL_xpert_logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a58bc63e"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sidebar.js?v=cd59f2f2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="9. What must hold to run on an MCU" href="mcu-and-zero-heap.html" />
+    <link rel="prev" title="7. Calling the same kernel from C and from C++" href="c-and-cpp-callers.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            xpert
+              <img src="../_static/ALL_xpert_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">1. Getting started: a first decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">2. Installing and consuming xpert</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">3. Architecture: observation, decision, feedback</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../framework/index.html">1. Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/core-abstractions.html">2. Core abstractions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/engines.html">3. Two engines: rule vs Bayesian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/vocabulary.html">4. Domain vocabulary and name bridging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/symbols.html">5. Symbols, units and frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/conventions.html">6. Conventions and error codes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/cost-model.html">7. What the zero-heap design costs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/fidelity.html">8. How much an example proves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/glossary.html">9. Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bayesian adaptation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/index.html">1. The Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/the-model.html">2. What a Bayesian model is here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/mathematics.html">3. The mathematics of a counted posterior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/learning-from-feedback.html">4. Learning from feedback: what one call changes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/adaptation-curves.html">5. What adaptation looks like over time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/simulated-behaviour.html">6. What the simulations show, and what they do not</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Domain examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/washing_machine.html">1. Washing machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dryer.html">2. Dryer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dishwasher.html">3. Dishwasher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/refrigerator.html">4. Refrigerator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/hvac_mode.html">5. Air conditioner</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/water_heater.html">6. Water heater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/irrigation.html">7. Irrigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ev_charging.html">8. EV charging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/maintenance.html">9. Maintenance decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/triage.html">10. Work-item triage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides by task</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">1. Guides by task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="choose-engine.html">2. Choosing an engine for this task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="write-a-rule-pack.html">3. Writing a rule pack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="load-a-bayes-model.html">4. Loading a Bayes model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="apply-feedback.html">5. Applying feedback</a></li>
+<li class="toctree-l1"><a class="reference internal" href="thresholds-and-safety.html">6. Thresholds and safety roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="c-and-cpp-callers.html">7. Calling the same kernel from C and from C++</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">8. What Python can do, and what it cannot</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#the-task">8.1. The task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-you-need">8.2. What you need</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#a-minimal-program">8.3. A minimal program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#where-the-numbers-come-from">8.4. Where the numbers come from</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-it-goes-wrong">8.5. How it goes wrong</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#evidence">8.6. Evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#figure">8.7. Figure</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="mcu-and-zero-heap.html">9. What must hold to run on an MCU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verify-a-pack.html">10. Proving a pack is correct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="add-a-domain.html">11. Adding a domain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="walkthrough.html">12. One load, step by step</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/core.html">Core types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/rule.html">Rule engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bayes.html">Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/pack.html">Domain packs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/platform.html">Platform primitives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api.html">C and Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/examples.html">Domain examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Evidence and limits</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/capabilities.html">1. What each capability owes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/boundaries.html">2. What the library does not do</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/usage.html">3. The claim ledger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/verification.html">4. What has run, and what has not</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/mcu-soc.html">5. MCU and SoC benchmark status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compliance/index.html">6. Compliance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development and provenance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development/index.html">1. Development and provenance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/reproducing.html">2. Reproducing the numbers on this site</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/sop.html">3. Changing a page safely</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xpert</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">8. </span>What Python can do, and what it cannot</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guides/python-and-sil.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="what-python-can-do-and-what-it-cannot">
+<h1><span class="section-number">8. </span>What Python can do, and what it cannot<a class="headerlink" href="#what-python-can-do-and-what-it-cannot" title="Link to this heading"></a></h1>
+<p>There is a pybind11 module in this repository, it is built by default, and it
+binds the C ABI rather than the C++ headers. This page answers what is on that
+surface, what one tick of a software-in-the-loop loop returns through it, and
+where the loop stops. It does not answer how to install the module — that is
+<a class="reference internal" href="../getting-started.html"><span class="doc">Getting started: a first decision</span></a> — and it does not claim the module is exercised by
+anything you can run from a clone.</p>
+<table class="page-card docutils align-default" id="id1">
+<caption><span class="caption-number">Table 8.1 </span><span class="caption-text">Page card</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><strong>Audience</strong></p></td>
+<td><p>an engineer driving a device model from a Python test harness</p></td>
+<td><p><strong>Question</strong></p></td>
+<td><p>which calls are on the module, and which field means what when it is
+negative?</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Before you start</strong></p></td>
+<td><p>a built package that ships <code class="docutils literal notranslate"><span class="pre">xpert_python</span></code>, and the garment vocabulary
+from <a class="reference internal" href="../examples/washing_machine.html"><span class="doc">Washing machine</span></a></p></td>
+<td><p><strong>After this page</strong></p></td>
+<td><p>you can read a <code class="docutils literal notranslate"><span class="pre">washing_evaluate</span></code> result without mistaking a sentinel
+for an answer</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Evidence</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rule-engine-zero-heap</span></code>, <code class="docutils literal notranslate"><span class="pre">f2-bayes-observation-discriminates</span></code></p></td>
+<td><p><strong>Out of range</strong></p></td>
+<td><p>running the module in CI; see the Evidence section for what that costs</p></td>
+</tr>
+</tbody>
+</table>
+<section id="the-task">
+<h2><span class="section-number">8.1. </span>The task<a class="headerlink" href="#the-task" title="Link to this heading"></a></h2>
+<p>A harness wants the device under test to answer like the device. The module
+gives it two things: <code class="docutils literal notranslate"><span class="pre">washing_evaluate</span></code>, which is the deterministic rule
+pipeline taking a dict of garments and handing back a dict of fields, and
+<code class="docutils literal notranslate"><span class="pre">BayesModel</span></code>, which is a handle over a <code class="docutils literal notranslate"><span class="pre">model.bin</span></code> file with <code class="docutils literal notranslate"><span class="pre">infer</span></code>,
+<code class="docutils literal notranslate"><span class="pre">adapt</span></code> and export/import for power-loss recovery. Around them sit
+<code class="docutils literal notranslate"><span class="pre">abi_version</span></code>, <code class="docutils literal notranslate"><span class="pre">version_string</span></code>, <code class="docutils literal notranslate"><span class="pre">err_str</span></code>, <code class="docutils literal notranslate"><span class="pre">rule_shape</span></code>,
+<code class="docutils literal notranslate"><span class="pre">rule_decide</span></code> and <code class="docutils literal notranslate"><span class="pre">bayes_uniform_model</span></code>.</p>
+<p>The loop is a tick: build a request, call, read the status, act, feed the
+observation back. The failure mode that matters is not an exception — it is a
+negative number that looks like data. Four of the result’s five numeric fields
+use a sentinel when nothing was recommended, and two of them use <em>different</em>
+sentinels. You are done with this page when you can tell, from the printed
+output, which ticks recommended something and which simply refused.</p>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 8.2 </span><span class="caption-text">The module, entry by entry</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 34.0%" />
+<col style="width: 36.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Signature</p></th>
+<th class="head"><p>What it is over</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">washing_evaluate</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dict</span> <span class="pre">→</span> <span class="pre">dict</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">xpert_washing_evaluate</span></code>, which wraps <code class="docutils literal notranslate"><span class="pre">WashingRulePack::evaluate</span></code>.
+Keys are hand-copied in both directions</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BayesModel</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">path</span></code> then <code class="docutils literal notranslate"><span class="pre">infer</span></code> / <code class="docutils literal notranslate"><span class="pre">distribution</span></code> / <code class="docutils literal notranslate"><span class="pre">adapt</span></code> /
+<code class="docutils literal notranslate"><span class="pre">export_state</span></code> / <code class="docutils literal notranslate"><span class="pre">import_state</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">xpert_bayes_*</span></code>. The model is loaded once and mutated in place</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rule_shape</span></code> / <code class="docutils literal notranslate"><span class="pre">rule_decide</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(pack,</span> <span class="pre">indices)</span> <span class="pre">→</span> <span class="pre">list</span> <span class="pre">/</span> <span class="pre">str</span></code></p></td>
+<td><p>the generic by-id door. <code class="docutils literal notranslate"><span class="pre">washing_machine</span></code> is not reachable through it</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bayes_uniform_model</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pack</span> <span class="pre">→</span> <span class="pre">bytes</span></code></p></td>
+<td><p>the uniform prior of an example domain, as <code class="docutils literal notranslate"><span class="pre">model.bin</span></code> bytes. Without it
+a Python caller could not build a model for those domains</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="what-you-need">
+<h2><span class="section-number">8.2. </span>What you need<a class="headerlink" href="#what-you-need" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 66.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Header or file</p></th>
+<th class="head"><p>What it is responsible for</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/examples/washing_machine/washing_api.h</span></code></p></td>
+<td><p>the flat request and result structs, and the comment that names every
+sentinel. This is the vocabulary the dict is a translation of</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/examples/washing_machine/types.hpp</span></code></p></td>
+<td><p>the enumerations the dict’s integer fields index: materials is a
+bitset, everything else is a position in one of these</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/api/xpert_api.h</span></code></p></td>
+<td><p>the by-id entry points, and <code class="docutils literal notranslate"><span class="pre">xpert_err_str</span></code>, which is the only error
+text a Python caller sees</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">api/python_bindings.cpp</span></code></p></td>
+<td><p>the binding itself. Not includable: it defines the module’s init
+function, so it is a translation unit like any other</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="a-minimal-program">
+<h2><span class="section-number">8.3. </span>A minimal program<a class="headerlink" href="#a-minimal-program" title="Link to this heading"></a></h2>
+<p>The program is C++, not Python, and that is the honest part of this page. No
+tracked program in this repository imports <code class="docutils literal notranslate"><span class="pre">xpert_python</span></code>; the module is
+built when a package is created and its consumer test is registered only if the
+built package happens to ship it
+(<code class="docutils literal notranslate"><span class="pre">test_package/CMakeLists.txt</span></code>). So what follows is the C++ call the binding
+makes, with the same copying on the way out — every number a Python caller can
+read, in the order it reads them.</p>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-number">Code 8.5 </span><span class="caption-text">docs/sphinx/examples/python_and_sil.cxx — six ticks through the call the binding wraps</span><a class="headerlink" href="#id3" title="Link to this code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="linenos">  1</span><span class="c1">// Six host-loop ticks through the C ABI the Python module is a thin wrapper over, printed</span>
+<span class="linenos">  2</span><span class="c1">// for the documentation.</span>
+<span class="linenos">  3</span><span class="c1">//</span>
+<span class="linenos">  4</span><span class="c1">// `docsexamples_gate.py` compares this program&#39;s stdout with `python_and_sil.expected` and</span>
+<span class="linenos">  5</span><span class="c1">// its `--csv` output with `python_and_sil.csv`.  Both files are generated from here.</span>
+<span class="linenos">  6</span><span class="c1">//</span>
+<span class="linenos">  7</span><span class="c1">// `xpert_python.washing_evaluate` does three things and nothing else (api/python_bindings.cpp):</span>
+<span class="linenos">  8</span><span class="c1">// it copies a Python dict into `xpert_washing_request_t`, it calls `xpert_washing_evaluate`,</span>
+<span class="linenos">  9</span><span class="c1">// and it copies `xpert_washing_result_t` back out key by key.  This program is the middle</span>
+<span class="linenos"> 10</span><span class="c1">// step plus the same copying on the way out, so every number below is a number a Python</span>
+<span class="linenos"> 11</span><span class="c1">// caller can read -- and every field the Python dict does not carry is visible as absent.</span>
+<span class="linenos"> 12</span><span class="c1">//</span>
+<span class="linenos"> 13</span><span class="c1">// The five fields do not all mean the same thing when they are negative: `temperature_c` is</span>
+<span class="linenos"> 14</span><span class="c1">// -2 for &quot;no recommendation&quot; and -1 for ambient water, and the other three are -1 for &quot;no</span>
+<span class="linenos"> 15</span><span class="c1">// recommendation&quot;.  A loop that tests `&lt; 0` cannot tell those apart, which is the point of</span>
+<span class="linenos"> 16</span><span class="c1">// the figure.</span>
+<span class="linenos"> 17</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstddef&gt;</span>
+<span class="linenos"> 18</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdint&gt;</span>
+<span class="linenos"> 19</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdio&gt;</span>
+<span class="linenos"> 20</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstring&gt;</span>
+<span class="linenos"> 21</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;limits&gt;</span>
+<span class="linenos"> 22</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+<span class="linenos"> 23</span>
+<span class="linenos"> 24</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;xpert/api/xpert_api.h&quot;</span>
+<span class="linenos"> 25</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;xpert/examples/washing_machine/types.hpp&quot;</span>
+<span class="linenos"> 26</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;xpert/examples/washing_machine/washing_api.h&quot;</span>
+<span class="linenos"> 27</span>
+<span class="linenos"> 28</span><span class="k">namespace</span><span class="w"> </span><span class="nn">wm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">xpert</span><span class="o">::</span><span class="nn">examples</span><span class="o">::</span><span class="nn">washing_machine</span><span class="p">;</span>
+<span class="linenos"> 29</span>
+<span class="linenos"> 30</span><span class="k">namespace</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 31</span>
+<span class="linenos"> 32</span><span class="c1">/// One tick of the host loop: the request, and the name the figure uses for it.</span>
+<span class="linenos"> 33</span><span class="k">struct</span><span class="w"> </span><span class="nc">Tick</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 34</span><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+<span class="linenos"> 35</span><span class="w">    </span><span class="n">xpert_washing_request_t</span><span class="w"> </span><span class="n">request</span><span class="p">;</span>
+<span class="linenos"> 36</span><span class="p">};</span>
+<span class="linenos"> 37</span>
+<span class="linenos"> 38</span><span class="c1">/// A garment as the Python dict spells it: `materials` is a bitset, every other care field</span>
+<span class="linenos"> 39</span><span class="c1">/// is an index into the pack&#39;s own enum.  `dry_weight_g` is NaN for &quot;not weighed&quot;.</span>
+<span class="linenos"> 40</span><span class="n">xpert_washing_item_t</span><span class="w"> </span><span class="nf">item</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">materials</span><span class="p">,</span><span class="w"> </span><span class="n">wm</span><span class="o">::</span><span class="n">GarmentCategory</span><span class="w"> </span><span class="n">category</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">grams</span><span class="p">,</span>
+<span class="linenos"> 41</span><span class="w">                          </span><span class="n">wm</span><span class="o">::</span><span class="n">SoilLevel</span><span class="w"> </span><span class="n">soil</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 42</span><span class="w">    </span><span class="n">xpert_washing_item_t</span><span class="w"> </span><span class="n">it</span><span class="p">{};</span>
+<span class="linenos"> 43</span><span class="w">    </span><span class="n">it</span><span class="p">.</span><span class="n">materials</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">materials</span><span class="p">;</span>
+<span class="linenos"> 44</span><span class="w">    </span><span class="n">it</span><span class="p">.</span><span class="n">category</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">int32_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">category</span><span class="p">);</span>
+<span class="linenos"> 45</span><span class="w">    </span><span class="n">it</span><span class="p">.</span><span class="n">dry_weight_g</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">grams</span><span class="p">;</span>
+<span class="linenos"> 46</span><span class="w">    </span><span class="n">it</span><span class="p">.</span><span class="n">soil_level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">int32_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">soil</span><span class="p">);</span>
+<span class="linenos"> 47</span><span class="w">    </span><span class="n">it</span><span class="p">.</span><span class="n">lint_giver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">int32_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">wm</span><span class="o">::</span><span class="n">TriState</span><span class="o">::</span><span class="n">No</span><span class="p">);</span>
+<span class="linenos"> 48</span><span class="w">    </span><span class="n">it</span><span class="p">.</span><span class="n">lint_taker</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">int32_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">wm</span><span class="o">::</span><span class="n">TriState</span><span class="o">::</span><span class="n">No</span><span class="p">);</span>
+<span class="linenos"> 49</span><span class="w">    </span><span class="n">it</span><span class="p">.</span><span class="n">constructions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wm</span><span class="o">::</span><span class="n">kOrdinary</span><span class="p">;</span>
+<span class="linenos"> 50</span><span class="w">    </span><span class="n">it</span><span class="p">.</span><span class="n">bulk_or_fill</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">int32_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">wm</span><span class="o">::</span><span class="n">BulkOrFill</span><span class="o">::</span><span class="n">None</span><span class="p">);</span>
+<span class="linenos"> 51</span><span class="w">    </span><span class="n">it</span><span class="p">.</span><span class="n">special_finish</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos"> 52</span><span class="w">    </span><span class="n">it</span><span class="p">.</span><span class="n">stain_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wm</span><span class="o">::</span><span class="n">kNoVisibleStain</span><span class="p">;</span>
+<span class="linenos"> 53</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">it</span><span class="p">;</span>
+<span class="linenos"> 54</span><span class="p">}</span>
+<span class="linenos"> 55</span>
+<span class="linenos"> 56</span><span class="n">Tick</span><span class="w"> </span><span class="nf">tick</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">wm</span><span class="o">::</span><span class="n">ColorStrategy</span><span class="w"> </span><span class="n">strategy</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">color_group</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 57</span><span class="w">    </span><span class="n">Tick</span><span class="w"> </span><span class="n">t</span><span class="p">{};</span>
+<span class="linenos"> 58</span><span class="w">    </span><span class="n">t</span><span class="p">.</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+<span class="linenos"> 59</span><span class="w">    </span><span class="n">t</span><span class="p">.</span><span class="n">request</span><span class="p">.</span><span class="n">color_strategy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">int32_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">strategy</span><span class="p">);</span>
+<span class="linenos"> 60</span><span class="w">    </span><span class="n">t</span><span class="p">.</span><span class="n">request</span><span class="p">.</span><span class="n">color_group</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">color_group</span><span class="p">;</span>
+<span class="linenos"> 61</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
+<span class="linenos"> 62</span><span class="p">}</span>
+<span class="linenos"> 63</span>
+<span class="linenos"> 64</span><span class="c1">/// `-2` and `-1` are two different absences; the figure has three classes, not two.</span>
+<span class="linenos"> 65</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="nf">temperature_class</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">int32_t</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 66</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">-2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 67</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;sentinel&quot;</span><span class="p">;</span>
+<span class="linenos"> 68</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos"> 69</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">-1</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot;ambient&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p">;</span>
+<span class="linenos"> 70</span><span class="p">}</span>
+<span class="linenos"> 71</span>
+<span class="linenos"> 72</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="nf">sentinel_class</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">int32_t</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">-1</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot;sentinel&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="linenos"> 73</span>
+<span class="linenos"> 74</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="nf">status_name</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">int32_t</span><span class="w"> </span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 75</span><span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 76</span><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="mi">0</span><span class="p">:</span>
+<span class="linenos"> 77</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;recommendable&quot;</span><span class="p">;</span>
+<span class="linenos"> 78</span><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span>
+<span class="linenos"> 79</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;suggest split&quot;</span><span class="p">;</span>
+<span class="linenos"> 80</span><span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="mi">2</span><span class="p">:</span>
+<span class="linenos"> 81</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;reload and reweigh&quot;</span><span class="p">;</span>
+<span class="linenos"> 82</span><span class="w">    </span><span class="k">default</span><span class="o">:</span>
+<span class="linenos"> 83</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;retry input&quot;</span><span class="p">;</span>
+<span class="linenos"> 84</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos"> 85</span><span class="p">}</span>
+<span class="linenos"> 86</span>
+<span class="linenos"> 87</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="nf">or_null</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">nullptr</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot;null&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">s</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="linenos"> 88</span>
+<span class="linenos"> 89</span><span class="kt">int</span><span class="w"> </span><span class="nf">emit_csv</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Tick</span><span class="o">*</span><span class="w"> </span><span class="n">ticks</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">count</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 90</span><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">fields</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;temperature&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;spin&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;duration&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;rinse&quot;</span><span class="p">};</span>
+<span class="linenos"> 91</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;# xpert decision table v1</span><span class="se">\n</span><span class="s"># domain=washing_machine</span><span class="se">\n</span><span class="s"># dims=tick:%zu,field:%zu</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="p">,</span>
+<span class="linenos"> 92</span><span class="w">           </span><span class="k">sizeof</span><span class="p">(</span><span class="n">fields</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">fields</span><span class="p">[</span><span class="mi">0</span><span class="p">]));</span>
+<span class="linenos"> 93</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;# values=tick:&quot;</span><span class="p">);</span>
+<span class="linenos"> 94</span><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">count</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 95</span><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%s%s&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">&quot;|&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">ticks</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">name</span><span class="p">);</span>
+<span class="linenos"> 96</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos"> 97</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;</span><span class="se">\n</span><span class="s"># values=field:temperature|spin|duration|rinse</span><span class="se">\n</span><span class="s"># labels=value|ambient|sentinel</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="linenos"> 98</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;case,d0,d1,label</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="linenos"> 99</span><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">count</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">100</span><span class="w">        </span><span class="n">xpert_washing_result_t</span><span class="w"> </span><span class="n">out</span><span class="p">{};</span>
+<span class="linenos">101</span><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">xpert_washing_evaluate</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ticks</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">XPERT_OK</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">102</span><span class="w">            </span><span class="k">continue</span><span class="p">;</span>
+<span class="linenos">103</span><span class="w">        </span><span class="p">}</span>
+<span class="linenos">104</span><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%zu,%zu,0,%s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">temperature_class</span><span class="p">(</span><span class="n">out</span><span class="p">.</span><span class="n">temperature_c</span><span class="p">));</span>
+<span class="linenos">105</span><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%zu,%zu,1,%s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">sentinel_class</span><span class="p">(</span><span class="n">out</span><span class="p">.</span><span class="n">spin_rpm</span><span class="p">));</span>
+<span class="linenos">106</span><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%zu,%zu,2,%s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">sentinel_class</span><span class="p">(</span><span class="n">out</span><span class="p">.</span><span class="n">wash_duration_min</span><span class="p">));</span>
+<span class="linenos">107</span><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%zu,%zu,3,%s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">sentinel_class</span><span class="p">(</span><span class="n">out</span><span class="p">.</span><span class="n">rinse_count</span><span class="p">));</span>
+<span class="linenos">108</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos">109</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">110</span><span class="p">}</span>
+<span class="linenos">111</span>
+<span class="linenos">112</span><span class="p">}</span><span class="w"> </span><span class="c1">// namespace</span>
+<span class="linenos">113</span>
+<span class="linenos">114</span><span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="o">**</span><span class="w"> </span><span class="n">argv</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">115</span><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">missing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;::</span><span class="n">quiet_NaN</span><span class="p">();</span>
+<span class="linenos">116</span>
+<span class="linenos">117</span><span class="w">    </span><span class="c1">// Six ticks: two that recommend, and four that refuse in four different ways.  The</span>
+<span class="linenos">118</span><span class="w">    </span><span class="c1">// refusals are the interesting half -- a Python caller sees them as `status`, not as an</span>
+<span class="linenos">119</span><span class="w">    </span><span class="c1">// exception, because `XPERT_OK` is the only code the wrapper turns into a raise.</span>
+<span class="linenos">120</span><span class="w">    </span><span class="n">Tick</span><span class="w"> </span><span class="n">ticks</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">121</span><span class="w">        </span><span class="n">tick</span><span class="p">(</span><span class="s">&quot;empty&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">wm</span><span class="o">::</span><span class="n">ColorStrategy</span><span class="o">::</span><span class="n">Mixed</span><span class="p">,</span><span class="w"> </span><span class="mi">-1</span><span class="p">),</span>
+<span class="linenos">122</span><span class="w">        </span><span class="n">tick</span><span class="p">(</span><span class="s">&quot;cotton&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">wm</span><span class="o">::</span><span class="n">ColorStrategy</span><span class="o">::</span><span class="n">Mixed</span><span class="p">,</span><span class="w"> </span><span class="mi">-1</span><span class="p">),</span>
+<span class="linenos">123</span><span class="w">        </span><span class="n">tick</span><span class="p">(</span><span class="s">&quot;nan_weight&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">wm</span><span class="o">::</span><span class="n">ColorStrategy</span><span class="o">::</span><span class="n">Mixed</span><span class="p">,</span><span class="w"> </span><span class="mi">-1</span><span class="p">),</span>
+<span class="linenos">124</span><span class="w">        </span><span class="n">tick</span><span class="p">(</span><span class="s">&quot;overload&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">wm</span><span class="o">::</span><span class="n">ColorStrategy</span><span class="o">::</span><span class="n">Mixed</span><span class="p">,</span><span class="w"> </span><span class="mi">-1</span><span class="p">),</span>
+<span class="linenos">125</span><span class="w">        </span><span class="n">tick</span><span class="p">(</span><span class="s">&quot;split&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">wm</span><span class="o">::</span><span class="n">ColorStrategy</span><span class="o">::</span><span class="n">Mixed</span><span class="p">,</span><span class="w"> </span><span class="mi">-1</span><span class="p">),</span>
+<span class="linenos">126</span><span class="w">        </span><span class="n">tick</span><span class="p">(</span><span class="s">&quot;denim&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">wm</span><span class="o">::</span><span class="n">ColorStrategy</span><span class="o">::</span><span class="n">Separate</span><span class="p">,</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="n">wm</span><span class="o">::</span><span class="n">ColorGroup</span><span class="o">::</span><span class="n">Dark</span><span class="p">)),</span>
+<span class="linenos">127</span><span class="w">    </span><span class="p">};</span>
+<span class="linenos">128</span><span class="w">    </span><span class="n">ticks</span><span class="p">[</span><span class="mi">1</span><span class="p">].</span><span class="n">request</span><span class="p">.</span><span class="n">item_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="linenos">129</span><span class="w">    </span><span class="n">ticks</span><span class="p">[</span><span class="mi">1</span><span class="p">].</span><span class="n">request</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">item</span><span class="p">(</span><span class="n">wm</span><span class="o">::</span><span class="n">kCotton</span><span class="p">,</span><span class="w"> </span><span class="n">wm</span><span class="o">::</span><span class="n">GarmentCategory</span><span class="o">::</span><span class="n">Top</span><span class="p">,</span><span class="w"> </span><span class="mf">1000.0f</span><span class="p">,</span><span class="w"> </span><span class="n">wm</span><span class="o">::</span><span class="n">SoilLevel</span><span class="o">::</span><span class="n">Light</span><span class="p">);</span>
+<span class="linenos">130</span><span class="w">    </span><span class="n">ticks</span><span class="p">[</span><span class="mi">2</span><span class="p">].</span><span class="n">request</span><span class="p">.</span><span class="n">item_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="linenos">131</span><span class="w">    </span><span class="n">ticks</span><span class="p">[</span><span class="mi">2</span><span class="p">].</span><span class="n">request</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">item</span><span class="p">(</span><span class="n">wm</span><span class="o">::</span><span class="n">kCotton</span><span class="p">,</span><span class="w"> </span><span class="n">wm</span><span class="o">::</span><span class="n">GarmentCategory</span><span class="o">::</span><span class="n">Top</span><span class="p">,</span><span class="w"> </span><span class="n">missing</span><span class="p">,</span><span class="w"> </span><span class="n">wm</span><span class="o">::</span><span class="n">SoilLevel</span><span class="o">::</span><span class="n">Light</span><span class="p">);</span>
+<span class="linenos">132</span><span class="w">    </span><span class="n">ticks</span><span class="p">[</span><span class="mi">3</span><span class="p">].</span><span class="n">request</span><span class="p">.</span><span class="n">item_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="linenos">133</span><span class="w">    </span><span class="n">ticks</span><span class="p">[</span><span class="mi">3</span><span class="p">].</span><span class="n">request</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">item</span><span class="p">(</span><span class="n">wm</span><span class="o">::</span><span class="n">kCotton</span><span class="p">,</span><span class="w"> </span><span class="n">wm</span><span class="o">::</span><span class="n">GarmentCategory</span><span class="o">::</span><span class="n">Top</span><span class="p">,</span><span class="w"> </span><span class="mf">5000.0f</span><span class="p">,</span><span class="w"> </span><span class="n">wm</span><span class="o">::</span><span class="n">SoilLevel</span><span class="o">::</span><span class="n">Medium</span><span class="p">);</span>
+<span class="linenos">134</span><span class="w">    </span><span class="n">ticks</span><span class="p">[</span><span class="mi">3</span><span class="p">].</span><span class="n">request</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">item</span><span class="p">(</span><span class="n">wm</span><span class="o">::</span><span class="n">kCotton</span><span class="p">,</span><span class="w"> </span><span class="n">wm</span><span class="o">::</span><span class="n">GarmentCategory</span><span class="o">::</span><span class="n">Top</span><span class="p">,</span><span class="w"> </span><span class="mf">5000.0f</span><span class="p">,</span><span class="w"> </span><span class="n">wm</span><span class="o">::</span><span class="n">SoilLevel</span><span class="o">::</span><span class="n">Medium</span><span class="p">);</span>
+<span class="linenos">135</span><span class="w">    </span><span class="n">ticks</span><span class="p">[</span><span class="mi">4</span><span class="p">].</span><span class="n">request</span><span class="p">.</span><span class="n">item_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="linenos">136</span><span class="w">    </span><span class="n">ticks</span><span class="p">[</span><span class="mi">4</span><span class="p">].</span><span class="n">request</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">item</span><span class="p">(</span><span class="n">wm</span><span class="o">::</span><span class="n">kCotton</span><span class="p">,</span><span class="w"> </span><span class="n">wm</span><span class="o">::</span><span class="n">GarmentCategory</span><span class="o">::</span><span class="n">Top</span><span class="p">,</span><span class="w"> </span><span class="mf">1000.0f</span><span class="p">,</span><span class="w"> </span><span class="n">wm</span><span class="o">::</span><span class="n">SoilLevel</span><span class="o">::</span><span class="n">Light</span><span class="p">);</span>
+<span class="linenos">137</span><span class="w">    </span><span class="n">ticks</span><span class="p">[</span><span class="mi">4</span><span class="p">].</span><span class="n">request</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">item</span><span class="p">(</span><span class="n">wm</span><span class="o">::</span><span class="n">kCotton</span><span class="p">,</span><span class="w"> </span><span class="n">wm</span><span class="o">::</span><span class="n">GarmentCategory</span><span class="o">::</span><span class="n">Top</span><span class="p">,</span><span class="w"> </span><span class="mf">1000.0f</span><span class="p">,</span><span class="w"> </span><span class="n">wm</span><span class="o">::</span><span class="n">SoilLevel</span><span class="o">::</span><span class="n">Heavy</span><span class="p">);</span>
+<span class="linenos">138</span><span class="w">    </span><span class="n">ticks</span><span class="p">[</span><span class="mi">5</span><span class="p">].</span><span class="n">request</span><span class="p">.</span><span class="n">item_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="linenos">139</span><span class="w">    </span><span class="n">ticks</span><span class="p">[</span><span class="mi">5</span><span class="p">].</span><span class="n">request</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">item</span><span class="p">(</span><span class="n">wm</span><span class="o">::</span><span class="n">kCotton</span><span class="p">,</span><span class="w"> </span><span class="n">wm</span><span class="o">::</span><span class="n">GarmentCategory</span><span class="o">::</span><span class="n">Denim</span><span class="p">,</span><span class="w"> </span><span class="mf">1000.0f</span><span class="p">,</span><span class="w"> </span><span class="n">wm</span><span class="o">::</span><span class="n">SoilLevel</span><span class="o">::</span><span class="n">Light</span><span class="p">);</span>
+<span class="linenos">140</span>
+<span class="linenos">141</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">argc</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">strcmp</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="s">&quot;--csv&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">142</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">emit_csv</span><span class="p">(</span><span class="n">ticks</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">);</span>
+<span class="linenos">143</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos">144</span>
+<span class="linenos">145</span><span class="w">    </span><span class="c1">// The three scalar bindings, and the one that returns bytes instead of a struct.</span>
+<span class="linenos">146</span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">needed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">147</span><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">xpert_err_t</span><span class="w"> </span><span class="n">exported</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xpert_bayes_uniform_export</span><span class="p">(</span><span class="s">&quot;triage_bayes&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">nullptr</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">needed</span><span class="p">);</span>
+<span class="linenos">148</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;abi_version()=%u  version_string()=%s  err_str(31)=%s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">xpert_abi_version</span><span class="p">(),</span><span class="w"> </span><span class="n">xpert_version_string</span><span class="p">(),</span>
+<span class="linenos">149</span><span class="w">           </span><span class="n">xpert_err_str</span><span class="p">(</span><span class="n">XPERT_ERR_FEEDBACK_RANGE</span><span class="p">));</span>
+<span class="linenos">150</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;bayes_uniform_model(</span><span class="se">\&quot;</span><span class="s">triage_bayes</span><span class="se">\&quot;</span><span class="s">) -&gt; %s, %u bytes</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">xpert_err_str</span><span class="p">(</span><span class="n">exported</span><span class="p">),</span><span class="w"> </span><span class="n">needed</span><span class="p">);</span>
+<span class="linenos">151</span>
+<span class="linenos">152</span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">recommended</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">153</span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">sentinel_fields</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">154</span><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">155</span><span class="w">        </span><span class="n">xpert_washing_result_t</span><span class="w"> </span><span class="n">out</span><span class="p">{};</span>
+<span class="linenos">156</span><span class="w">        </span><span class="c1">// The return is `int32_t`, not `xpert_err_t`: it shares the 0-3 range with</span>
+<span class="linenos">157</span><span class="w">        </span><span class="c1">// `out.status`, so this program prints both and trusts only the second.</span>
+<span class="linenos">158</span><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">int32_t</span><span class="w"> </span><span class="n">err</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xpert_washing_evaluate</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ticks</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">out</span><span class="p">);</span>
+<span class="linenos">159</span><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;</span><span class="se">\n</span><span class="s">tick %zu  %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">ticks</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">name</span><span class="p">);</span>
+<span class="linenos">160</span><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  xpert_washing_evaluate -&gt; %d (%s)</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">err</span><span class="p">,</span><span class="w"> </span><span class="n">xpert_err_str</span><span class="p">(</span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">xpert_err_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">err</span><span class="p">)));</span>
+<span class="linenos">161</span><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  status=%d (%s)  program=%d  program_name=%s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">out</span><span class="p">.</span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">status_name</span><span class="p">(</span><span class="n">out</span><span class="p">.</span><span class="n">status</span><span class="p">),</span><span class="w"> </span><span class="n">out</span><span class="p">.</span><span class="n">program</span><span class="p">,</span>
+<span class="linenos">162</span><span class="w">               </span><span class="n">or_null</span><span class="p">(</span><span class="n">out</span><span class="p">.</span><span class="n">program_name</span><span class="p">));</span>
+<span class="linenos">163</span><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  temperature_c=%d  spin_rpm=%d  wash_duration_min=%d  rinse_count=%d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">out</span><span class="p">.</span><span class="n">temperature_c</span><span class="p">,</span>
+<span class="linenos">164</span><span class="w">               </span><span class="n">out</span><span class="p">.</span><span class="n">spin_rpm</span><span class="p">,</span><span class="w"> </span><span class="n">out</span><span class="p">.</span><span class="n">wash_duration_min</span><span class="p">,</span><span class="w"> </span><span class="n">out</span><span class="p">.</span><span class="n">rinse_count</span><span class="p">);</span>
+<span class="linenos">165</span><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  retry_prompt=%s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">or_null</span><span class="p">(</span><span class="n">out</span><span class="p">.</span><span class="n">retry_prompt</span><span class="p">));</span>
+<span class="linenos">166</span><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  reload_prompt=%s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">or_null</span><span class="p">(</span><span class="n">out</span><span class="p">.</span><span class="n">reload_prompt</span><span class="p">));</span>
+<span class="linenos">167</span><span class="w">        </span><span class="n">recommended</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">out</span><span class="p">.</span><span class="n">status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">168</span><span class="w">        </span><span class="n">sentinel_fields</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">out</span><span class="p">.</span><span class="n">spin_rpm</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">-1</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">169</span><span class="w">        </span><span class="n">sentinel_fields</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">out</span><span class="p">.</span><span class="n">wash_duration_min</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">-1</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">170</span><span class="w">        </span><span class="n">sentinel_fields</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">out</span><span class="p">.</span><span class="n">rinse_count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">-1</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">171</span><span class="w">        </span><span class="n">sentinel_fields</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">out</span><span class="p">.</span><span class="n">temperature_c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">-2</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">172</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos">173</span>
+<span class="linenos">174</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;</span><span class="se">\n</span><span class="s">recommendable ticks: %zu/%d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">recommended</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">);</span>
+<span class="linenos">175</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;sentinel fields: %zu/%d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">sentinel_fields</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span>
+<span class="linenos">176</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;program_name is never null: </span><span class="se">\&quot;</span><span class="s">%s</span><span class="se">\&quot;</span><span class="s"> is the placeholder, not an empty string</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+<span class="linenos">177</span><span class="w">           </span><span class="s">&quot;未推荐&quot;</span><span class="p">);</span>
+<span class="linenos">178</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">179</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>Six ticks, and two of them recommend something:</p>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-number">Code 8.6 </span><span class="caption-text">docs/sphinx/examples/python_and_sil.expected — four refusals, two recommendations, and 16 sentinel fields</span><a class="headerlink" href="#id4" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>abi_version()=100  version_string()=0.1.1  err_str(31)=feedback out of range
+bayes_uniform_model(&quot;triage_bayes&quot;) -&gt; ok, 1230 bytes
+
+tick 1  empty
+  xpert_washing_evaluate -&gt; 0 (ok)
+  status=3 (retry input)  program=0  program_name=未推荐
+  temperature_c=-2  spin_rpm=-1  wash_duration_min=-1  rinse_count=-1
+  retry_prompt=请至少添加一件衣物后再提交。
+  reload_prompt=null
+
+tick 2  cotton
+  xpert_washing_evaluate -&gt; 0 (ok)
+  status=0 (recommendable)  program=1  program_name=日常洗
+  temperature_c=30  spin_rpm=1000  wash_duration_min=51  rinse_count=2
+  retry_prompt=null
+  reload_prompt=null
+
+tick 3  nan_weight
+  xpert_washing_evaluate -&gt; 0 (ok)
+  status=3 (retry input)  program=0  program_name=未推荐
+  temperature_c=-2  spin_rpm=-1  wash_duration_min=-1  rinse_count=-1
+  retry_prompt=衣物重量读取失败，请重新放置衣物后再提交。
+  reload_prompt=null
+
+tick 4  overload
+  xpert_washing_evaluate -&gt; 0 (ok)
+  status=2 (reload and reweigh)  program=0  program_name=未推荐
+  temperature_c=-2  spin_rpm=-1  wash_duration_min=-1  rinse_count=-1
+  retry_prompt=null
+  reload_prompt=总干重超过9kg上限，请取出部分衣物后重新放入；系统将重新读取每件衣物重量并重新判断总干重
+
+tick 5  split
+  xpert_washing_evaluate -&gt; 0 (ok)
+  status=1 (suggest split)  program=0  program_name=未推荐
+  temperature_c=-2  spin_rpm=-1  wash_duration_min=-1  rinse_count=-1
+  retry_prompt=null
+  reload_prompt=null
+
+tick 6  denim
+  xpert_washing_evaluate -&gt; 0 (ok)
+  status=0 (recommendable)  program=4  program_name=深色牛仔洗
+  temperature_c=-1  spin_rpm=800  wash_duration_min=50  rinse_count=2
+  retry_prompt=null
+  reload_prompt=null
+
+recommendable ticks: 2/6
+sentinel fields: 16/24
+program_name is never null: &quot;未推荐&quot; is the placeholder, not an empty string
+</pre></div>
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">xpert_washing_evaluate</span> <span class="pre">-&gt;</span> <span class="pre">0</span> <span class="pre">(ok)</span></code> line is the trap written out: the
+return code is <code class="docutils literal notranslate"><span class="pre">ok</span></code> for all six ticks, because a refusal is not an error.
+<code class="docutils literal notranslate"><span class="pre">status</span></code> is where the answer is, and it is the only field that is
+unambiguous.</p>
+</section>
+<section id="where-the-numbers-come-from">
+<h2><span class="section-number">8.4. </span>Where the numbers come from<a class="headerlink" href="#where-the-numbers-come-from" title="Link to this heading"></a></h2>
+<p>The five numeric fields come from <code class="docutils literal notranslate"><span class="pre">program_entry()</span></code> in
+<code class="docutils literal notranslate"><span class="pre">include/xpert/examples/washing_machine/rule_pack.hpp</span></code> — the frozen program
+catalogue — and from <code class="docutils literal notranslate"><span class="pre">resolve_program()</span></code>, which overwrites the duration and
+the spin for the daily and heavy programmes by load tier. <code class="docutils literal notranslate"><span class="pre">temperature_c=30</span></code>
+for the cotton tick is <code class="docutils literal notranslate"><span class="pre">kTemp30</span></code> in that catalogue, and the <code class="docutils literal notranslate"><span class="pre">51</span></code> minutes is
+<code class="docutils literal notranslate"><span class="pre">resolve_program</span></code>’s <code class="docutils literal notranslate"><span class="pre">kMin25</span> <span class="pre">+</span> <span class="pre">10</span> <span class="pre">+</span> <span class="pre">5</span> <span class="pre">+</span> <span class="pre">11</span></code> for a low-tier daily wash, not
+the catalogue’s 58.</p>
+<p>The sentinels are chosen in <code class="docutils literal notranslate"><span class="pre">src/api/bridge.cpp</span></code> when the typed result is
+copied into the C struct: <code class="docutils literal notranslate"><span class="pre">has_temperature</span></code> false becomes <code class="docutils literal notranslate"><span class="pre">-2</span></code>, while the
+other three use <code class="docutils literal notranslate"><span class="pre">-1</span></code>; and an ambient-water programme reports <code class="docutils literal notranslate"><span class="pre">-1</span></code> for
+temperature. Two absences and one real value share the sign bit, which is why
+the figure has three classes rather than two.</p>
+<p><code class="docutils literal notranslate"><span class="pre">program_name</span></code> is never null. The bridge substitutes <code class="docutils literal notranslate"><span class="pre">未推荐</span></code> when the typed
+name is empty, so a caller cannot test for “no programme” by testing the
+string; <code class="docutils literal notranslate"><span class="pre">program</span> <span class="pre">==</span> <span class="pre">0</span></code> is the only signal, and <code class="docutils literal notranslate"><span class="pre">ProgramId::None</span></code> is 0 by
+declaration position.</p>
+</section>
+<section id="how-it-goes-wrong">
+<h2><span class="section-number">8.5. </span>How it goes wrong<a class="headerlink" href="#how-it-goes-wrong" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 36.0%" />
+<col style="width: 38.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Symptom</p></th>
+<th class="head"><p>Cause</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code> is read as a low temperature</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">temperature_c</span></code> is <code class="docutils literal notranslate"><span class="pre">-1</span></code> for ambient water and <code class="docutils literal notranslate"><span class="pre">-2</span></code> for “no
+recommendation”, while spin, duration and rinse use <code class="docutils literal notranslate"><span class="pre">-1</span></code> for “no
+recommendation”</p></td>
+<td><p>branch on <code class="docutils literal notranslate"><span class="pre">status</span></code> first and on <code class="docutils literal notranslate"><span class="pre">temperature_c</span> <span class="pre">==</span> <span class="pre">-1</span></code> only inside the
+recommendable case. The figure’s <code class="docutils literal notranslate"><span class="pre">ambient</span></code> column is one cell, the
+denim tick</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">not</span> <span class="pre">out[&quot;program_name&quot;]</span></code> never fires</p></td>
+<td><p>an empty name is replaced with a placeholder, so the key is always a
+non-empty string</p></td>
+<td><p>test <code class="docutils literal notranslate"><span class="pre">out[&quot;program&quot;]</span> <span class="pre">==</span> <span class="pre">0</span></code>. The placeholder is a message, not a
+signal</p></td>
+</tr>
+<tr class="row-even"><td><p>adding a field to the result does not reach Python</p></td>
+<td><p>the dict is built key by key in <code class="docutils literal notranslate"><span class="pre">api/python_bindings.cpp</span></code>, so a new
+member of <code class="docutils literal notranslate"><span class="pre">xpert_washing_result_t</span></code> is invisible until someone edits
+the binding</p></td>
+<td><p>count the keys the binding sets against the struct’s members. Nothing
+compares them</p></td>
+</tr>
+<tr class="row-odd"><td><p>a missing request key raises <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> instead of returning a refusal</p></td>
+<td><p>the binding reads <code class="docutils literal notranslate"><span class="pre">it[&quot;materials&quot;]</span></code> and friends directly, so an
+omitted key is an exception on the Python side and never reaches the
+engine</p></td>
+<td><p>send a complete dict. <code class="docutils literal notranslate"><span class="pre">status</span></code> covers malformed values; the binding
+covers missing keys, and only by throwing</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="evidence">
+<h2><span class="section-number">8.6. </span>Evidence<a class="headerlink" href="#evidence" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">rule-engine-zero-heap</span></code> covers the engine that <code class="docutils literal notranslate"><span class="pre">washing_evaluate</span></code> reaches:
+one fixed buffer, no allocation on any path. <code class="docutils literal notranslate"><span class="pre">f2-bayes-observation-discriminates</span></code>
+covers the Bayesian half’s conditioning dimensions, which is what makes
+<code class="docutils literal notranslate"><span class="pre">bayes_uniform_model</span></code> worth shipping.</p>
+<p>This page does not claim that <code class="docutils literal notranslate"><span class="pre">xpert_python</span></code> is tested by CI. It is built
+only when a package is created with <code class="docutils literal notranslate"><span class="pre">enable_python_bindings</span></code> and a host
+toolchain, the consumer test is added only if the built package ships the
+module, and no workflow asserts that it did — a skipped consumer prints a
+status line and the run stays green. It does not claim the dict keys are
+generated from the structs, and it does not claim any Python code in this
+repository was executed to produce the transcript above: the program is C++,
+and it is compiled and diffed by the same gate as every other example.</p>
+</section>
+<section id="figure">
+<h2><span class="section-number">8.7. </span>Figure<a class="headerlink" href="#figure" title="Link to this heading"></a></h2>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="../_images/OUT_python_and_sil_decision.png"><img alt="four result fields across six ticks, coloured by whether the field carries a value, an ambient marker or a sentinel" src="../_images/OUT_python_and_sil_decision.png" width="900" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 8.2 </span><span class="caption-text">One column per tick, one row per result field, coloured by which kind of
+number the field holds. Two columns carry values and four are entirely
+sentinel; the denim column is the only one where temperature is <code class="docutils literal notranslate"><span class="pre">ambient</span></code>
+rather than a degree count. <strong>It does not show a probability or a
+confidence, and a cell carrying a value is not a good outcome.</strong> The cotton
+tick’s 51 minutes and the denim tick’s ambient wash are both real answers,
+and the four columns beside them are refusals that a test against zero would
+read as data.</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-number">Code 8.7 </span><span class="caption-text">docs/sphinx/examples/python_and_sil.csv — the twenty-four rows behind the figure</span><a class="headerlink" href="#id6" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># xpert decision table v1
+# domain=washing_machine
+# dims=tick:6,field:4
+# values=tick:empty|cotton|nan_weight|overload|split|denim
+# values=field:temperature|spin|duration|rinse
+# labels=value|ambient|sentinel
+case,d0,d1,label
+0,0,0,sentinel
+1,0,1,sentinel
+2,0,2,sentinel
+3,0,3,sentinel
+4,1,0,value
+5,1,1,value
+6,1,2,value
+7,1,3,value
+8,2,0,sentinel
+9,2,1,sentinel
+10,2,2,sentinel
+11,2,3,sentinel
+12,3,0,sentinel
+13,3,1,sentinel
+14,3,2,sentinel
+15,3,3,sentinel
+16,4,0,sentinel
+17,4,1,sentinel
+18,4,2,sentinel
+19,4,3,sentinel
+20,5,0,ambient
+21,5,1,value
+22,5,2,value
+23,5,3,value
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="c-and-cpp-callers.html" class="btn btn-neutral float-left" title="7. Calling the same kernel from C and from C++" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mcu-and-zero-heap.html" class="btn btn-neutral float-right" title="9. What must hold to run on an MCU" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, HeT-FTI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

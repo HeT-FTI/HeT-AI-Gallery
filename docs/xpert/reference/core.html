@@ -1,0 +1,406 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Core types &mdash; xpert 0.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=db4ced98" />
+
+  
+    <link rel="shortcut icon" href="../_static/ALL_xpert_logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a58bc63e"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sidebar.js?v=cd59f2f2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Rule engine" href="rule.html" />
+    <link rel="prev" title="Reference" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            xpert
+              <img src="../_static/ALL_xpert_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">1. Getting started: a first decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">2. Installing and consuming xpert</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">3. Architecture: observation, decision, feedback</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../framework/index.html">1. Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/core-abstractions.html">2. Core abstractions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/engines.html">3. Two engines: rule vs Bayesian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/vocabulary.html">4. Domain vocabulary and name bridging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/symbols.html">5. Symbols, units and frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/conventions.html">6. Conventions and error codes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/cost-model.html">7. What the zero-heap design costs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/fidelity.html">8. How much an example proves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/glossary.html">9. Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bayesian adaptation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/index.html">1. The Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/the-model.html">2. What a Bayesian model is here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/mathematics.html">3. The mathematics of a counted posterior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/learning-from-feedback.html">4. Learning from feedback: what one call changes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/adaptation-curves.html">5. What adaptation looks like over time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/simulated-behaviour.html">6. What the simulations show, and what they do not</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Domain examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/washing_machine.html">1. Washing machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dryer.html">2. Dryer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dishwasher.html">3. Dishwasher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/refrigerator.html">4. Refrigerator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/hvac_mode.html">5. Air conditioner</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/water_heater.html">6. Water heater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/irrigation.html">7. Irrigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ev_charging.html">8. EV charging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/maintenance.html">9. Maintenance decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/triage.html">10. Work-item triage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides by task</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/index.html">1. Guides by task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/choose-engine.html">2. Choosing an engine for this task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/write-a-rule-pack.html">3. Writing a rule pack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/load-a-bayes-model.html">4. Loading a Bayes model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/apply-feedback.html">5. Applying feedback</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/thresholds-and-safety.html">6. Thresholds and safety roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/c-and-cpp-callers.html">7. Calling the same kernel from C and from C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/python-and-sil.html">8. What Python can do, and what it cannot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/mcu-and-zero-heap.html">9. What must hold to run on an MCU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/verify-a-pack.html">10. Proving a pack is correct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/add-a-domain.html">11. Adding a domain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/walkthrough.html">12. One load, step by step</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">Reference</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Core types</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#this-group-serves">This group serves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#entry-points">Entry points</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#data-shapes">Data shapes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#when-it-says-no">When it says no</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-this-group-does-not-do">What this group does not do</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#related">Related</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="rule.html">Rule engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bayes.html">Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pack.html">Domain packs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform.html">Platform primitives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">C and Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Domain examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Evidence and limits</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/capabilities.html">1. What each capability owes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/boundaries.html">2. What the library does not do</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/usage.html">3. The claim ledger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/verification.html">4. What has run, and what has not</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/mcu-soc.html">5. MCU and SoC benchmark status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compliance/index.html">6. Compliance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development and provenance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development/index.html">1. Development and provenance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/reproducing.html">2. Reproducing the numbers on this site</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/sop.html">3. Changing a page safely</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xpert</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Core types</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/reference/core.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="core-types">
+<h1>Core types<a class="headerlink" href="#core-types" title="Link to this heading"></a></h1>
+<p>The values the two engines exchange, and the check a pack has to pass. Nothing
+here computes: the group is value types and two fixed-capacity containers.</p>
+<section id="this-group-serves">
+<h2>This group serves<a class="headerlink" href="#this-group-serves" title="Link to this heading"></a></h2>
+<p>Read this page when you are writing a pack and need to know what the engine
+hands back, when you are filling an observation before a decision, or when you
+are reading a decision and have to act on it.</p>
+</section>
+<section id="entry-points">
+<h2>Entry points<a class="headerlink" href="#entry-points" title="Link to this heading"></a></h2>
+<p>Eight calls cover the group. The Failure column is never blank: where an
+operation is total, the cell says so.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 22.0%" />
+<col style="width: 24.0%" />
+<col style="width: 32.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Entry</p></th>
+<th class="head"><p>Input</p></th>
+<th class="head"><p>Returns</p></th>
+<th class="head"><p>Failure</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Observation::set</span></code></p></td>
+<td><p>a name and a <code class="docutils literal notranslate"><span class="pre">Modal&lt;Value&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Expected&lt;void&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_RANGE</span></code> when the container is full and the name is new</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Observation::get</span></code></p></td>
+<td><p>a name</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">Modal&lt;Value&gt;*</span></code></p></td>
+<td><p>cannot fail; <code class="docutils literal notranslate"><span class="pre">nullptr</span></code> when the name is absent</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FieldRegistry::add</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">FieldDecl</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Expected&lt;void&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_RANGE</span></code> when full and the canonical name is new</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FieldRegistry::find</span></code></p></td>
+<td><p>a canonical name</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">FieldDecl*</span></code></p></td>
+<td><p>cannot fail; <code class="docutils literal notranslate"><span class="pre">nullptr</span></code> when absent</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FieldRegistry::find_by_alias</span></code></p></td>
+<td><p>an alias</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">FieldDecl*</span></code></p></td>
+<td><p>cannot fail; <code class="docutils literal notranslate"><span class="pre">nullptr</span></code> when no entry matches</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FieldDecl::resolve</span></code></p></td>
+<td><p>an alias</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Name</span></code></p></td>
+<td><p>cannot fail; <code class="docutils literal notranslate"><span class="pre">kNoName</span></code> when nothing matches</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Value::integer</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">std::int64_t</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">Value</span></code> tagged <code class="docutils literal notranslate"><span class="pre">Kind::Int</span></code></p></td>
+<td><p>cannot fail; sets a field and returns</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">is_expert_system_v&lt;Pack&gt;</span></code></p></td>
+<td><p>a pack type</p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">bool</span></code> constant</p></td>
+<td><p>cannot fail; a missing member yields <code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>“Cannot fail” above means the body has no error path: no allocation and no
+refusal branch. The two accessors answer with <code class="docutils literal notranslate"><span class="pre">nullptr</span></code> instead of an error
+(<code class="docutils literal notranslate"><span class="pre">observation.hpp:75</span></code>, <code class="docutils literal notranslate"><span class="pre">core/registry.hpp:85</span></code>, <code class="docutils literal notranslate"><span class="pre">core/registry.hpp:98</span></code>), and
+<code class="docutils literal notranslate"><span class="pre">FieldDecl::resolve</span></code> answers with <code class="docutils literal notranslate"><span class="pre">kNoName</span></code> (<code class="docutils literal notranslate"><span class="pre">core/registry.hpp:50</span></code>). The two
+calls that can refuse are <code class="docutils literal notranslate"><span class="pre">Observation::set</span></code> (<code class="docutils literal notranslate"><span class="pre">observation.hpp:64</span></code>) and
+<code class="docutils literal notranslate"><span class="pre">FieldRegistry::add</span></code> (<code class="docutils literal notranslate"><span class="pre">core/registry.hpp:74</span></code>).</p>
+</section>
+<section id="data-shapes">
+<h2>Data shapes<a class="headerlink" href="#data-shapes" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 32.0%" />
+<col style="width: 24.0%" />
+<col style="width: 24.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Shape</p></th>
+<th class="head"><p>What it holds</p></th>
+<th class="head"><p>Units and frame</p></th>
+<th class="head"><p>Default meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Value</span></code></p></td>
+<td><p>a kind tag plus one of int, float, string</p></td>
+<td><p>no unit; the domain field defines the quantity</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Kind::None</span></code> and an empty name — no value</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FieldValue</span></code></p></td>
+<td><p>a canonical name, a <code class="docutils literal notranslate"><span class="pre">Value</span></code>, an <code class="docutils literal notranslate"><span class="pre">Origin</span></code>, a <code class="docutils literal notranslate"><span class="pre">Certainty</span></code></p></td>
+<td><p>no unit</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Unsupported</span></code> origin, <code class="docutils literal notranslate"><span class="pre">Abstain</span></code> certainty — outside the engine’s vocabulary</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Decision</span></code></p></td>
+<td><p>a non-owning span of <code class="docutils literal notranslate"><span class="pre">FieldValue</span></code></p></td>
+<td><p>no unit; the span must outlive the decision</p></td>
+<td><p>an empty span — a decision with no fields</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DecisionRecord</span></code></p></td>
+<td><p>a cell id, two 64-bit digests, a constraint bitmask</p></td>
+<td><p>the digests summarise a posterior; they are not measurements</p></td>
+<td><p>zero id, zero digests, no constraints — an empty record</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">StateBlob</span></code></p></td>
+<td><p>a schema version and a byte span</p></td>
+<td><p>the version is the state format, not the library version</p></td>
+<td><p>version 0, empty span — no state</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Feedback</span></code></p></td>
+<td><p>kind, field, user value, recommended value, modified flag</p></td>
+<td><p>no unit</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">HumanSelection</span></code>, empty field, <code class="docutils literal notranslate"><span class="pre">None</span></code> values, <code class="docutils literal notranslate"><span class="pre">false</span></code> flag</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ObservedField</span></code></p></td>
+<td><p>a name and a <code class="docutils literal notranslate"><span class="pre">Modal&lt;Value&gt;</span></code></p></td>
+<td><p>no unit</p></td>
+<td><p>empty name, <code class="docutils literal notranslate"><span class="pre">Unknown</span></code> modal</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Observation</span></code></p></td>
+<td><p>a fixed-capacity vector of <code class="docutils literal notranslate"><span class="pre">ObservedField</span></code></p></td>
+<td><p>capacity 64 fields (<code class="docutils literal notranslate"><span class="pre">observation.hpp:33</span></code>)</p></td>
+<td><p>empty</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FieldDecl</span></code></p></td>
+<td><p>a canonical name and two engine aliases</p></td>
+<td><p>no unit</p></td>
+<td><p>all three empty, so <code class="docutils literal notranslate"><span class="pre">resolve</span></code> returns <code class="docutils literal notranslate"><span class="pre">kNoName</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FieldRegistry</span></code></p></td>
+<td><p>a fixed-capacity vector of <code class="docutils literal notranslate"><span class="pre">FieldDecl</span></code></p></td>
+<td><p>capacity 128 entries (<code class="docutils literal notranslate"><span class="pre">core/registry.hpp:31</span></code>)</p></td>
+<td><p>empty</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Modal&lt;T&gt;</span></code></p></td>
+<td><p>a state and a value of type <code class="docutils literal notranslate"><span class="pre">T</span></code></p></td>
+<td><p>depends on <code class="docutils literal notranslate"><span class="pre">T</span></code>; the wrapper carries no unit of its own</p></td>
+<td><p>there is no public default constructor; <code class="docutils literal notranslate"><span class="pre">unknown()</span></code> is the unset value</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">Modal&lt;T&gt;</span></code> is the unset value’s home: <code class="docutils literal notranslate"><span class="pre">ObservedField</span></code> default-initialises
+to <code class="docutils literal notranslate"><span class="pre">unknown()</span></code>, and the three states keep “not supplied” and “does not apply
+here” apart, so a conservative branch and an abstention are not confused.</p>
+</section>
+<section id="when-it-says-no">
+<h2>When it says no<a class="headerlink" href="#when-it-says-no" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_RANGE</span></code> is the only error code this group returns.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 46.0%" />
+<col style="width: 36.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Code</p></th>
+<th class="head"><p>Condition</p></th>
+<th class="head"><p>What to do</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_RANGE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Observation::set</span></code> on a full container with a name that is not already present, or <code class="docutils literal notranslate"><span class="pre">FieldRegistry::add</span></code> on a full registry with a new canonical name (<code class="docutils literal notranslate"><span class="pre">observation.hpp:64</span></code>, <code class="docutils literal notranslate"><span class="pre">core/registry.hpp:74</span></code>)</p></td>
+<td><p>reuse a name that is already present, which overwrites in place; otherwise raise the capacity constant and rebuild</p></td>
+</tr>
+</tbody>
+</table>
+<p>The rest of the group returns a value, a pointer or a compile-time constant, and
+has no refusal path. <code class="docutils literal notranslate"><span class="pre">fail()</span></code> in <code class="docutils literal notranslate"><span class="pre">error.hpp</span></code> constructs a refusal for the
+groups that need one; it is not a call that can refuse.</p>
+</section>
+<section id="what-this-group-does-not-do">
+<h2>What this group does not do<a class="headerlink" href="#what-this-group-does-not-do" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>It does not list internals: the <code class="docutils literal notranslate"><span class="pre">detail</span></code> namespace, helper headers and file
+layout are outside the contract.</p></li>
+<li><p>It does not promise execution cost. Nothing on this page is a measurement, and
+the group has no measured cost claim.</p></li>
+<li><p>It does not promise accuracy. The types carry a value and say where it came
+from; they do not assert that the value is correct.</p></li>
+<li><p>It does not replace the task page, which gives the order of calls and the way
+a first attempt goes wrong.</p></li>
+</ul>
+</section>
+<section id="related">
+<h2>Related<a class="headerlink" href="#related" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>first build and first decision: <a class="reference internal" href="../getting-started.html"><span class="doc">Getting started: a first decision</span></a></p></li>
+<li><p>the loop these values belong to: <a class="reference internal" href="../framework/core-abstractions.html"><span class="doc">Core abstractions</span></a></p></li>
+<li><p>the terms used above: <a class="reference internal" href="../framework/glossary.html"><span class="doc">Glossary</span></a></p></li>
+</ul>
+<p>Two claim ids cover part of this page. <code class="docutils literal notranslate"><span class="pre">bounded-containers-refuse</span></code> covers the
+refusal path of the two containers: an overflow is refused instead of
+overwriting. <code class="docutils literal notranslate"><span class="pre">interface-split-is-declared</span></code> covers the trait’s role: the two
+engines do not share one implementation of it. No claim in the ledger covers the
+meaning of <code class="docutils literal notranslate"><span class="pre">Value</span></code>, <code class="docutils literal notranslate"><span class="pre">Decision</span></code>, <code class="docutils literal notranslate"><span class="pre">DecisionRecord</span></code>, <code class="docutils literal notranslate"><span class="pre">StateBlob</span></code> or
+<code class="docutils literal notranslate"><span class="pre">Feedback</span></code> — those shapes are read from the headers, and nothing in
+<code class="docutils literal notranslate"><span class="pre">claim-basis.json</span></code> vouches for them.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Reference" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="rule.html" class="btn btn-neutral float-right" title="Rule engine" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, HeT-FTI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

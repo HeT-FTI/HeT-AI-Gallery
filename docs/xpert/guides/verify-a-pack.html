@@ -1,0 +1,519 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10. Proving a pack is correct &mdash; xpert 0.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=db4ced98" />
+
+  
+    <link rel="shortcut icon" href="../_static/ALL_xpert_logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a58bc63e"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sidebar.js?v=cd59f2f2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="11. Adding a domain" href="add-a-domain.html" />
+    <link rel="prev" title="9. What must hold to run on an MCU" href="mcu-and-zero-heap.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            xpert
+              <img src="../_static/ALL_xpert_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">1. Getting started: a first decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">2. Installing and consuming xpert</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">3. Architecture: observation, decision, feedback</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../framework/index.html">1. Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/core-abstractions.html">2. Core abstractions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/engines.html">3. Two engines: rule vs Bayesian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/vocabulary.html">4. Domain vocabulary and name bridging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/symbols.html">5. Symbols, units and frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/conventions.html">6. Conventions and error codes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/cost-model.html">7. What the zero-heap design costs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/fidelity.html">8. How much an example proves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/glossary.html">9. Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bayesian adaptation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/index.html">1. The Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/the-model.html">2. What a Bayesian model is here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/mathematics.html">3. The mathematics of a counted posterior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/learning-from-feedback.html">4. Learning from feedback: what one call changes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/adaptation-curves.html">5. What adaptation looks like over time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/simulated-behaviour.html">6. What the simulations show, and what they do not</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Domain examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/washing_machine.html">1. Washing machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dryer.html">2. Dryer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dishwasher.html">3. Dishwasher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/refrigerator.html">4. Refrigerator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/hvac_mode.html">5. Air conditioner</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/water_heater.html">6. Water heater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/irrigation.html">7. Irrigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ev_charging.html">8. EV charging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/maintenance.html">9. Maintenance decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/triage.html">10. Work-item triage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides by task</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">1. Guides by task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="choose-engine.html">2. Choosing an engine for this task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="write-a-rule-pack.html">3. Writing a rule pack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="load-a-bayes-model.html">4. Loading a Bayes model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="apply-feedback.html">5. Applying feedback</a></li>
+<li class="toctree-l1"><a class="reference internal" href="thresholds-and-safety.html">6. Thresholds and safety roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="c-and-cpp-callers.html">7. Calling the same kernel from C and from C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python-and-sil.html">8. What Python can do, and what it cannot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mcu-and-zero-heap.html">9. What must hold to run on an MCU</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">10. Proving a pack is correct</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#the-task">10.1. The task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-you-need">10.2. What you need</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#a-minimal-program">10.3. A minimal program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#where-the-numbers-come-from">10.4. Where the numbers come from</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-it-goes-wrong">10.5. How it goes wrong</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#evidence">10.6. Evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#figure">10.7. Figure</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="add-a-domain.html">11. Adding a domain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="walkthrough.html">12. One load, step by step</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/core.html">Core types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/rule.html">Rule engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bayes.html">Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/pack.html">Domain packs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/platform.html">Platform primitives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api.html">C and Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/examples.html">Domain examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Evidence and limits</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/capabilities.html">1. What each capability owes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/boundaries.html">2. What the library does not do</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/usage.html">3. The claim ledger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/verification.html">4. What has run, and what has not</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/mcu-soc.html">5. MCU and SoC benchmark status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compliance/index.html">6. Compliance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development and provenance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development/index.html">1. Development and provenance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/reproducing.html">2. Reproducing the numbers on this site</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/sop.html">3. Changing a page safely</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xpert</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">10. </span>Proving a pack is correct</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guides/verify-a-pack.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="proving-a-pack-is-correct">
+<h1><span class="section-number">10. </span>Proving a pack is correct<a class="headerlink" href="#proving-a-pack-is-correct" title="Link to this heading"></a></h1>
+<p>“Correct” is four questions, not one, and this library answers them with four
+different machines: the pack’s own declaration, a reference corpus that predates
+the C++, a frozen vector table that a board also compiles, and a set of gates
+that red when any of the first three drift. This page asks each question of the
+ten registered rule packs and of the nine registered Bayesian packs, prints what
+the answer is, and says which claim id owns it. It does not answer how to write
+a pack (that is <a class="reference internal" href="write-a-rule-pack.html"><span class="doc">Writing a rule pack</span></a>), and it does not answer whether a pack
+is right about a real appliance.</p>
+<table class="page-card docutils align-default" id="id1">
+<caption><span class="caption-number">Table 10.1 </span><span class="caption-text">Page card</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><strong>Audience</strong></p></td>
+<td><p>an engineer who has to sign off on a pack, or debug a red check</p></td>
+<td><p><strong>Question</strong></p></td>
+<td><p>which artefact proves which sentence, and what does each one leave out?</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Before you start</strong></p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">include/</span></code> tree, <code class="docutils literal notranslate"><span class="pre">test_package/resources/</span></code>, a C++17 compiler and
+the ETL headers</p></td>
+<td><p><strong>After this page</strong></p></td>
+<td><p>you can name the check behind each sentence about a pack, and the
+sentence no check carries</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Evidence</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rule-parity-5000</span></code>, <code class="docutils literal notranslate"><span class="pre">bayes-golden-kat</span></code>, <code class="docutils literal notranslate"><span class="pre">f2-rule-decidable-from-c</span></code>,
+<code class="docutils literal notranslate"><span class="pre">domain-list-derived</span></code></p></td>
+<td><p><strong>Out of range</strong></p></td>
+<td><p>statistical adequacy of the corpus, and any statement about a real
+machine; see <a class="reference internal" href="../evidence/verification.html"><span class="doc">What has run, and what has not</span></a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="the-task">
+<h2><span class="section-number">10.1. </span>The task<a class="headerlink" href="#the-task" title="Link to this heading"></a></h2>
+<p>Four questions get conflated into “the tests pass”, and they have different
+answers. <em>Does the pack conform?</em> — it enumerates its own declared input space
+and its own declared labels, which are its own claims. <em>Does it agree with the
+reference?</em> — 5,000 committed rows written by a separate Python implementation,
+replayed on every run. <em>Will the same answer appear on the target?</em> — a
+256-vector table that the QEMU and Renode drivers and the host unit test all
+compile from one header. <em>Is the artefact I am reading the one that was
+checked?</em> — sha256 pins over headers and figures, and a gate that recomputes
+them.</p>
+<p>None of the four is a measurement of the world, and they are not
+interchangeable: a pack can pass all four and be wrong about every appliance.</p>
+<p>You are done with this page when you can point at the check behind a sentence,
+and say which sentence in this repository has no check behind it at all.</p>
+</section>
+<section id="what-you-need">
+<h2><span class="section-number">10.2. </span>What you need<a class="headerlink" href="#what-you-need" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 66.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Header or artefact</p></th>
+<th class="head"><p>What it is responsible for</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/pack/conformance.hpp</span></code></p></td>
+<td><p>the two report entry points. <code class="docutils literal notranslate"><span class="pre">check_rule_pack</span></code> reads the manifest, then —
+only for a <code class="docutils literal notranslate"><span class="pre">Skeleton</span></code> pack (<code class="docutils literal notranslate"><span class="pre">conformance.hpp:171</span></code>) — enumerates the
+decision table</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/pack/pack.hpp</span></code></p></td>
+<td><p>the two traits. <code class="docutils literal notranslate"><span class="pre">is_rule_pack_v</span></code> is a <code class="docutils literal notranslate"><span class="pre">void_t</span></code> over five member type
+names, so it says what a pack <em>declares</em>, never what it can be called with</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/api/xpert_api.h</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">xpert_rule_shape</span></code> and <code class="docutils literal notranslate"><span class="pre">xpert_rule_decide</span></code>, the by-id dispatch. A
+<code class="docutils literal notranslate"><span class="pre">XPERT_OK</span></code> from these is a stronger statement than a true trait: the
+shipped call path reached the pack</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test_package/resources/parity_cases.sample.csv</span></code></p></td>
+<td><p>5,000 rows produced by the separate Python implementation, 32 columns:
+22 inputs, 10 outputs</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test_package/resources/kat/rule_kat/rule_kat_check.hpp</span></code></p></td>
+<td><p>the comparison loop the board drivers compile. Including it is what makes
+“board equals host” a corollary instead of a second implementation</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">.github/project/kat_gate.py</span></code></p></td>
+<td><p>the five rules that hold the vectors to the corpus: every frozen vector’s
+input appears in the corpus, its expected outputs equal that row’s outputs,
+and the host test really reads the table</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="a-minimal-program">
+<h2><span class="section-number">10.3. </span>A minimal program<a class="headerlink" href="#a-minimal-program" title="Link to this heading"></a></h2>
+<p>Ten rule packs and nine Bayesian packs, three questions each, asked through the
+library rather than re-derived here:</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-number">Code 10.5 </span><span class="caption-text">docs/sphinx/examples/verify_pack.cxx — the three questions, asked of every registered pack</span><a class="headerlink" href="#id2" title="Link to this code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1">/// The questions, in the order the decision table&#39;s columns use them.</span>
+<span class="linenos"> 2</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">kQuestions</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;conform&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;table&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;c-abi&quot;</span><span class="p">};</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="k">struct</span><span class="w"> </span><span class="nc">Verdict</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 5</span><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">conform</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="linenos"> 6</span><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="linenos"> 7</span><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">c_abi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="linenos"> 8</span><span class="p">};</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="c1">/// One pack&#39;s three answers.  `manifest_claims` is printed beside them because it is the</span>
+<span class="linenos">11</span><span class="c1">/// only part of the conformance report a reference-aligned pack ever reaches: the fidelity</span>
+<span class="linenos">12</span><span class="c1">/// gate at `conformance.hpp:154` returns before the decision-table section, and the</span>
+<span class="linenos">13</span><span class="c1">/// resulting report is indistinguishable from a fully checked one.</span>
+<span class="linenos">14</span><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Pack</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Verdict</span><span class="w"> </span><span class="n">rule_verdict</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">15</span><span class="w">    </span><span class="n">Verdict</span><span class="w"> </span><span class="n">v</span><span class="p">;</span>
+<span class="linenos">16</span><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">xpert</span><span class="o">::</span><span class="n">ConformanceReport</span><span class="w"> </span><span class="n">report</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xpert</span><span class="o">::</span><span class="n">check_rule_pack</span><span class="o">&lt;</span><span class="n">Pack</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="linenos">17</span><span class="w">    </span><span class="n">v</span><span class="p">.</span><span class="n">conform</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">report</span><span class="p">.</span><span class="n">failures</span><span class="p">.</span><span class="n">empty</span><span class="p">();</span>
+<span class="linenos">18</span><span class="w">    </span><span class="n">v</span><span class="p">.</span><span class="n">table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xpert</span><span class="o">::</span><span class="n">HasRuleDecisionTable</span><span class="o">&lt;</span><span class="n">Pack</span><span class="o">&gt;::</span><span class="n">value</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">xpert</span><span class="o">::</span><span class="n">HasRuleConservative</span><span class="o">&lt;</span><span class="n">Pack</span><span class="o">&gt;::</span><span class="n">value</span><span class="p">;</span>
+<span class="linenos">19</span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">shape</span><span class="p">[</span><span class="mi">8</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span>
+<span class="linenos">20</span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">dims</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">21</span><span class="w">    </span><span class="n">v</span><span class="p">.</span><span class="n">c_abi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xpert_rule_shape</span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">shape</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">dims</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">XPERT_OK</span><span class="p">;</span>
+<span class="linenos">22</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">v</span><span class="p">;</span>
+<span class="linenos">23</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>It prints:</p>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-number">Code 10.6 </span><span class="caption-text">docs/sphinx/examples/verify_pack.expected — ten rule packs, nine Bayesian packs, 256 vectors</span><a class="headerlink" href="#id3" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>verify_pack: 10 rule pack(s), 9 bayes pack(s)
+             table = the decision-table section of the report actually ran
+rule  washing_machine    fidelity=Frozen   failures=0 skipped=0 table=0 c-abi=0
+rule  dryer_rule         fidelity=Skeleton failures=0 skipped=0 table=1 c-abi=1
+rule  dishwasher_rule    fidelity=Skeleton failures=0 skipped=0 table=1 c-abi=1
+rule  refrigerator_rule  fidelity=Skeleton failures=0 skipped=0 table=1 c-abi=1
+rule  hvac_mode_rule     fidelity=Skeleton failures=0 skipped=0 table=1 c-abi=1
+rule  water_heater_rule  fidelity=Skeleton failures=0 skipped=0 table=1 c-abi=1
+rule  irrigation_rule    fidelity=Skeleton failures=0 skipped=0 table=1 c-abi=1
+rule  ev_charging_rule   fidelity=Skeleton failures=0 skipped=0 table=1 c-abi=1
+rule  maintenance_rule   fidelity=Skeleton failures=0 skipped=0 table=1 c-abi=1
+rule  triage_rule        fidelity=Skeleton failures=0 skipped=0 table=1 c-abi=1
+bayes dryer_bayes        failures=0 skipped=0
+bayes dishwasher_bayes   failures=0 skipped=0
+bayes refrigerator_bayes failures=0 skipped=0
+bayes hvac_mode_bayes    failures=0 skipped=0
+bayes water_heater_bayes failures=0 skipped=0
+bayes irrigation_bayes   failures=0 skipped=0
+bayes ev_charging_bayes  failures=0 skipped=0
+bayes maintenance_bayes  failures=0 skipped=0
+bayes triage_bayes       failures=0 skipped=0
+kat   rule vectors=256 first_differing=0
+      the vectors are the ones test_package/qemu and test_package/renode compile
+summary 10 of 10 conform, 9 of 10 had their table enumerated
+</pre></div>
+</div>
+</div>
+<p>The washing-machine row is the one to read twice. It is the only <code class="docutils literal notranslate"><span class="pre">Frozen</span></code> pack,
+it reports zero failures and zero skipped, and its <code class="docutils literal notranslate"><span class="pre">table=0</span></code> column says the
+decision-table section of that report never ran. The other nine rows report
+<code class="docutils literal notranslate"><span class="pre">table=1</span> <span class="pre">c-abi=1</span></code>: their tables were enumerated and their ids resolve through
+the C dispatch. The summary line states the difference as two counts, because
+“10 of 10 conform” and “9 of 10 had their table enumerated” are both true and
+only the pair is honest.</p>
+</section>
+<section id="where-the-numbers-come-from">
+<h2><span class="section-number">10.4. </span>Where the numbers come from<a class="headerlink" href="#where-the-numbers-come-from" title="Link to this heading"></a></h2>
+<p>Ten and nine are <code class="docutils literal notranslate"><span class="pre">RulePackList::size</span></code> and <code class="docutils literal notranslate"><span class="pre">BayesPackList::size</span></code>, read through
+<code class="docutils literal notranslate"><span class="pre">xpert::TypeList</span></code> rather than counted by hand: a pack added to
+<code class="docutils literal notranslate"><span class="pre">include/xpert/pack/domain_list.hpp</span></code> changes the transcript, and nothing in
+this page has to be edited. The figure’s x-axis is that same list.</p>
+<p>256 is <code class="docutils literal notranslate"><span class="pre">kRuleKatCount</span></code>, which is <code class="docutils literal notranslate"><span class="pre">sizeof(kRuleKatCases)</span> <span class="pre">/</span> <span class="pre">sizeof(kRuleKatCases[0])</span></code>
+in the vector header — a count of the table, not a literal beside it. The host
+test asserts the number before it asserts the matches, because <code class="docutils literal notranslate"><span class="pre">check_cases()</span></code>
+over an emptied table returns 0 and an empty loop is always correct.</p>
+<p>5,000 and not 61,172. The larger corpus was never committed, so a clean clone
+cannot replay it; what CI runs is the 5,000-row sample, stratified so that all
+eight programme ids, all four status codes and the non-recommendation status
+appear. The Python implementation that produced the rows is out of tree by decision: it
+is the reference, and the delivered library does not include Python.
+<a class="reference internal" href="../evidence/verification.html"><span class="doc">What has run, and what has not</span></a> states that boundary; the row in
+<code class="docutils literal notranslate"><span class="pre">docs/evidence-matrix.md</span></code> names the paths.</p>
+<p>Three is the number of questions because <code class="docutils literal notranslate"><span class="pre">HasRuleDecisionTable</span></code> and
+<code class="docutils literal notranslate"><span class="pre">HasRuleConservative</span></code> are two independent capability probes. A pack that
+declares one and not the other skips the whole section, and the report does not
+say so.</p>
+</section>
+<section id="how-it-goes-wrong">
+<h2><span class="section-number">10.5. </span>How it goes wrong<a class="headerlink" href="#how-it-goes-wrong" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 36.0%" />
+<col style="width: 38.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Symptom</p></th>
+<th class="head"><p>Cause</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the report is green and the decision table was never looked at</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">check_rule_pack</span></code> returns at the fidelity gate before it records
+anything, so an <code class="docutils literal notranslate"><span class="pre">Frozen</span></code> pack’s report has an empty <code class="docutils literal notranslate"><span class="pre">failures</span></code> <em>and</em>
+an empty <code class="docutils literal notranslate"><span class="pre">skipped</span></code> — indistinguishable from a fully checked one</p></td>
+<td><p>print the fidelity beside the counts, as this program does. <code class="docutils literal notranslate"><span class="pre">ok()</span></code> is
+<code class="docutils literal notranslate"><span class="pre">failures.empty()</span></code> and cannot answer this question</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">static_assert(is_rule_pack_v&lt;Pack&gt;)</span></code> passes and the C entry point
+refuses the pack</p></td>
+<td><p>the trait asks about five member <em>type names</em> (<code class="docutils literal notranslate"><span class="pre">pack.hpp:30</span></code>).
+<code class="docutils literal notranslate"><span class="pre">DishwasherRulePack</span></code> declares all five and has no <code class="docutils literal notranslate"><span class="pre">parse</span></code>, which is
+why an engine cannot drive it</p></td>
+<td><p>call <code class="docutils literal notranslate"><span class="pre">xpert_rule_shape</span></code> and read the code. Its probe is four members
+(<code class="docutils literal notranslate"><span class="pre">bridge.cpp:90</span></code>), and <code class="docutils literal notranslate"><span class="pre">XPERT_ERR_RANGE</span></code> for a pack the trait accepts
+is the ordinary state of nine of the ten packs</p></td>
+</tr>
+<tr class="row-even"><td><p>the vector test passes and the board is testing nothing</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">check_cases()</span></code> is a loop over <code class="docutils literal notranslate"><span class="pre">kRuleKatCount</span></code>; an empty table returns
+0 immediately and the loop body never runs</p></td>
+<td><p>assert the count first. The vector gate also refuses two vectors with the
+same input, because a duplicate inflates the count and hides a branch</p></td>
+</tr>
+<tr class="row-odd"><td><p>the vectors pass, the corpus passes, and the two disagree</p></td>
+<td><p>a vector table generated from its own implementation instead of from the
+corpus row. Both sides can be individually correct while <code class="docutils literal notranslate"><span class="pre">board</span> <span class="pre">==</span> <span class="pre">PC</span></code>
+is false, and that is the defect the first two rules of the vector gate
+exist for</p></td>
+<td><p>re-derive containment: every vector’s input must appear in the CSV and its
+expected outputs must equal that row’s. The gate does this without a
+compiler, which is why it runs where the Python reference cannot</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="evidence">
+<h2><span class="section-number">10.6. </span>Evidence<a class="headerlink" href="#evidence" title="Link to this heading"></a></h2>
+<p>Four claim ids cover part of this page. <code class="docutils literal notranslate"><span class="pre">rule-parity-5000</span></code> covers the parity
+sentence and the 5,000-row artefact, and the mirror rule inside
+<code class="docutils literal notranslate"><span class="pre">docsurface_gate.py</span></code> covers the copy that repeats it. <code class="docutils literal notranslate"><span class="pre">bayes-golden-kat</span></code> covers the Bayesian vectors at the
+level QEMU gives them — a simulator, not a chip. <code class="docutils literal notranslate"><span class="pre">f2-rule-decidable-from-c</span></code>
+covers the by-id dispatch this program calls. <code class="docutils literal notranslate"><span class="pre">domain-list-derived</span></code> covers the
+two counts, because both are read from the registry rather than typed.</p>
+<p>Three things this page shows and no claim id covers: <code class="docutils literal notranslate"><span class="pre">check_rule_pack</span></code> itself,
+the number 256, and the sha256 of <code class="docutils literal notranslate"><span class="pre">model.bin</span></code>. The first is a header the
+conformance tests exercise; the second is asserted in the host test and nowhere
+in the ledger; the third was a genuine hole until recently. <code class="docutils literal notranslate"><span class="pre">PROVENANCE.md</span></code>
+named a rule of <code class="docutils literal notranslate"><span class="pre">kat_gate.py</span></code> that pinned the model’s hash, and no such rule
+existed — the list ended one short, and the only thing holding the file was a
+byte count that the other candidate model also satisfies. Writing this page is
+what found that; the rule now exists, reads the pin from <code class="docutils literal notranslate"><span class="pre">kat.json</span></code>, and checks
+the hash, the length and the provenance document against each other.</p>
+<p>So this page does not claim that a green report means a pack decides correctly,
+and it does not claim that the 256 vectors sample the input space — <code class="docutils literal notranslate"><span class="pre">kat.json</span></code>
+says in its own <code class="docutils literal notranslate"><span class="pre">not_proven_here</span></code> that they are stratified over status and
+programme, which bounds branch coverage and nothing else. It also does not claim
+that a target executed the vectors: that is the software-in-the-loop run’s
+answer, and it needs a cross toolchain and an emulator.</p>
+</section>
+<section id="figure">
+<h2><span class="section-number">10.7. </span>Figure<a class="headerlink" href="#figure" title="Link to this heading"></a></h2>
+<figure class="align-center" id="id4">
+<a class="reference internal image-reference" href="../_images/OUT_verify_pack_decision.png"><img alt="ten rule packs against three questions, coloured by whether the answer is yes" src="../_images/OUT_verify_pack_decision.png" width="900" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 10.2 </span><span class="caption-text">One row per question, one column per registered rule pack, read from the same
+dispatch the program calls. The <code class="docutils literal notranslate"><span class="pre">conform</span></code> row is uniform because every pack
+passes; the two yellow cells in the <code class="docutils literal notranslate"><span class="pre">washing_machine</span></code> column are the whole
+point of the page. It does not show a probability, a confidence or a
+measurement. A <code class="docutils literal notranslate"><span class="pre">no</span></code> in the <code class="docutils literal notranslate"><span class="pre">table</span></code> row means the check did not run, which
+is not the same as a check that failed, and the figure cannot tell those two
+apart.</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-number">Code 10.7 </span><span class="caption-text">docs/sphinx/examples/verify_pack.csv — thirty cells, one per question and pack</span><a class="headerlink" href="#id5" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># xpert decision table v1
+# domain=verify_pack
+# dims=pack:10,question:3
+# values=pack:washing_machine|dryer_rule|dishwasher_rule|refrigerator_rule|hvac_mode_rule|water_heater_rule|irrigation_rule|ev_charging_rule|maintenance_rule|triage_rule
+# values=question:conform|table|c-abi
+# labels=yes|no
+case,d0,d1,label
+0,0,0,yes
+1,0,1,no
+2,0,2,no
+3,1,0,yes
+4,1,1,yes
+5,1,2,yes
+6,2,0,yes
+7,2,1,yes
+8,2,2,yes
+9,3,0,yes
+10,3,1,yes
+11,3,2,yes
+12,4,0,yes
+13,4,1,yes
+14,4,2,yes
+15,5,0,yes
+16,5,1,yes
+17,5,2,yes
+18,6,0,yes
+19,6,1,yes
+20,6,2,yes
+21,7,0,yes
+22,7,1,yes
+23,7,2,yes
+24,8,0,yes
+25,8,1,yes
+26,8,2,yes
+27,9,0,yes
+28,9,1,yes
+29,9,2,yes
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mcu-and-zero-heap.html" class="btn btn-neutral float-left" title="9. What must hold to run on an MCU" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="add-a-domain.html" class="btn btn-neutral float-right" title="11. Adding a domain" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, HeT-FTI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

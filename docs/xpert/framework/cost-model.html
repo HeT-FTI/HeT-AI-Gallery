@@ -1,0 +1,403 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7. What the zero-heap design costs &mdash; xpert 0.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=db4ced98" />
+
+  
+    <link rel="shortcut icon" href="../_static/ALL_xpert_logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a58bc63e"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sidebar.js?v=cd59f2f2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="8. How much an example proves" href="fidelity.html" />
+    <link rel="prev" title="6. Conventions and error codes" href="conventions.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            xpert
+              <img src="../_static/ALL_xpert_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">1. Getting started: a first decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">2. Installing and consuming xpert</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">3. Architecture: observation, decision, feedback</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">1. Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core-abstractions.html">2. Core abstractions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="engines.html">3. Two engines: rule vs Bayesian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vocabulary.html">4. Domain vocabulary and name bridging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="symbols.html">5. Symbols, units and frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conventions.html">6. Conventions and error codes</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">7. What the zero-heap design costs</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#what-zero-heap-names-here">7.1. What “zero heap” names here</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-the-engine-holds">7.2. What the engine holds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-budget-ledger">7.3. The budget ledger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#where-a-call-spends-memory">7.4. Where a call spends memory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-nothing-here-measures">7.5. What nothing here measures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#related">7.6. Related</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-this-page-does-not-claim">7.7. What this page does not claim</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="fidelity.html">8. How much an example proves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">9. Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bayesian adaptation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/index.html">1. The Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/the-model.html">2. What a Bayesian model is here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/mathematics.html">3. The mathematics of a counted posterior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/learning-from-feedback.html">4. Learning from feedback: what one call changes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/adaptation-curves.html">5. What adaptation looks like over time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/simulated-behaviour.html">6. What the simulations show, and what they do not</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Domain examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/washing_machine.html">1. Washing machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dryer.html">2. Dryer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dishwasher.html">3. Dishwasher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/refrigerator.html">4. Refrigerator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/hvac_mode.html">5. Air conditioner</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/water_heater.html">6. Water heater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/irrigation.html">7. Irrigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ev_charging.html">8. EV charging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/maintenance.html">9. Maintenance decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/triage.html">10. Work-item triage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides by task</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/index.html">1. Guides by task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/choose-engine.html">2. Choosing an engine for this task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/write-a-rule-pack.html">3. Writing a rule pack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/load-a-bayes-model.html">4. Loading a Bayes model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/apply-feedback.html">5. Applying feedback</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/thresholds-and-safety.html">6. Thresholds and safety roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/c-and-cpp-callers.html">7. Calling the same kernel from C and from C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/python-and-sil.html">8. What Python can do, and what it cannot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/mcu-and-zero-heap.html">9. What must hold to run on an MCU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/verify-a-pack.html">10. Proving a pack is correct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/add-a-domain.html">11. Adding a domain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/walkthrough.html">12. One load, step by step</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/core.html">Core types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/rule.html">Rule engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bayes.html">Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/pack.html">Domain packs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/platform.html">Platform primitives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api.html">C and Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/examples.html">Domain examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Evidence and limits</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/capabilities.html">1. What each capability owes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/boundaries.html">2. What the library does not do</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/usage.html">3. The claim ledger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/verification.html">4. What has run, and what has not</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/mcu-soc.html">5. MCU and SoC benchmark status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compliance/index.html">6. Compliance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development and provenance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development/index.html">1. Development and provenance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/reproducing.html">2. Reproducing the numbers on this site</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/sop.html">3. Changing a page safely</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xpert</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">7. </span>What the zero-heap design costs</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/framework/cost-model.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="what-the-zero-heap-design-costs">
+<h1><span class="section-number">7. </span>What the zero-heap design costs<a class="headerlink" href="#what-the-zero-heap-design-costs" title="Link to this heading"></a></h1>
+<p>This page answers what “zero heap, bounded heap” commits a caller to: which
+engine holds how much, which call spends memory, and which of those costs has
+ever been measured. It does not answer whether the library fits your part; that
+arithmetic is yours, against your linker, and <a class="reference internal" href="../guides/mcu-and-zero-heap.html"><span class="doc">What must hold to run on an MCU</span></a>
+shows one way.</p>
+<table class="page-card docutils align-default" id="id1">
+<caption><span class="caption-number">Table 7.1 </span><span class="caption-text">Page card</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><strong>Audience</strong></p></td>
+<td><p>an engineer sizing a firmware image, or auditing an allocation claim</p></td>
+<td><p><strong>Question</strong></p></td>
+<td><p>what does one call cost, and which of those costs is a measurement?</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Before you start</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">include/xpert/engine/rule/rule.hpp</span></code> and <code class="docutils literal notranslate"><span class="pre">.github/project/budget.json</span></code></p></td>
+<td><p><strong>After this page</strong></p></td>
+<td><p>you can separate the structural costs from the ones still a target</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Evidence</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rule-engine-zero-heap</span></code>, <code class="docutils literal notranslate"><span class="pre">bounded-containers-refuse</span></code></p></td>
+<td><p><strong>Out of range</strong></p></td>
+<td><p>sizes on your part, and stack depth</p></td>
+</tr>
+</tbody>
+</table>
+<section id="what-zero-heap-names-here">
+<h2><span class="section-number">7.1. </span>What “zero heap” names here<a class="headerlink" href="#what-zero-heap-names-here" title="Link to this heading"></a></h2>
+<p>The phrase is about one class, not the library. <code class="docutils literal notranslate"><span class="pre">RuleEngine&lt;RulePack&gt;</span></code>
+allocates nothing on any path (<code class="docutils literal notranslate"><span class="pre">rule.hpp:15</span></code>), and a probe holds that sentence
+rather than a reading of the code: its object file carries no allocation entry
+point (<code class="docutils literal notranslate"><span class="pre">heap_gate.py:11</span></code>), and two runs on identical input produce identical
+bytes, within one process and across two (<code class="docutils literal notranslate"><span class="pre">heap_gate.py:17</span></code>). The static half
+catches an allocation on an error path nobody runs.</p>
+<p>Downstream of that sentence is a different claim. The C ABI is not the engine:
+loading a model allocates (<code class="docutils literal notranslate"><span class="pre">bridge.cpp:280</span></code>), and inference parses its request
+text on every call (<code class="docutils literal notranslate"><span class="pre">bridge.cpp:289</span></code>).</p>
+</section>
+<section id="what-the-engine-holds">
+<h2><span class="section-number">7.2. </span>What the engine holds<a class="headerlink" href="#what-the-engine-holds" title="Link to this heading"></a></h2>
+<p>The rule engine’s whole state is one member: a fixed array of output slots
+(<code class="docutils literal notranslate"><span class="pre">rule.hpp:119</span></code>), sized by one constant (<code class="docutils literal notranslate"><span class="pre">rule.hpp:43</span></code>). A <code class="docutils literal notranslate"><span class="pre">Decision</span></code> is a
+view over it, not a copy (<code class="docutils literal notranslate"><span class="pre">decision.hpp:98</span></code>), and that is the design’s real
+cost: the next <code class="docutils literal notranslate"><span class="pre">decide</span></code> overwrites what the previous one still points at
+(<code class="docutils literal notranslate"><span class="pre">rule.hpp:11</span></code>). Where the array lives is decided by where you declare the
+engine.</p>
+<p>Capacity is a contract: a pack that reports more fields than the buffer holds is
+refused (<code class="docutils literal notranslate"><span class="pre">rule.hpp:89</span></code>), and the containers that feed it refuse their own
+overflow before writing (<code class="docutils literal notranslate"><span class="pre">observation.hpp:64</span></code>, <code class="docutils literal notranslate"><span class="pre">vocabulary.hpp:99</span></code>,
+<code class="docutils literal notranslate"><span class="pre">core/registry.hpp:74</span></code>).</p>
+</section>
+<section id="the-budget-ledger">
+<h2><span class="section-number">7.3. </span>The budget ledger<a class="headerlink" href="#the-budget-ledger" title="Link to this heading"></a></h2>
+<p>One row per entry in <code class="docutils literal notranslate"><span class="pre">budget.json</span></code>. Every row is a declared limit and none
+is a reading: the file records no measured value and no enforcing assertion, and
+requires a written reason for each empty measurement (<code class="docutils literal notranslate"><span class="pre">budget_gate.py:25</span></code>). The
+gate prints how many entries nothing enforces (<code class="docutils literal notranslate"><span class="pre">budget_gate.py:34</span></code>) and refuses
+a page that states such a number as though it had been read
+(<code class="docutils literal notranslate"><span class="pre">budget_gate.py:31</span></code>).</p>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 7.2 </span><span class="caption-text">The budget ledger — every row is a limit, no row is a reading</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 9.0%" />
+<col style="width: 29.0%" />
+<col style="width: 14.0%" />
+<col style="width: 12.0%" />
+<col style="width: 22.0%" />
+<col style="width: 14.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Kind</p></th>
+<th class="head"><p>What is being budgeted</p></th>
+<th class="head"><p>Target (a limit)</p></th>
+<th class="head"><p>Measured</p></th>
+<th class="head"><p>Enforced by</p></th>
+<th class="head"><p>Evidence</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>time
+(<code class="docutils literal notranslate"><span class="pre">rule-decide-latency</span></code>)</p></td>
+<td><p>one <code class="docutils literal notranslate"><span class="pre">decide()</span></code> call on the target part</p></td>
+<td><p>100 µs per call</p></td>
+<td><p>none recorded</p></td>
+<td><p>none – no board has produced a per-call figure</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">none</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>ram
+(<code class="docutils literal notranslate"><span class="pre">rule-static-ram</span></code>)</p></td>
+<td><p>static RAM (<code class="docutils literal notranslate"><span class="pre">.data</span></code> and <code class="docutils literal notranslate"><span class="pre">.bss</span></code>) of a rule-engine image</p></td>
+<td><p>16 KiB</p></td>
+<td><p>none recorded</p></td>
+<td><p>none – no target link has captured a section report</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">none</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>heap
+(<code class="docutils literal notranslate"><span class="pre">rule-path-heap</span></code>)</p></td>
+<td><p>bytes allocated by the rule path in one <code class="docutils literal notranslate"><span class="pre">decide()</span></code></p></td>
+<td><p>0 bytes</p></td>
+<td><p>none recorded</p></td>
+<td><p>none – zero is asserted at the symbol level on the host, not observed
+on a part</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">none</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">evidence/mcu-soc.rst</span></code> states those limits; this page repeats them
+only beside the column that file cannot hold, which is whether a reading exists.</p>
+</section>
+<section id="where-a-call-spends-memory">
+<h2><span class="section-number">7.4. </span>Where a call spends memory<a class="headerlink" href="#where-a-call-spends-memory" title="Link to this heading"></a></h2>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-number">Table 7.3 </span><span class="caption-text">Every entry point, and what bounds it</span><a class="headerlink" href="#id3" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 26.0%" />
+<col style="width: 26.0%" />
+<col style="width: 24.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Call</p></th>
+<th class="head"><p>Allocates</p></th>
+<th class="head"><p>Bounded by</p></th>
+<th class="head"><p>Measured by</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RuleEngine&lt;RulePack&gt;::decide</span></code></p></td>
+<td><p>nothing</p></td>
+<td><p>the engine’s own slot array (<code class="docutils literal notranslate"><span class="pre">rule.hpp:119</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nm</span> <span class="pre">-uC</span></code> over the probe object (<code class="docutils literal notranslate"><span class="pre">heap_gate.py:11</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert_rule_decide</span></code> (C entry)</p></td>
+<td><p>a label string per call (<code class="docutils literal notranslate"><span class="pre">bridge.cpp:130</span></code>)</p></td>
+<td><p>the label buffer the caller passes</p></td>
+<td><p>nothing — the probe covers the class, not the entry</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert_bayes_load_model</span></code></p></td>
+<td><p>one model object (<code class="docutils literal notranslate"><span class="pre">bridge.cpp:280</span></code>)</p></td>
+<td><p>the matching <code class="docutils literal notranslate"><span class="pre">xpert_bayes_free</span></code> call</p></td>
+<td><p>nothing</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert_bayes_infer</span></code></p></td>
+<td><p>the parsed request, then its distributions (<code class="docutils literal notranslate"><span class="pre">bridge.cpp:289</span></code>)</p></td>
+<td><p>the output buffer and its capacity</p></td>
+<td><p>nothing</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bayes::infer</span></code> on a parsed request</p></td>
+<td><p>distributions and candidate lists (<code class="docutils literal notranslate"><span class="pre">infer.hpp:13</span></code>)</p></td>
+<td><p>the model’s declared dimensions</p></td>
+<td><p>nothing</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert_bayes_export</span></code></p></td>
+<td><p>the serialised text (<code class="docutils literal notranslate"><span class="pre">model.hpp:133</span></code>)</p></td>
+<td><p>the caller’s output buffer</p></td>
+<td><p>nothing</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BayesModel.infer</span></code> (Python)</p></td>
+<td><p>a fixed buffer the binding owns, then a Python string
+(<code class="docutils literal notranslate"><span class="pre">api/python_bindings.cpp</span></code>)</p></td>
+<td><p>the binding’s own constant</p></td>
+<td><p>nothing</p></td>
+</tr>
+</tbody>
+</table>
+<p>The C entry’s label string is where “the engine allocates nothing” and “the
+entry point allocates nothing” part ways; small-buffer form is your standard
+library’s property. The Python row is the one cell without a line number:
+<code class="docutils literal notranslate"><span class="pre">api/python_bindings.cpp</span></code> is outside the files a citation may name.</p>
+</section>
+<section id="what-nothing-here-measures">
+<h2><span class="section-number">7.5. </span>What nothing here measures<a class="headerlink" href="#what-nothing-here-measures" title="Link to this heading"></a></h2>
+<p>Some costs are missing because nothing in the repository reads them:</p>
+<ul class="simple">
+<li><p><strong>stack depth.</strong> The parser has no depth limit, so the stack one <code class="docutils literal notranslate"><span class="pre">infer</span></code>
+call needs is bounded by the bytes handed to it rather than by the model
+(<code class="docutils literal notranslate"><span class="pre">json.cpp:7</span></code>).</p></li>
+<li><p><strong>flash.</strong> <code class="docutils literal notranslate"><span class="pre">rom</span></code> is a legal kind in the budget file (<code class="docutils literal notranslate"><span class="pre">budget_gate.py:21</span></code>)
+and no entry uses it.</p></li>
+<li><p><strong>the Bayesian path’s total allocation.</strong> The probe is written for the rule
+engine; nothing counts allocations across one inference call.</p></li>
+<li><p><strong>anything on a part.</strong> No figure here was taken on hardware.</p></li>
+</ul>
+</section>
+<section id="related">
+<h2><span class="section-number">7.6. </span>Related<a class="headerlink" href="#related" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>the task page that turns these limits into a decision:
+<a class="reference internal" href="../guides/mcu-and-zero-heap.html"><span class="doc">What must hold to run on an MCU</span></a></p></li>
+<li><p>the page that states them: <a class="reference internal" href="../evidence/mcu-soc.html"><span class="doc">MCU and SoC benchmark status</span></a></p></li>
+<li><p>which containers refuse, and at what capacity: <a class="reference internal" href="../evidence/boundaries.html"><span class="doc">What the library does not do</span></a></p></li>
+</ul>
+</section>
+<section id="what-this-page-does-not-claim">
+<h2><span class="section-number">7.7. </span>What this page does not claim<a class="headerlink" href="#what-this-page-does-not-claim" title="Link to this heading"></a></h2>
+<p>This page does not claim that any budget has been met, nor that the library fits
+a part: every <code class="docutils literal notranslate"><span class="pre">Measured</span></code> cell above is empty, and the only arithmetic that
+could fill one lives on the task page, where it is a host compiler’s.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="conventions.html" class="btn btn-neutral float-left" title="6. Conventions and error codes" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="fidelity.html" class="btn btn-neutral float-right" title="8. How much an example proves" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, HeT-FTI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,340 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5. MCU and SoC benchmark status &mdash; xpert 0.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=db4ced98" />
+
+  
+    <link rel="shortcut icon" href="../_static/ALL_xpert_logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a58bc63e"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sidebar.js?v=cd59f2f2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="6. Compliance" href="../compliance/index.html" />
+    <link rel="prev" title="4. What has run, and what has not" href="verification.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            xpert
+              <img src="../_static/ALL_xpert_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">1. Getting started: a first decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">2. Installing and consuming xpert</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">3. Architecture: observation, decision, feedback</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../framework/index.html">1. Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/core-abstractions.html">2. Core abstractions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/engines.html">3. Two engines: rule vs Bayesian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/vocabulary.html">4. Domain vocabulary and name bridging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/symbols.html">5. Symbols, units and frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/conventions.html">6. Conventions and error codes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/cost-model.html">7. What the zero-heap design costs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/fidelity.html">8. How much an example proves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/glossary.html">9. Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bayesian adaptation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/index.html">1. The Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/the-model.html">2. What a Bayesian model is here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/mathematics.html">3. The mathematics of a counted posterior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/learning-from-feedback.html">4. Learning from feedback: what one call changes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/adaptation-curves.html">5. What adaptation looks like over time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/simulated-behaviour.html">6. What the simulations show, and what they do not</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Domain examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/washing_machine.html">1. Washing machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dryer.html">2. Dryer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dishwasher.html">3. Dishwasher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/refrigerator.html">4. Refrigerator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/hvac_mode.html">5. Air conditioner</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/water_heater.html">6. Water heater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/irrigation.html">7. Irrigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ev_charging.html">8. EV charging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/maintenance.html">9. Maintenance decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/triage.html">10. Work-item triage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides by task</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/index.html">1. Guides by task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/choose-engine.html">2. Choosing an engine for this task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/write-a-rule-pack.html">3. Writing a rule pack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/load-a-bayes-model.html">4. Loading a Bayes model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/apply-feedback.html">5. Applying feedback</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/thresholds-and-safety.html">6. Thresholds and safety roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/c-and-cpp-callers.html">7. Calling the same kernel from C and from C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/python-and-sil.html">8. What Python can do, and what it cannot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/mcu-and-zero-heap.html">9. What must hold to run on an MCU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/verify-a-pack.html">10. Proving a pack is correct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/add-a-domain.html">11. Adding a domain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/walkthrough.html">12. One load, step by step</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/core.html">Core types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/rule.html">Rule engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bayes.html">Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/pack.html">Domain packs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/platform.html">Platform primitives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api.html">C and Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/examples.html">Domain examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Evidence and limits</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="capabilities.html">1. What each capability owes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="boundaries.html">2. What the library does not do</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usage.html">3. The claim ledger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">4. What has run, and what has not</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">5. MCU and SoC benchmark status</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#current-cases">5.1. Current cases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#host-baseline">5.2. Host baseline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#known-limitations">5.3. Known limitations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#acceptance-remains-pending">5.4. Acceptance remains pending</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../compliance/index.html">6. Compliance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development and provenance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development/index.html">1. Development and provenance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/reproducing.html">2. Reproducing the numbers on this site</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/sop.html">3. Changing a page safely</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xpert</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">5. </span>MCU and SoC benchmark status</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/evidence/mcu-soc.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="mcu-and-soc-benchmark-status">
+<h1><span class="section-number">5. </span>MCU and SoC benchmark status<a class="headerlink" href="#mcu-and-soc-benchmark-status" title="Link to this heading"></a></h1>
+<p>The target split is not yet a performance claim. The project has no MCU or
+SoC hardware measurements for these cases. A simulator can check behaviour,
+but cannot supply the physical timing or memory evidence needed to decide
+whether a target meets its budget.</p>
+<section id="current-cases">
+<h2><span class="section-number">5.1. </span>Current cases<a class="headerlink" href="#current-cases" title="Link to this heading"></a></h2>
+<p>The benchmark entry contains washing-rule cases for one and eight garments,
+plus isolated derivation and routing cases. Their inputs are prepared before
+timing. The pipeline cases call <code class="docutils literal notranslate"><span class="pre">WashingRulePack::evaluate</span></code> directly; they
+do not include application-level input acquisition or hardware control.</p>
+<p>Linux builds also include synthetic-model Bayesian cases: in-memory model
+loading, normalisation, marginalisation, feedback and state serialisation.
+The feedback case includes resetting the test value after each update.
+<code class="docutils literal notranslate"><span class="pre">bayes_load_model_bytes</span></code> measures parsing an in-memory blob, not filesystem
+I/O. The fixtures are illustrative, not the washing reference model.</p>
+<p>Bare-metal builds omit the Bayesian cases by default. The experimental
+<code class="docutils literal notranslate"><span class="pre">XPERT_BENCH_BAYES</span></code> define includes them only on a target with a working
+C++ runtime, dynamic allocation and static-object initialisation. It does not
+establish that those requirements are met. Capture the model allocation,
+state size and section sizes separately; timing output alone does not measure
+RAM or ROM.</p>
+</section>
+<section id="host-baseline">
+<h2><span class="section-number">5.2. </span>Host baseline<a class="headerlink" href="#host-baseline" title="Link to this heading"></a></h2>
+<p>These are the only measured numbers in this repository, and they are <strong>not
+target numbers</strong>. They were taken on an x86-64 desktop so that the benchmark
+harness has a recorded value to compare against later, and so that a change in
+the harness or in the engines shows up as a number rather than as nothing.
+Nothing below answers the question a target budget asks: what your part does.</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-number">Table 5.3 </span><span class="caption-text">Measured on this host, not a target</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 36.2%" />
+<col style="width: 14.9%" />
+<col style="width: 48.9%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Case</p></th>
+<th class="head"><p>ns per call (measured, not a target)</p></th>
+<th class="head"><p>what it runs</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rule_pipeline_1</span></code></p></td>
+<td><p>46</p></td>
+<td><p>one-garment <code class="docutils literal notranslate"><span class="pre">WashingRulePack::evaluate</span></code>, full cascade</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rule_pipeline_8</span></code></p></td>
+<td><p>143</p></td>
+<td><p>eight-garment cascade (inputs prepared before timing)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rule_derive_only</span></code></p></td>
+<td><p>3</p></td>
+<td><p>load derivation only</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rule_route_only</span></code></p></td>
+<td><p>35</p></td>
+<td><p>program routing only</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bayes_normalize</span></code></p></td>
+<td><p>81</p></td>
+<td><p>posterior normalisation over one attribute</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bayes_marginalize</span></code></p></td>
+<td><p>1003</p></td>
+<td><p>marginalisation across an upstream dimension</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bayes_update_alpha</span></code></p></td>
+<td><p>187</p></td>
+<td><p>one <code class="docutils literal notranslate"><span class="pre">apply_feedback</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bayes_load_model_bytes</span></code></p></td>
+<td><p>15471</p></td>
+<td><p>parsing an in-memory model blob (not filesystem I/O)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">state_export</span></code></p></td>
+<td><p>4059</p></td>
+<td><p>serialising the posterior</p></td>
+</tr>
+</tbody>
+</table>
+<p>Measurement conditions, because a number without them is not a measurement:
+Intel Core i7-14650HX, Linux 7.0.0-28-generic, gcc 13.3.0, <code class="docutils literal notranslate"><span class="pre">Release</span></code>,
+<code class="docutils literal notranslate"><span class="pre">-O2</span></code> as the conan profile provides it, single run per repeat block, three
+consecutive runs agreeing within 2% (the table quotes the middle run). The
+Bayesian fixtures are illustrative, not the washing reference model, and the
+binary is executed in place rather than deployed.</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>benchmark/script/run_bench.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--config<span class="w"> </span>host/bench_config_host_x86_64.json
+</pre></div>
+</div>
+<p>That command needs no workaround, and the fact that it once needed two is the
+point of it. The first attempt failed twice over – no <code class="docutils literal notranslate"><span class="pre">etl</span></code> include path for a
+C++ consumer, and <code class="docutils literal notranslate"><span class="pre">gcov</span></code> symbols missing from a <code class="docutils literal notranslate"><span class="pre">Release</span></code> build – and both
+were properties of the packaging rather than of the benchmark. They are fixed in
+the declared <code class="docutils literal notranslate"><span class="pre">conanfile.py</span></code> fork (see the last bullet under Known limitations),
+so this run is now also the packaging regression proof: it links only
+<code class="docutils literal notranslate"><span class="pre">xpert::xpert_cpp</span></code> and adds no include path of its own.</p>
+<p>What this baseline does <strong>not</strong> support: any statement about an MCU or SoC. A
+desktop core with an out-of-order pipeline and a deep cache is not a stand-in
+for a 64 MHz Cortex-M4, and the ratio between the two is not a constant.</p>
+</section>
+<section id="known-limitations">
+<h2><span class="section-number">5.3. </span>Known limitations<a class="headerlink" href="#known-limitations" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The rule-engine headers are freestanding-clean: they no longer include
+<code class="docutils literal notranslate"><span class="pre">&lt;cmath&gt;</span></code>. The remaining <code class="docutils literal notranslate"><span class="pre">-ffreestanding</span></code> conflict in the benchmark
+template comes from the pinned etl 20.47.1, whose <code class="docutils literal notranslate"><span class="pre">limits.h</span></code> includes
+<code class="docutils literal notranslate"><span class="pre">&lt;math.h&gt;</span></code> unconditionally. The rule engine’s Cortex-M readiness is
+already demonstrated by the QEMU vector build (<code class="docutils literal notranslate"><span class="pre">--specs=nosys.specs</span></code>, no
+<code class="docutils literal notranslate"><span class="pre">-ffreestanding</span></code>); the benchmark template’s flag set is a separate,
+template-owned compatibility question.</p></li>
+<li><p>The benchmark framework emits <code class="docutils literal notranslate"><span class="pre">CASE_ERROR</span></code> for a failed case and withholds
+that case’s <code class="docutils literal notranslate"><span class="pre">RESULT</span></code> line; its exit status is non-zero if any case failed.
+This paragraph used to say the opposite – that the return value reflected only
+the last case – which was true until that behaviour was fixed and became a
+limitation the page kept reporting after it had stopped existing.</p></li>
+<li><p>File-based <code class="docutils literal notranslate"><span class="pre">load_model</span></code>, heap-allocation measurements and full benchmark
+image linking remain to be verified on each target.</p></li>
+<li><p>A <strong>C++ consumer could not link the package at all</strong>, and the two reasons are worth
+keeping because neither was visible from inside this repository. The generated
+<code class="docutils literal notranslate"><span class="pre">xpert_cpp</span></code> component carried no <code class="docutils literal notranslate"><span class="pre">etl</span></code> dependency: its <code class="docutils literal notranslate"><span class="pre">requires</span></code> was built from the
+metadata target name <code class="docutils literal notranslate"><span class="pre">etl::etl</span></code>, which Conan reads as package <code class="docutils literal notranslate"><span class="pre">etl</span></code> plus component
+<code class="docutils literal notranslate"><span class="pre">etl</span></code>, and it checks only the package half – a header-only dependency that declares no
+components therefore contributed nothing, silently. The requires also passed no
+<code class="docutils literal notranslate"><span class="pre">transitive_headers</span></code>, so the includes were not propagated either. Measured with a
+minimal consumer that links only <code class="docutils literal notranslate"><span class="pre">xpert::xpert_cpp</span></code>: <code class="docutils literal notranslate"><span class="pre">fatal</span> <span class="pre">error:</span> <span class="pre">etl/span.h:</span> <span class="pre">no</span> <span class="pre">such</span>
+<span class="pre">file</span> <span class="pre">or</span> <span class="pre">directory</span></code>, and no <code class="docutils literal notranslate"><span class="pre">etl-config.cmake</span></code> among its generators. In the same run,
+<code class="docutils literal notranslate"><span class="pre">conan</span> <span class="pre">install</span> <span class="pre">--requires=xpert</span> <span class="pre">--build=missing</span></code> in <code class="docutils literal notranslate"><span class="pre">Release</span></code> produced a library full
+of <code class="docutils literal notranslate"><span class="pre">__gcov_init</span></code> calls, because instrumentation ignored the build type. Both are fixed in
+a declared fork of <code class="docutils literal notranslate"><span class="pre">conanfile.py</span></code>, and <code class="docutils literal notranslate"><span class="pre">packaging_gate.py</span></code> reds if either fix is
+removed. The behavioural proof stays here rather than in CI, since it needs a built package
+and a compiler: the host baseline above links only <code class="docutils literal notranslate"><span class="pre">xpert::xpert_cpp</span></code> and adds no include
+path of its own, so it cannot compile unless the propagation works.</p></li>
+</ul>
+</section>
+<section id="acceptance-remains-pending">
+<h2><span class="section-number">5.4. </span>Acceptance remains pending<a class="headerlink" href="#acceptance-remains-pending" title="Link to this heading"></a></h2>
+<p>For the rule path the plan’s acceptance limits are at most 100 µs per
+decision, 16 KiB static RAM, no heap and no <code class="docutils literal notranslate"><span class="pre">exp</span></code>/<code class="docutils literal notranslate"><span class="pre">log</span></code> on the decision
+path. The stricter 50 µs / 8 KiB numbers are performance targets. Measurements
+must record the board, toolchain, configuration and workload. No conclusion
+about Bayesian execution on an MCU is possible until those measurements exist.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="verification.html" class="btn btn-neutral float-left" title="4. What has run, and what has not" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../compliance/index.html" class="btn btn-neutral float-right" title="6. Compliance" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, HeT-FTI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

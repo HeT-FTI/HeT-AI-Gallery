@@ -1,0 +1,468 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bayesian engine &mdash; xpert 0.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=db4ced98" />
+
+  
+    <link rel="shortcut icon" href="../_static/ALL_xpert_logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a58bc63e"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sidebar.js?v=cd59f2f2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Domain packs" href="pack.html" />
+    <link rel="prev" title="Rule engine" href="rule.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            xpert
+              <img src="../_static/ALL_xpert_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">1. Getting started: a first decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">2. Installing and consuming xpert</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">3. Architecture: observation, decision, feedback</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../framework/index.html">1. Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/core-abstractions.html">2. Core abstractions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/engines.html">3. Two engines: rule vs Bayesian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/vocabulary.html">4. Domain vocabulary and name bridging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/symbols.html">5. Symbols, units and frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/conventions.html">6. Conventions and error codes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/cost-model.html">7. What the zero-heap design costs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/fidelity.html">8. How much an example proves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/glossary.html">9. Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bayesian adaptation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/index.html">1. The Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/the-model.html">2. What a Bayesian model is here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/mathematics.html">3. The mathematics of a counted posterior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/learning-from-feedback.html">4. Learning from feedback: what one call changes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/adaptation-curves.html">5. What adaptation looks like over time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/simulated-behaviour.html">6. What the simulations show, and what they do not</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Domain examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/washing_machine.html">1. Washing machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dryer.html">2. Dryer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dishwasher.html">3. Dishwasher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/refrigerator.html">4. Refrigerator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/hvac_mode.html">5. Air conditioner</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/water_heater.html">6. Water heater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/irrigation.html">7. Irrigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ev_charging.html">8. EV charging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/maintenance.html">9. Maintenance decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/triage.html">10. Work-item triage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides by task</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/index.html">1. Guides by task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/choose-engine.html">2. Choosing an engine for this task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/write-a-rule-pack.html">3. Writing a rule pack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/load-a-bayes-model.html">4. Loading a Bayes model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/apply-feedback.html">5. Applying feedback</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/thresholds-and-safety.html">6. Thresholds and safety roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/c-and-cpp-callers.html">7. Calling the same kernel from C and from C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/python-and-sil.html">8. What Python can do, and what it cannot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/mcu-and-zero-heap.html">9. What must hold to run on an MCU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/verify-a-pack.html">10. Proving a pack is correct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/add-a-domain.html">11. Adding a domain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/walkthrough.html">12. One load, step by step</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core.html">Core types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rule.html">Rule engine</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Bayesian engine</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#this-group-serves">This group serves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#entry-points">Entry points</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#data-shapes">Data shapes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#missing-observations">Missing observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#two-cases-the-schema-s-own-comment-describes-as-three">Two cases the schema’s own comment describes as three</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#when-it-says-no">When it says no</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-this-group-does-not-do">What this group does not do</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#related">Related</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="pack.html">Domain packs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform.html">Platform primitives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">C and Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Domain examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Evidence and limits</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/capabilities.html">1. What each capability owes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/boundaries.html">2. What the library does not do</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/usage.html">3. The claim ledger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/verification.html">4. What has run, and what has not</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/mcu-soc.html">5. MCU and SoC benchmark status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compliance/index.html">6. Compliance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development and provenance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development/index.html">1. Development and provenance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/reproducing.html">2. Reproducing the numbers on this site</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/sop.html">3. Changing a page safely</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xpert</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Bayesian engine</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/reference/bayes.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="bayesian-engine">
+<h1>Bayesian engine<a class="headerlink" href="#bayesian-engine" title="Link to this heading"></a></h1>
+<p>The adaptive engine: a model and an observation go in, a distribution comes out.
+Explicit feedback updates the posterior, or is refused with an error.</p>
+<section id="this-group-serves">
+<h2>This group serves<a class="headerlink" href="#this-group-serves" title="Link to this heading"></a></h2>
+<p>Read this page when you load a model file, ask it for a recommendation, or apply
+feedback to it. The nine Bayesian packs shipped with the library are declared in
+this shape; the model they produce is a uniform prior, not a trained one.</p>
+</section>
+<section id="entry-points">
+<h2>Entry points<a class="headerlink" href="#entry-points" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 22.0%" />
+<col style="width: 22.0%" />
+<col style="width: 32.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Entry</p></th>
+<th class="head"><p>Input</p></th>
+<th class="head"><p>Returns</p></th>
+<th class="head"><p>Failure</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">load_model</span></code></p></td>
+<td><p>a file path</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Expected&lt;Model&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_MODEL_SCHEMA</span></code> when the file cannot be read or its header is malformed; <code class="docutils literal notranslate"><span class="pre">XPERT_ERR_MODEL_SHAPE</span></code> when the parsed header lacks a field the loader requires</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">load_model_bytes</span></code></p></td>
+<td><p>the same bytes in memory</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Expected&lt;Model&gt;</span></code></p></td>
+<td><p>the same two codes, for the same reasons</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">serialize_model</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">Model</span></code></p></td>
+<td><p>the model bytes</p></td>
+<td><p>cannot fail; it walks the parsed structure and writes it out</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">infer</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">Model</span></code> and an <code class="docutils literal notranslate"><span class="pre">InferenceRequest</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Expected&lt;Recommendation&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_FEEDBACK_RANGE</span></code> when a required observation is missing or outside its vocabulary; the per-attribute error otherwise</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">infer_attribute</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">Model</span></code>, the observation, and one target name</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Expected&lt;AttrDist&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_STATE_CORRUPT</span></code> when the stored distribution cannot be normalised</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">apply_feedback</span></code></p></td>
+<td><p>a mutable <code class="docutils literal notranslate"><span class="pre">Model</span></code> and a <code class="docutils literal notranslate"><span class="pre">BayesFeedback</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">xpert_err_t</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_FEEDBACK_INCONSISTENT</span></code> for a contradictory selection, <code class="docutils literal notranslate"><span class="pre">XPERT_ERR_FEEDBACK_RANGE</span></code> for a value outside the support, <code class="docutils literal notranslate"><span class="pre">XPERT_ERR_MODEL_SHAPE</span></code> for an unknown target</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">inject_direct_prior</span></code></p></td>
+<td><p>an <code class="docutils literal notranslate"><span class="pre">Array</span></code>, a cell, a preferred index and two weights</p></td>
+<td><p>nothing</p></td>
+<td><p>cannot fail; a loop of writes into an array the caller owns</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">parse_json</span></code></p></td>
+<td><p>JSON text</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Expected&lt;Json&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_MODEL_SCHEMA</span></code> on any syntax the parser rejects</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">infer</span></code> validates the request first and then walks <code class="docutils literal notranslate"><span class="pre">topology_order</span></code>; a
+failure at either stage is returned as-is, so the code you see is the one the
+failing attribute produced (<code class="docutils literal notranslate"><span class="pre">infer.hpp:1102</span></code>).</p>
+</section>
+<section id="data-shapes">
+<h2>Data shapes<a class="headerlink" href="#data-shapes" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 32.0%" />
+<col style="width: 26.0%" />
+<col style="width: 22.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Shape</p></th>
+<th class="head"><p>What it holds</p></th>
+<th class="head"><p>Units and frame</p></th>
+<th class="head"><p>Default meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Array</span></code></p></td>
+<td><p>a dtype tag, a shape, and float or int32 payload</p></td>
+<td><p>float32 or int32, little-endian, row-major (<code class="docutils literal notranslate"><span class="pre">model.hpp:29</span></code>)</p></td>
+<td><p>an empty shape with empty payload</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Model</span></code></p></td>
+<td><p>schema and model versions, shared vocabularies, an order, the attributes</p></td>
+<td><p>versions are format strings, not the library version</p></td>
+<td><p>empty strings, empty order, no attributes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Attribute</span></code></p></td>
+<td><p>one target’s model kind, condition schema, support, gate, constraints and arrays</p></td>
+<td><p>the arrays carry the prior counts</p></td>
+<td><p>all fields empty, so the attribute cannot be evaluated</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Recommendation</span></code></p></td>
+<td><p>recommended values, per-target option lists, full distributions</p></td>
+<td><p>no unit; the domain’s output vocabulary defines each value</p></td>
+<td><p>three nulls until <code class="docutils literal notranslate"><span class="pre">infer</span></code> fills them</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">BayesFeedback</span></code></p></td>
+<td><p>the observed conditions, the chosen values, the values that were recommended</p></td>
+<td><p>no unit</p></td>
+<td><p>empty observation, no selections</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Json</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">Kind</span></code> tag plus the matching payload</p></td>
+<td><p>no unit; numbers keep integer and float apart</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Kind::Null</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>Every Bayesian pack delivered with the library builds a uniform prior over its
+support: the counts start equal, so an unseen cell falls back to that same
+distribution (claim <code class="docutils literal notranslate"><span class="pre">dryer-bayes-skeleton</span></code>). Nine domains have such a pack and
+the tenth, washing machine, does not, because its Bayesian side is a runtime
+model file rather than a compiled schema — the rule list carries all ten and the
+Bayesian list carries nine (<code class="docutils literal notranslate"><span class="pre">domain_list.hpp:39</span></code>, <code class="docutils literal notranslate"><span class="pre">domain_list.hpp:49</span></code>).</p>
+</section>
+<section id="missing-observations">
+<h2>Missing observations<a class="headerlink" href="#missing-observations" title="Link to this heading"></a></h2>
+<p>A dimension of <cite>condition_schema</cite> says what to do when its field does not
+arrive, in a <cite>missing_rule</cite> member. The library recognises <strong>one</strong> value that
+changes the answer:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 28.0%" />
+<col style="width: 28.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p><cite>missing_rule</cite></p></th>
+<th class="head"><p>the field is absent</p></th>
+<th class="head"><p>the field is sent but cannot be placed</p></th>
+<th class="head"><p>vocabulary check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;m0_fallback&quot;</span></code></p></td>
+<td><p>accepted; the attribute falls back to its <cite>m0_alpha</cite> array</p></td>
+<td><p>accepted; the locator answers <code class="docutils literal notranslate"><span class="pre">-1</span></code> and it is the same fallback</p></td>
+<td><p>skipped</p></td>
+</tr>
+<tr class="row-odd"><td><p>anything else, including nothing</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_FEEDBACK_RANGE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_FEEDBACK_RANGE</span></code></p></td>
+<td><p>enforced</p></td>
+</tr>
+</tbody>
+</table>
+<p><cite>validate_request</cite> reads the rule at <code class="docutils literal notranslate"><span class="pre">infer.hpp:1029</span></code> and turns exactly one
+string into permission — <code class="docutils literal notranslate"><span class="pre">soft</span></code> is <code class="docutils literal notranslate"><span class="pre">rule</span> <span class="pre">==</span> <span class="pre">&quot;m0_fallback&quot;</span></code>
+(<code class="docutils literal notranslate"><span class="pre">infer.hpp:1030</span></code>). An absent field on a dimension that is not soft is refused
+there (<code class="docutils literal notranslate"><span class="pre">infer.hpp:1042</span></code>), and a dimension carrying <cite>binarize_members</cite> skips the
+same check for a different reason (<code class="docutils literal notranslate"><span class="pre">infer.hpp:1044</span></code>). Where a check does run, a
+categorical has to be a member of <code class="docutils literal notranslate"><span class="pre">shared.vocabularies[domain]</span></code>
+(<code class="docutils literal notranslate"><span class="pre">infer.hpp:1070</span></code>, <code class="docutils literal notranslate"><span class="pre">infer.hpp:1081</span></code>), and a binned value has to satisfy
+<code class="docutils literal notranslate"><span class="pre">lo</span> <span class="pre">&lt;</span> <span class="pre">v</span> <span class="pre">&lt;=</span> <span class="pre">hi</span></code> against the first and last edge: the lower edge itself is not a
+usable value, the upper one is (<code class="docutils literal notranslate"><span class="pre">infer.hpp:1064</span></code>). Only a dimension whose
+<cite>source</cite> begins with <cite>observed</cite> is checked at all; an <cite>upstream</cite> dimension is
+not (<code class="docutils literal notranslate"><span class="pre">infer.hpp:1022</span></code>).</p>
+</section>
+<section id="two-cases-the-schema-s-own-comment-describes-as-three">
+<h2>Two cases the schema’s own comment describes as three<a class="headerlink" href="#two-cases-the-schema-s-own-comment-describes-as-three" title="Link to this heading"></a></h2>
+<p>The comment above <cite>validate_request</cite> names three cases — <cite>m0_fallback</cite>,
+<cite>safe_abstain</cite>, and a default it calls <cite>weight_missing</cite>. Two of them are the
+same case:</p>
+<ul class="simple">
+<li><p><strong>`safe_abstain` and an absent `missing_rule` are refused identically.</strong> The
+fallback compares against the literal <code class="docutils literal notranslate"><span class="pre">&quot;safe_abstain&quot;</span></code> (<code class="docutils literal notranslate"><span class="pre">infer.hpp:701</span></code>)
+and against the empty string (<code class="docutils literal notranslate"><span class="pre">infer.hpp:704</span></code>), and both return
+<code class="docutils literal notranslate"><span class="pre">XPERT_ERR_FEEDBACK_RANGE</span></code> — as <cite>validate_request</cite> does for both. A model
+that writes <cite>safe_abstain</cite> and one that writes nothing cannot be told apart
+by their behaviour.</p></li>
+<li><p><strong>The value</strong> <code class="docutils literal notranslate"><span class="pre">&quot;weight_missing&quot;</span></code> <strong>is not a literal this library compares.</strong> It is the
+name the fallback gives its own empty-string branch, so writing it as a
+<em>value</em> reaches neither named branch: <cite>validate_request</cite> treats it as strict,
+because it is not <cite>m0_fallback</cite>, while <cite>conditional_dist</cite> treats it as soft,
+because it is not <cite>safe_abstain</cite> and not empty. <cite>infer</cite> and <cite>apply_feedback</cite>
+validate first (<code class="docutils literal notranslate"><span class="pre">infer.hpp:1094</span></code>, <code class="docutils literal notranslate"><span class="pre">update.hpp:149</span></code>) and refuse;
+<cite>infer_attribute</cite> does not validate (<code class="docutils literal notranslate"><span class="pre">infer.hpp:796</span></code>) and falls back. The
+same model file answers differently depending on which entry point you call.</p></li>
+</ul>
+<p>Both statements were measured rather than read off the comment. With a
+one-attribute categorical model and the observation absent: <cite>m0_fallback</cite>
+passes <cite>validate_request</cite> and <cite>conditional_dist</cite> returns the <cite>m0_alpha</cite>
+distribution; absent, <cite>safe_abstain</cite> and <cite>weight_missing</cite> all return
+<cite>XPERT_ERR_FEEDBACK_RANGE</cite> from <cite>validate_request</cite>; and <cite>conditional_dist</cite>
+refuses the first two while returning the fallback for <cite>weight_missing</cite>.</p>
+</section>
+<section id="when-it-says-no">
+<h2>When it says no<a class="headerlink" href="#when-it-says-no" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 42.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Code</p></th>
+<th class="head"><p>Condition</p></th>
+<th class="head"><p>What to do</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_MODEL_SCHEMA</span></code></p></td>
+<td><p>the file cannot be opened (<code class="docutils literal notranslate"><span class="pre">model.cpp:54</span></code>), or is shorter than the four-byte length prefix (<code class="docutils literal notranslate"><span class="pre">:61</span></code>), or the prefix ends past the file (<code class="docutils literal notranslate"><span class="pre">:81</span></code>), or the header is not JSON (<code class="docutils literal notranslate"><span class="pre">:89</span></code>)</p></td>
+<td><p>check the path and that the file is a whole model.bin, not a truncated copy</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_MODEL_SHAPE</span></code></p></td>
+<td><p>the header parsed but a required member is missing or the wrong type, such as the attribute list (<code class="docutils literal notranslate"><span class="pre">model.cpp:99</span></code>)</p></td>
+<td><p>regenerate the model with the tool that wrote it; do not hand-edit the header</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_FEEDBACK_RANGE</span></code></p></td>
+<td><p>a required observation is absent or outside its vocabulary (<code class="docutils literal notranslate"><span class="pre">infer.hpp:1042</span></code>), or a feedback value is not in the target’s support</p></td>
+<td><p>supply a value the vocabulary contains, or mark the dimension as one that may fall back</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_FEEDBACK_INCONSISTENT</span></code></p></td>
+<td><p>the selections contradict each other structurally (<code class="docutils literal notranslate"><span class="pre">update.hpp:155</span></code>)</p></td>
+<td><p>drop or correct one selection; a whole feedback is refused, not repaired</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_STATE_CORRUPT</span></code></p></td>
+<td><p>a stored distribution sums to zero or otherwise cannot be normalised (<code class="docutils literal notranslate"><span class="pre">infer.hpp:145</span></code>)</p></td>
+<td><p>reload the model, or rebuild the prior; the stored state, not the request, is the problem</p></td>
+</tr>
+</tbody>
+</table>
+<p>The enum declares more codes than this engine returns today.
+<code class="docutils literal notranslate"><span class="pre">XPERT_ERR_MODEL_VERSION</span></code>, <code class="docutils literal notranslate"><span class="pre">XPERT_ERR_STATE_VERSION</span></code> and <code class="docutils literal notranslate"><span class="pre">XPERT_ERR_STATE</span></code>
+have no producer in this library, so a caller branching on one of them branches
+on a case that does not arise yet.</p>
+</section>
+<section id="what-this-group-does-not-do">
+<h2>What this group does not do<a class="headerlink" href="#what-this-group-does-not-do" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>It does not train. Feedback moves counts in a model that was already
+delivered; nothing here fits a model from a corpus.</p></li>
+<li><p>It does not promise that an example pack is calibrated. The nine shipped packs
+are uniform priors, and their outputs are not validated for effectiveness.</p></li>
+<li><p>It does not list internals: the parsing and normalisation helpers are outside
+the contract.</p></li>
+<li><p>It does not promise cycle counts or accuracy.</p></li>
+</ul>
+</section>
+<section id="related">
+<h2>Related<a class="headerlink" href="#related" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>the values a recommendation is built from: <a class="reference internal" href="core.html"><span class="doc">Core types</span></a></p></li>
+<li><p>why the two engines are separate: <a class="reference internal" href="../framework/engines.html"><span class="doc">Two engines: rule vs Bayesian</span></a></p></li>
+<li><p>the model format at a glance: <a class="reference internal" href="api.html"><span class="doc">C and Python API</span></a></p></li>
+</ul>
+<p>Three claim ids cover part of this page. <code class="docutils literal notranslate"><span class="pre">bayes-golden-kat</span></code> covers agreement
+with the recorded reference values. <code class="docutils literal notranslate"><span class="pre">f2-bayes-frozen-fallback</span></code> covers the
+split between a learned cell and the fixed missing-observation fallback.
+<code class="docutils literal notranslate"><span class="pre">dryer-bayes-skeleton</span></code> covers the fact that a delivered pack is a
+uniform-prior schema rather than a trained model. No claim in the ledger covers
+<code class="docutils literal notranslate"><span class="pre">Array</span></code>, <code class="docutils literal notranslate"><span class="pre">Attribute</span></code> or <code class="docutils literal notranslate"><span class="pre">Json</span></code> as shapes; those are read from
+<code class="docutils literal notranslate"><span class="pre">model.hpp</span></code> and <code class="docutils literal notranslate"><span class="pre">json.hpp</span></code>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="rule.html" class="btn btn-neutral float-left" title="Rule engine" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="pack.html" class="btn btn-neutral float-right" title="Domain packs" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, HeT-FTI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,595 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4. Loading a Bayes model &mdash; xpert 0.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=db4ced98" />
+
+  
+    <link rel="shortcut icon" href="../_static/ALL_xpert_logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a58bc63e"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sidebar.js?v=cd59f2f2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="5. Applying feedback" href="apply-feedback.html" />
+    <link rel="prev" title="3. Writing a rule pack" href="write-a-rule-pack.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            xpert
+              <img src="../_static/ALL_xpert_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">1. Getting started: a first decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">2. Installing and consuming xpert</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">3. Architecture: observation, decision, feedback</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../framework/index.html">1. Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/core-abstractions.html">2. Core abstractions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/engines.html">3. Two engines: rule vs Bayesian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/vocabulary.html">4. Domain vocabulary and name bridging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/symbols.html">5. Symbols, units and frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/conventions.html">6. Conventions and error codes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/cost-model.html">7. What the zero-heap design costs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/fidelity.html">8. How much an example proves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/glossary.html">9. Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bayesian adaptation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/index.html">1. The Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/the-model.html">2. What a Bayesian model is here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/mathematics.html">3. The mathematics of a counted posterior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/learning-from-feedback.html">4. Learning from feedback: what one call changes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/adaptation-curves.html">5. What adaptation looks like over time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/simulated-behaviour.html">6. What the simulations show, and what they do not</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Domain examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/washing_machine.html">1. Washing machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dryer.html">2. Dryer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dishwasher.html">3. Dishwasher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/refrigerator.html">4. Refrigerator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/hvac_mode.html">5. Air conditioner</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/water_heater.html">6. Water heater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/irrigation.html">7. Irrigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ev_charging.html">8. EV charging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/maintenance.html">9. Maintenance decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/triage.html">10. Work-item triage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides by task</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">1. Guides by task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="choose-engine.html">2. Choosing an engine for this task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="write-a-rule-pack.html">3. Writing a rule pack</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">4. Loading a Bayes model</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#the-task">4.1. The task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-you-need">4.2. What you need</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#a-minimal-program">4.3. A minimal program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#where-the-numbers-come-from">4.4. Where the numbers come from</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-it-goes-wrong">4.5. How it goes wrong</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#evidence">4.6. Evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#figure">4.7. Figure</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="apply-feedback.html">5. Applying feedback</a></li>
+<li class="toctree-l1"><a class="reference internal" href="thresholds-and-safety.html">6. Thresholds and safety roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="c-and-cpp-callers.html">7. Calling the same kernel from C and from C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python-and-sil.html">8. What Python can do, and what it cannot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mcu-and-zero-heap.html">9. What must hold to run on an MCU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verify-a-pack.html">10. Proving a pack is correct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="add-a-domain.html">11. Adding a domain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="walkthrough.html">12. One load, step by step</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/core.html">Core types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/rule.html">Rule engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bayes.html">Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/pack.html">Domain packs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/platform.html">Platform primitives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api.html">C and Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/examples.html">Domain examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Evidence and limits</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/capabilities.html">1. What each capability owes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/boundaries.html">2. What the library does not do</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/usage.html">3. The claim ledger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/verification.html">4. What has run, and what has not</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/mcu-soc.html">5. MCU and SoC benchmark status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compliance/index.html">6. Compliance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development and provenance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development/index.html">1. Development and provenance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/reproducing.html">2. Reproducing the numbers on this site</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/sop.html">3. Changing a page safely</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xpert</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">4. </span>Loading a Bayes model</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guides/load-a-bayes-model.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="loading-a-bayes-model">
+<h1><span class="section-number">4. </span>Loading a Bayes model<a class="headerlink" href="#loading-a-bayes-model" title="Link to this heading"></a></h1>
+<p>A <code class="docutils literal notranslate"><span class="pre">model.bin</span></code> is a JSON header followed by a block of numbers the header
+points into. This page answers what the loader requires, what it copies, and
+which malformed files it accepts. It does not answer how a model is produced:
+this library trains nothing.</p>
+<table class="page-card docutils align-default" id="id1">
+<caption><span class="caption-number">Table 4.2 </span><span class="caption-text">Page card</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><strong>Audience</strong></p></td>
+<td><p>an engineer who has been handed a <code class="docutils literal notranslate"><span class="pre">model.bin</span></code> and has to decide whether
+to trust it</p></td>
+<td><p><strong>Question</strong></p></td>
+<td><p>what must the file contain, and what will the loader accept without
+telling me?</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Before you start</strong></p></td>
+<td><p>a model file or the builder that writes one, a C++17 compiler and the
+ETL headers</p></td>
+<td><p><strong>After this page</strong></p></td>
+<td><p>you can say which header fields the loader validates, which it copies
+unchecked, and what each refusal code means</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Evidence</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bayes-golden-kat</span></code>, <code class="docutils literal notranslate"><span class="pre">f2-bayes-observation-discriminates</span></code></p></td>
+<td><p><strong>Out of range</strong></p></td>
+<td><p>fitting a model from data; there is no trainer here, and
+<a class="reference internal" href="../reference/bayes.html"><span class="doc">Bayesian engine</span></a> lists the entry points without a format</p></td>
+</tr>
+</tbody>
+</table>
+<section id="the-task">
+<h2><span class="section-number">4.1. </span>The task<a class="headerlink" href="#the-task" title="Link to this heading"></a></h2>
+<p>You are going to load a file, ask it a question and act on the answer. Three
+things can go wrong first: the file is not what it claims, it is what it claims
+but missing a member, or it is well formed and says something you did not
+expect. Only the first two are errors. The format matters line by line because
+the loader is where every promise about the model is kept or inherited:</p>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 4.3 </span><span class="caption-text">Three layers, one file</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 38.0%" />
+<col style="width: 38.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Layer</p></th>
+<th class="head"><p>What it is</p></th>
+<th class="head"><p>What the loader does with it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>length prefix</p></td>
+<td><p>four bytes, little-endian <code class="docutils literal notranslate"><span class="pre">uint32</span></code>, the header’s size</p></td>
+<td><p>reads it first (<code class="docutils literal notranslate"><span class="pre">model.cpp:76</span></code>), refuses a header that would run past
+the end (<code class="docutils literal notranslate"><span class="pre">model.cpp:82</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>header</p></td>
+<td><p>JSON: a schema version, shared vocabularies, one entry per attribute</p></td>
+<td><p>parses it, then copies the members it knows; the rest is preserved</p></td>
+</tr>
+<tr class="row-even"><td><p>body</p></td>
+<td><p>raw <code class="docutils literal notranslate"><span class="pre">float32</span></code> or <code class="docutils literal notranslate"><span class="pre">int32</span></code>, no padding, addressed by byte offset</p></td>
+<td><p>copies each array out by the named offset, one bounds check each
+(<code class="docutils literal notranslate"><span class="pre">model.cpp:137</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+<p>There is no checksum, no compression and no alignment requirement, which is why
+a file can load successfully and still be wrong: the loader validates
+addresses, not meaning. Every header field is read; the third column below is
+the part that surprises people.</p>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-number">Table 4.4 </span><span class="caption-text">Header fields and what the loader does</span><a class="headerlink" href="#id3" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 46.0%" />
+<col style="width: 32.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>What the loader does with it</p></th>
+<th class="head"><p>Refuses when</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">schema_version</span></code></p></td>
+<td><p>copied to the model</p></td>
+<td><p>absent or empty (<code class="docutils literal notranslate"><span class="pre">model.cpp:95</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">model_version</span></code></p></td>
+<td><p>copied; empty when absent</p></td>
+<td><p>never (<code class="docutils literal notranslate"><span class="pre">model.cpp:104</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">shared</span></code></p></td>
+<td><p>copied whole; inference reads its vocabularies here</p></td>
+<td><p>never (<code class="docutils literal notranslate"><span class="pre">model.cpp:105</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">topology_order</span></code></p></td>
+<td><p>concatenated; <code class="docutils literal notranslate"><span class="pre">infer</span></code> walks it in order</p></td>
+<td><p>never (<code class="docutils literal notranslate"><span class="pre">model.cpp:106</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">attributes</span></code></p></td>
+<td><p>one <code class="docutils literal notranslate"><span class="pre">Attribute</span></code> per element</p></td>
+<td><p>not an array (<code class="docutils literal notranslate"><span class="pre">model.cpp:98</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">target_attribute</span></code></p></td>
+<td><p>read unconditionally, used as the map key</p></td>
+<td><p>never: a missing one becomes <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> (<code class="docutils literal notranslate"><span class="pre">model.cpp:114</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model_kind</span></code></p></td>
+<td><p>stored, never interpreted</p></td>
+<td><p>never (<code class="docutils literal notranslate"><span class="pre">model.cpp:115</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">condition_schema</span></code>, <code class="docutils literal notranslate"><span class="pre">support</span></code>, <code class="docutils literal notranslate"><span class="pre">gate</span></code>, <code class="docutils literal notranslate"><span class="pre">constraints</span></code></p></td>
+<td><p>copied if present, <code class="docutils literal notranslate"><span class="pre">null</span></code> otherwise</p></td>
+<td><p>never (<code class="docutils literal notranslate"><span class="pre">model.cpp:116</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">m0_frozen</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code> only for a present boolean</p></td>
+<td><p>never: absent means <code class="docutils literal notranslate"><span class="pre">false</span></code> (<code class="docutils literal notranslate"><span class="pre">model.cpp:120</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">arrays</span></code></p></td>
+<td><p>iterated; each name becomes a key inference looks up</p></td>
+<td><p>never: absent means no arrays (<code class="docutils literal notranslate"><span class="pre">model.cpp:122</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dtype</span></code></p></td>
+<td><p>selects the float or int payload</p></td>
+<td><p>anything but <code class="docutils literal notranslate"><span class="pre">float32</span></code> / <code class="docutils literal notranslate"><span class="pre">int32</span></code> (<code class="docutils literal notranslate"><span class="pre">model.cpp:148</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">shape</span></code></p></td>
+<td><p>multiplied for the byte count; row-major</p></td>
+<td><p>never; disagreement surfaces as the offset check</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">offset_bytes</span></code></p></td>
+<td><p>where this array starts in the body</p></td>
+<td><p>negative, or past the body’s end (<code class="docutils literal notranslate"><span class="pre">model.cpp:137</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="what-you-need">
+<h2><span class="section-number">4.2. </span>What you need<a class="headerlink" href="#what-you-need" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 36.0%" />
+<col style="width: 64.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Header</p></th>
+<th class="head"><p>What it is responsible for</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/engine/bayes/model.hpp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Model</span></code>, <code class="docutils literal notranslate"><span class="pre">Attribute</span></code>, <code class="docutils literal notranslate"><span class="pre">Array</span></code> and the three entry points:
+<code class="docutils literal notranslate"><span class="pre">load_model</span></code>, <code class="docutils literal notranslate"><span class="pre">load_model_bytes</span></code>, <code class="docutils literal notranslate"><span class="pre">serialize_model</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/engine/bayes/json.hpp</span></code></p></td>
+<td><p>the header’s JSON, and the accessors whose silent coercion is half of
+what this page is about</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/pack/uniform_model.hpp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">UniformModelBuilder</span></code>, a valid file without a trainer</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/engine/bayes/infer.hpp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">infer</span></code>, so the round trip can be shown answering rather than loading</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/api/xpert_api.h</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">xpert_bayes_load_model</span></code>, the C entry point that wraps the same parser</p></td>
+</tr>
+</tbody>
+</table>
+<p>Two rows deserve a sentence. <code class="docutils literal notranslate"><span class="pre">model_kind</span></code> is stored and never consulted, so a
+file claiming a kind this engine lacks loads and answers. And <code class="docutils literal notranslate"><span class="pre">offset_bytes</span></code>
+is bounds-checked but not overlap-checked: two arrays may point at the same
+bytes and you get both.</p>
+</section>
+<section id="a-minimal-program">
+<h2><span class="section-number">4.3. </span>A minimal program<a class="headerlink" href="#a-minimal-program" title="Link to this heading"></a></h2>
+<p>The program builds a three-by-three model, writes four unequal rows into it,
+serialises it, loads the bytes back, and asks the <em>loaded</em> model every cell.
+Nothing is re-implemented to make the table true: <code class="docutils literal notranslate"><span class="pre">serialize_model</span></code> and
+<code class="docutils literal notranslate"><span class="pre">load_model_bytes</span></code> are the shipped functions, and the gate links them.</p>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-number">Code 4.5 </span><span class="caption-text">docs/sphinx/examples/load_a_bayes_model.cxx — the model, its bytes, and the same model read back</span><a class="headerlink" href="#id4" title="Link to this code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">static</span><span class="w"> </span><span class="n">b</span><span class="o">::</span><span class="n">Model</span><span class="w"> </span><span class="nf">make_toy</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="n">b</span><span class="o">::</span><span class="n">Model</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xpert</span><span class="o">::</span><span class="n">pack</span><span class="o">::</span><span class="n">UniformModelBuilder</span><span class="p">(</span><span class="s">&quot;load-demo-v1&quot;</span><span class="p">)</span>
+<span class="linenos"> 3</span><span class="w">                         </span><span class="p">.</span><span class="n">add_condition</span><span class="p">(</span><span class="s">&quot;source&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;source&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;mains&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;well&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;tanker&quot;</span><span class="p">})</span>
+<span class="linenos"> 4</span><span class="w">                         </span><span class="p">.</span><span class="n">add_condition</span><span class="p">(</span><span class="s">&quot;demand&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;demand&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;low&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;normal&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;high&quot;</span><span class="p">})</span>
+<span class="linenos"> 5</span><span class="w">                         </span><span class="p">.</span><span class="n">add_categorical</span><span class="p">(</span><span class="s">&quot;mode&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;hold&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;treat&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;purge&quot;</span><span class="p">})</span>
+<span class="linenos"> 6</span><span class="w">                         </span><span class="p">.</span><span class="n">finish</span><span class="p">();</span>
+<span class="linenos"> 7</span><span class="w">    </span><span class="n">b</span><span class="o">::</span><span class="n">Array</span><span class="o">&amp;</span><span class="w"> </span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">attributes</span><span class="p">.</span><span class="n">at</span><span class="p">(</span><span class="s">&quot;mode&quot;</span><span class="p">).</span><span class="n">arrays</span><span class="p">.</span><span class="n">at</span><span class="p">(</span><span class="s">&quot;alpha&quot;</span><span class="p">);</span>
+<span class="linenos"> 8</span><span class="w">    </span><span class="c1">// cell = source * 3 + demand. Four cells hold unequal counts, which is what &quot;evidence&quot;</span>
+<span class="linenos"> 9</span><span class="w">    </span><span class="c1">// means to `is_empty_cell`; the other five stay at the builder&#39;s 1.0 and are empty.</span>
+<span class="linenos">10</span><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">int64_t</span><span class="w"> </span><span class="n">cells</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">};</span>
+<span class="linenos">11</span><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">counts</span><span class="p">[</span><span class="mi">4</span><span class="p">][</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="mf">6.0f</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0f</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0f</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mf">1.0f</span><span class="p">,</span><span class="w"> </span><span class="mf">6.0f</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0f</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mf">1.0f</span><span class="p">,</span><span class="w"> </span><span class="mf">6.0f</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0f</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mf">1.0f</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0f</span><span class="p">,</span><span class="w"> </span><span class="mf">6.0f</span><span class="p">}};</span>
+<span class="linenos">12</span><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">13</span><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">14</span><span class="w">            </span><span class="n">alpha</span><span class="p">.</span><span class="n">f32</span><span class="p">[</span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">cells</span><span class="p">[</span><span class="n">r</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">k</span><span class="p">)]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">counts</span><span class="p">[</span><span class="n">r</span><span class="p">][</span><span class="n">k</span><span class="p">];</span>
+<span class="linenos">15</span><span class="w">        </span><span class="p">}</span>
+<span class="linenos">16</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos">17</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">model</span><span class="p">;</span>
+<span class="linenos">18</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>The refusals frame a header by hand, which is what a broken writer produces.</p>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-number">Code 4.6 </span><span class="caption-text">docs/sphinx/examples/load_a_bayes_model.cxx — eight shapes the loader refuses</span><a class="headerlink" href="#id5" title="Link to this code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;refused by load_model_bytes:</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="linenos"> 2</span><span class="n">show</span><span class="p">(</span><span class="s">&quot;empty byte string&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">);</span>
+<span class="linenos"> 3</span><span class="n">show</span><span class="p">(</span><span class="s">&quot;length prefix past the end&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">overlong</span><span class="p">);</span>
+<span class="linenos"> 4</span><span class="n">show</span><span class="p">(</span><span class="s">&quot;header that is not JSON&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">frame</span><span class="p">(</span><span class="s">&quot;not json&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">));</span>
+<span class="linenos"> 5</span><span class="n">show</span><span class="p">(</span><span class="s">&quot;header without schema_version&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">frame</span><span class="p">(</span><span class="s">&quot;{}&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">));</span>
+<span class="linenos"> 6</span><span class="n">show</span><span class="p">(</span><span class="s">&quot;header without attributes&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">frame</span><span class="p">(</span><span class="sa">R</span><span class="s">&quot;</span><span class="dl">(</span><span class="s">{&quot;schema_version&quot;:&quot;v1&quot;}</span><span class="dl">)</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">));</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="n">Json</span><span class="w"> </span><span class="n">offset_header</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="o">::</span><span class="n">parse_json</span><span class="p">(</span><span class="n">header_bytes</span><span class="p">).</span><span class="n">value</span><span class="p">();</span>
+<span class="linenos"> 9</span><span class="n">offset_header</span><span class="p">.</span><span class="n">obj</span><span class="p">[</span><span class="s">&quot;attributes&quot;</span><span class="p">].</span><span class="n">arr</span><span class="p">.</span><span class="n">at</span><span class="p">(</span><span class="mi">0</span><span class="p">).</span><span class="n">obj</span><span class="p">[</span><span class="s">&quot;arrays&quot;</span><span class="p">].</span><span class="n">arr</span><span class="p">.</span><span class="n">at</span><span class="p">(</span><span class="mi">0</span><span class="p">).</span><span class="n">obj</span><span class="p">[</span><span class="s">&quot;offset_bytes&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">jint</span><span class="p">(</span><span class="mi">4096</span><span class="p">);</span>
+<span class="linenos">10</span><span class="n">show</span><span class="p">(</span><span class="s">&quot;array offset past the body&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">frame</span><span class="p">(</span><span class="n">b</span><span class="o">::</span><span class="n">serialize_json</span><span class="p">(</span><span class="n">offset_header</span><span class="p">),</span><span class="w"> </span><span class="n">body</span><span class="p">));</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="n">Json</span><span class="w"> </span><span class="n">dtype_header</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="o">::</span><span class="n">parse_json</span><span class="p">(</span><span class="n">header_bytes</span><span class="p">).</span><span class="n">value</span><span class="p">();</span>
+<span class="linenos">13</span><span class="n">dtype_header</span><span class="p">.</span><span class="n">obj</span><span class="p">[</span><span class="s">&quot;attributes&quot;</span><span class="p">].</span><span class="n">arr</span><span class="p">.</span><span class="n">at</span><span class="p">(</span><span class="mi">0</span><span class="p">).</span><span class="n">obj</span><span class="p">[</span><span class="s">&quot;arrays&quot;</span><span class="p">].</span><span class="n">arr</span><span class="p">.</span><span class="n">at</span><span class="p">(</span><span class="mi">0</span><span class="p">).</span><span class="n">obj</span><span class="p">[</span><span class="s">&quot;dtype&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">jstr</span><span class="p">(</span><span class="s">&quot;float64&quot;</span><span class="p">);</span>
+<span class="linenos">14</span><span class="n">show</span><span class="p">(</span><span class="s">&quot;dtype the loader does not read&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">frame</span><span class="p">(</span><span class="n">b</span><span class="o">::</span><span class="n">serialize_json</span><span class="p">(</span><span class="n">dtype_header</span><span class="p">),</span><span class="w"> </span><span class="n">body</span><span class="p">));</span>
+<span class="linenos">15</span>
+<span class="linenos">16</span><span class="n">show</span><span class="p">(</span><span class="s">&quot;a whole blob minus four bytes&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">blob</span><span class="p">.</span><span class="n">substr</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">blob</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">4</span><span class="p">));</span>
+</pre></div>
+</div>
+</div>
+<p>It prints:</p>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-number">Code 4.7 </span><span class="caption-text">docs/sphinx/examples/load_a_bayes_model.expected — one round trip, nine cells, eight refusals</span><a class="headerlink" href="#id6" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>load_a_bayes_model: blob 994 bytes = 4 + header 870 + body 120
+  body holds 30 float32 values at 4 bytes each
+schema_version=load-demo-v1 model_version=load-demo-v1
+attributes: &quot;mode&quot;
+  mode: model_kind=global_categorical dims=2 support=3 arrays=alpha[9x3],m0_alpha[3] m0_frozen=1
+shared vocabularies: source[3] demand[3]
+9 = 3 x 3 cells; 4 hold unequal counts, 5 are empty and answer from m0_alpha
+is_empty_cell: row [1 1 1] -&gt; 1, row [2 2 2] -&gt; 1
+case  source  demand  mode    p(mode)
+0     mains   low     hold    0.750
+1     mains   normal  treat   0.750
+2     mains   high    hold    0.333
+3     well    low     hold    0.333
+4     well    normal  treat   0.750
+5     well    high    hold    0.333
+6     tanker  low     hold    0.333
+7     tanker  normal  hold    0.333
+8     tanker  high    purge   0.750
+refused by load_model_bytes:
+  empty byte string                      -&gt; 10 (refused)
+  length prefix past the end             -&gt; 10 (refused)
+  header that is not JSON                -&gt; 10 (refused)
+  header without schema_version          -&gt; 10 (refused)
+  header without attributes              -&gt; 12 (refused)
+  array offset past the body             -&gt; 12 (refused)
+  dtype the loader does not read         -&gt; 12 (refused)
+  a whole blob minus four bytes          -&gt; 12 (refused)
+not refused:
+  header without target_attribute        -&gt; 0 (loaded)
+                                            attribute name &quot;&quot;
+  header without arrays                  -&gt; load 0, infer 0, value is null: 1
+  a different schema_version             -&gt; 0 (loaded)
+  an unknown extra header key            -&gt; 0 (loaded)
+load_model on a missing path -&gt; 10; xpert_bayes_load_model -&gt; null:1 err=10
+xpert_bayes_load_model(nullptr) -&gt; null:1 err=1
+</pre></div>
+</div>
+</div>
+<p>The first line is the file’s own arithmetic: 994 bytes is four of length, 870
+of header and 120 of body — thirty floats. Here the header outgrows the data,
+so a big file does not imply a big model.</p>
+</section>
+<section id="where-the-numbers-come-from">
+<h2><span class="section-number">4.4. </span>Where the numbers come from<a class="headerlink" href="#where-the-numbers-come-from" title="Link to this heading"></a></h2>
+<p>Nine is not typed anywhere: it is the product of the two dimensions declared
+with <code class="docutils literal notranslate"><span class="pre">add_condition</span></code>, and inference addresses the array with the same
+row-major product, so a shape that disagrees shows up as an offset refusal
+rather than as a wrong answer.</p>
+<p>The counts are the program’s; the probabilities are those counts normalised: <code class="docutils literal notranslate"><span class="pre">[6</span> <span class="pre">1</span> <span class="pre">1]</span></code> is 6/8 = 0.750, and the five untouched rows are
+<code class="docutils literal notranslate"><span class="pre">[1</span> <span class="pre">1</span> <span class="pre">1]</span></code>, which is 1/3 = 0.333. The builder’s starting value is one float
+per label (<code class="docutils literal notranslate"><span class="pre">uniform_model.hpp:182</span></code>), and <code class="docutils literal notranslate"><span class="pre">m0_alpha</span></code> is the same value in a
+one-dimensional array (<code class="docutils literal notranslate"><span class="pre">uniform_model.hpp:188</span></code>).</p>
+<p>The split into four populated and five empty cells is not a stored flag.
+<code class="docutils literal notranslate"><span class="pre">is_empty_cell</span></code> answers “are all the counts equal” (<code class="docutils literal notranslate"><span class="pre">infer.hpp:102</span></code>), so a
+row of <code class="docutils literal notranslate"><span class="pre">[2</span> <span class="pre">2</span> <span class="pre">2]</span></code> is as empty as <code class="docutils literal notranslate"><span class="pre">[1</span> <span class="pre">1</span> <span class="pre">1]</span></code>; both fall back to <code class="docutils literal notranslate"><span class="pre">m0_alpha</span></code>.
+Counts that grow in step are evidence of nothing, and nothing in the file
+records that a discarded row was ever there.</p>
+</section>
+<section id="how-it-goes-wrong">
+<h2><span class="section-number">4.5. </span>How it goes wrong<a class="headerlink" href="#how-it-goes-wrong" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 38.0%" />
+<col style="width: 36.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Symptom</p></th>
+<th class="head"><p>Cause</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>a header with no <code class="docutils literal notranslate"><span class="pre">target_attribute</span></code> loads, and the model holds one
+attribute whose name is the empty string</p></td>
+<td><p>the key is read with no <code class="docutils literal notranslate"><span class="pre">contains</span></code> guard (<code class="docutils literal notranslate"><span class="pre">model.cpp:114</span></code>), and the
+accessors answer absence with a null that stringifies to <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>
+(<code class="docutils literal notranslate"><span class="pre">json.hpp:70</span></code>)</p></td>
+<td><p>print the attribute names after loading: the transcript shows the quoted
+empty name, and a map keyed by <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> breaks every named lookup</p></td>
+</tr>
+<tr class="row-odd"><td><p>a file that declares another schema version loads with code 0</p></td>
+<td><p>only non-empty is checked (<code class="docutils literal notranslate"><span class="pre">model.cpp:95</span></code>). There is no
+expected-version argument anywhere in the loader, and
+<code class="docutils literal notranslate"><span class="pre">XPERT_ERR_MODEL_VERSION</span></code> has no producer in this library
+(<code class="docutils literal notranslate"><span class="pre">xpert_types.h:45</span></code>)</p></td>
+<td><p>compare <code class="docutils literal notranslate"><span class="pre">model.schema_version</span></code> yourself. The program loads
+<code class="docutils literal notranslate"><span class="pre">load-demo-v9</span></code> and prints 0, which is the whole finding</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">infer</span></code> returns success and a <code class="docutils literal notranslate"><span class="pre">null</span></code> value</p></td>
+<td><p>an attribute with no <code class="docutils literal notranslate"><span class="pre">arrays</span></code> loads fine (<code class="docutils literal notranslate"><span class="pre">model.cpp:122</span></code>), the
+distribution lookup then fails (<code class="docutils literal notranslate"><span class="pre">infer.hpp:119</span></code>), and the failure is
+recorded as “this attribute abstains” rather than returned
+(<code class="docutils literal notranslate"><span class="pre">infer.hpp:1115</span></code>)</p></td>
+<td><p>check the value, not the code. The transcript prints <code class="docutils literal notranslate"><span class="pre">load</span> <span class="pre">0,</span> <span class="pre">infer</span> <span class="pre">0,</span>
+<span class="pre">value</span> <span class="pre">is</span> <span class="pre">null:</span> <span class="pre">1</span></code>, and a caller branching on the code reads that as an
+answer</p></td>
+</tr>
+<tr class="row-odd"><td><p>a hostile file allocates its whole claimed length before a byte is
+validated</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">load_model</span></code> sizes the buffer from <code class="docutils literal notranslate"><span class="pre">tellg</span></code> (<code class="docutils literal notranslate"><span class="pre">model.cpp:64</span></code>) and
+only then bounds the header (<code class="docutils literal notranslate"><span class="pre">model.cpp:82</span></code>)</p></td>
+<td><p>bound the file yourself and hand <code class="docutils literal notranslate"><span class="pre">load_model_bytes</span></code> what you read;
+this is the file entry point’s behaviour, not the parser’s</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="evidence">
+<h2><span class="section-number">4.6. </span>Evidence<a class="headerlink" href="#evidence" title="Link to this heading"></a></h2>
+<p>Two claim ids cover part of this page. <code class="docutils literal notranslate"><span class="pre">bayes-golden-kat</span></code> covers the
+inference arithmetic that turns the loaded arrays into a distribution.
+<code class="docutils literal notranslate"><span class="pre">f2-bayes-observation-discriminates</span></code> covers the fact that a delivered pack is
+a conditional model rather than a dimensionless prior.</p>
+<p>No claim in the ledger covers the container: there is no id for “the loader
+refuses a truncated file”, for “<code class="docutils literal notranslate"><span class="pre">serialize_model</span></code> round-trips”, or for the
+field list. Those are read from <code class="docutils literal notranslate"><span class="pre">model.cpp</span></code> and <code class="docutils literal notranslate"><span class="pre">model.hpp</span></code>. This page does
+not claim the format is stable, versioned in a way that protects you, or
+checked for meaning — a file that loads is a file whose addresses are in range.
+It does not claim <code class="docutils literal notranslate"><span class="pre">serialize_model</span></code> is byte-exact, because the header goes
+through a JSON writer that keeps six decimals (<code class="docutils literal notranslate"><span class="pre">model.hpp:11</span></code>), and it does
+not claim any model here is calibrated: nothing in this example was trained.</p>
+</section>
+<section id="figure">
+<h2><span class="section-number">4.7. </span>Figure<a class="headerlink" href="#figure" title="Link to this heading"></a></h2>
+<figure class="align-center" id="id7">
+<a class="reference internal image-reference" href="../_images/OUT_load_a_bayes_model_decision.png"><img alt="the nine source-by-demand cells, coloured by the mode the loaded model returns" src="../_images/OUT_load_a_bayes_model_decision.png" width="900" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 4.2 </span><span class="caption-text">Each cell is one <code class="docutils literal notranslate"><span class="pre">infer</span></code> call on the <em>loaded</em> model, coloured by the value
+it returned. Four cells answer from their own row; five are empty and answer
+from <code class="docutils literal notranslate"><span class="pre">m0_alpha</span></code>, which is why they all return the first declared value. The
+picture is a map of where the file has evidence, not of what the right answer
+is. <strong>It does not show a probability of being correct, an accuracy or a
+trained model: the counts were typed by this page’s program, and four
+hand-written rows cannot support a claim about a real water supply.</strong></span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-number">Code 4.8 </span><span class="caption-text">docs/sphinx/examples/load_a_bayes_model.csv — the nine rows behind the figure</span><a class="headerlink" href="#id8" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># xpert decision table v1
+# domain=load_a_bayes_model
+# dims=source:3,demand:3
+# values=source:mains|well|tanker
+# values=demand:low|normal|high
+# labels=hold|treat|purge
+case,d0,d1,label
+0,0,0,hold
+1,0,1,treat
+2,0,2,hold
+3,1,0,hold
+4,1,1,treat
+5,1,2,hold
+6,2,0,hold
+7,2,1,hold
+8,2,2,purge
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="write-a-rule-pack.html" class="btn btn-neutral float-left" title="3. Writing a rule pack" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="apply-feedback.html" class="btn btn-neutral float-right" title="5. Applying feedback" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, HeT-FTI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

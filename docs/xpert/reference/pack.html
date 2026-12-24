@@ -1,0 +1,481 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Domain packs &mdash; xpert 0.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=db4ced98" />
+
+  
+    <link rel="shortcut icon" href="../_static/ALL_xpert_logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a58bc63e"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sidebar.js?v=cd59f2f2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Platform primitives" href="platform.html" />
+    <link rel="prev" title="Bayesian engine" href="bayes.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            xpert
+              <img src="../_static/ALL_xpert_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">1. Getting started: a first decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">2. Installing and consuming xpert</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">3. Architecture: observation, decision, feedback</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../framework/index.html">1. Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/core-abstractions.html">2. Core abstractions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/engines.html">3. Two engines: rule vs Bayesian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/vocabulary.html">4. Domain vocabulary and name bridging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/symbols.html">5. Symbols, units and frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/conventions.html">6. Conventions and error codes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/cost-model.html">7. What the zero-heap design costs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/fidelity.html">8. How much an example proves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/glossary.html">9. Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bayesian adaptation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/index.html">1. The Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/the-model.html">2. What a Bayesian model is here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/mathematics.html">3. The mathematics of a counted posterior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/learning-from-feedback.html">4. Learning from feedback: what one call changes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/adaptation-curves.html">5. What adaptation looks like over time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/simulated-behaviour.html">6. What the simulations show, and what they do not</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Domain examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/washing_machine.html">1. Washing machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dryer.html">2. Dryer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dishwasher.html">3. Dishwasher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/refrigerator.html">4. Refrigerator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/hvac_mode.html">5. Air conditioner</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/water_heater.html">6. Water heater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/irrigation.html">7. Irrigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ev_charging.html">8. EV charging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/maintenance.html">9. Maintenance decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/triage.html">10. Work-item triage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides by task</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/index.html">1. Guides by task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/choose-engine.html">2. Choosing an engine for this task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/write-a-rule-pack.html">3. Writing a rule pack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/load-a-bayes-model.html">4. Loading a Bayes model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/apply-feedback.html">5. Applying feedback</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/thresholds-and-safety.html">6. Thresholds and safety roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/c-and-cpp-callers.html">7. Calling the same kernel from C and from C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/python-and-sil.html">8. What Python can do, and what it cannot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/mcu-and-zero-heap.html">9. What must hold to run on an MCU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/verify-a-pack.html">10. Proving a pack is correct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/add-a-domain.html">11. Adding a domain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/walkthrough.html">12. One load, step by step</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core.html">Core types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rule.html">Rule engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bayes.html">Bayesian engine</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Domain packs</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#this-group-serves">This group serves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#entry-points">Entry points</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-a-pack-must-declare">What a pack must declare</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#data-shapes">Data shapes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-uniform-prior-and-its-three-invariants">The uniform prior and its three invariants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#two-checks-that-are-easy-to-satisfy-falsely">Two checks that are easy to satisfy falsely</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#when-it-says-no">When it says no</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-this-group-does-not-do">What this group does not do</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#related">Related</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="platform.html">Platform primitives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">C and Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Domain examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Evidence and limits</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/capabilities.html">1. What each capability owes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/boundaries.html">2. What the library does not do</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/usage.html">3. The claim ledger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/verification.html">4. What has run, and what has not</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/mcu-soc.html">5. MCU and SoC benchmark status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compliance/index.html">6. Compliance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development and provenance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development/index.html">1. Development and provenance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/reproducing.html">2. Reproducing the numbers on this site</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/sop.html">3. Changing a page safely</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xpert</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Domain packs</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/reference/pack.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="domain-packs">
+<h1>Domain packs<a class="headerlink" href="#domain-packs" title="Link to this heading"></a></h1>
+<p>What a pack declares, and what a caller may ask about a registered pack. One
+problem is one domain; a domain may carry a rule pack, a Bayesian pack, or both.</p>
+<section id="this-group-serves">
+<h2>This group serves<a class="headerlink" href="#this-group-serves" title="Link to this heading"></a></h2>
+<p>Read this page when you are adding a domain, when you need to know what a
+delivered pack claims about itself, or when a caller hands you a pack id and you
+have to resolve it.</p>
+</section>
+<section id="entry-points">
+<h2>Entry points<a class="headerlink" href="#entry-points" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 22.0%" />
+<col style="width: 22.0%" />
+<col style="width: 32.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Entry</p></th>
+<th class="head"><p>Input</p></th>
+<th class="head"><p>Returns</p></th>
+<th class="head"><p>Failure</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">is_rule_pack_v&lt;Pack&gt;</span></code></p></td>
+<td><p>a pack type</p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">bool</span></code> constant</p></td>
+<td><p>cannot fail; a missing member yields <code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">is_bayes_pack_v&lt;Pack&gt;</span></code></p></td>
+<td><p>a pack type</p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">bool</span></code> constant</p></td>
+<td><p>cannot fail; a missing member yields <code class="docutils literal notranslate"><span class="pre">false</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">find_rule_manifest</span></code></p></td>
+<td><p>a pack id</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">std::optional&lt;PackManifest&gt;</span></code></p></td>
+<td><p>cannot fail; an unregistered id yields no value</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">find_bayes_manifest</span></code></p></td>
+<td><p>a pack id</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">std::optional&lt;PackManifest&gt;</span></code></p></td>
+<td><p>cannot fail; an unregistered id yields no value</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">manifest_to_json</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">PackManifest</span></code></p></td>
+<td><p>JSON text</p></td>
+<td><p>cannot fail; it appends into a string</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Vocabulary::add_input</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">FieldSpec</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Expected&lt;void&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_RANGE</span></code> when the vocabulary is full and the canonical name is new</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">check_rule_pack&lt;Pack&gt;</span></code></p></td>
+<td><p>nothing</p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">ConformanceReport</span></code></p></td>
+<td><p>no error channel; findings arrive in the report’s <code class="docutils literal notranslate"><span class="pre">failures</span></code> and <code class="docutils literal notranslate"><span class="pre">skipped</span></code> lists</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">check_bayes_pack&lt;Pack&gt;</span></code></p></td>
+<td><p>nothing</p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">ConformanceReport</span></code></p></td>
+<td><p>no error channel; findings arrive in the report’s two lists</p></td>
+</tr>
+</tbody>
+</table>
+<p>The table shows eight of the group’s public calls. <code class="docutils literal notranslate"><span class="pre">Vocabulary</span></code> also offers
+<code class="docutils literal notranslate"><span class="pre">add_output</span></code>, <code class="docutils literal notranslate"><span class="pre">find_input</span></code>, <code class="docutils literal notranslate"><span class="pre">find_output</span></code> and <code class="docutils literal notranslate"><span class="pre">resolve_output</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">UniformModelBuilder</span></code> offers a condition arm plus categorical and binned
+target arms. The two registries are type lists, so their lookup is a template
+instantiation rather than a call.</p>
+</section>
+<section id="what-a-pack-must-declare">
+<h2>What a pack must declare<a class="headerlink" href="#what-a-pack-must-declare" title="Link to this heading"></a></h2>
+<p>The trait an engine checks is five calls: <code class="docutils literal notranslate"><span class="pre">decide</span></code>, <code class="docutils literal notranslate"><span class="pre">adapt</span></code>,
+<code class="docutils literal notranslate"><span class="pre">export_state</span></code>, <code class="docutils literal notranslate"><span class="pre">import_state</span></code> and <code class="docutils literal notranslate"><span class="pre">manifest</span></code>. The conformance checks ask
+for more than that, and every member below is detected with a <code class="docutils literal notranslate"><span class="pre">void_t</span></code> probe
+rather than a concept, because the library is C++17.</p>
+<p>A rule pack, beyond the five:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">using</span> <span class="pre">Input</span></code> and <code class="docutils literal notranslate"><span class="pre">using</span> <span class="pre">Output</span></code>, the two types exchanged below</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">static</span> <span class="pre">Output</span> <span class="pre">evaluate(const</span> <span class="pre">Input&amp;)</span></code> — the answer for one input</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">static</span> <span class="pre">std::size_t</span> <span class="pre">input_case_count()</span></code> — how many inputs it claims to have</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">static</span> <span class="pre">Input</span> <span class="pre">input_case(std::size_t)</span></code> — input <em>i</em> of that count</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">static</span> <span class="pre">etl::span&lt;const</span> <span class="pre">std::size_t&gt;</span> <span class="pre">input_dim_sizes()</span></code> — the factor sizes
+whose product must equal the count</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">static</span> <span class="pre">etl::span&lt;const</span> <span class="pre">Name&gt;</span> <span class="pre">output_labels()</span></code> — one name per output value</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">static</span> <span class="pre">Name</span> <span class="pre">output_label(const</span> <span class="pre">Output&amp;)</span></code> — the name of one output</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">static</span> <span class="pre">bool</span> <span class="pre">input_is_unknown(const</span> <span class="pre">Input&amp;)</span></code> — is this a missing observation</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">static</span> <span class="pre">bool</span> <span class="pre">is_conservative(const</span> <span class="pre">Output&amp;)</span></code> — is this the safe answer</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">static</span> <span class="pre">PackManifest</span> <span class="pre">manifest()</span></code></p></li>
+</ul>
+<p>A Bayesian pack, beyond the same five:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">static</span> <span class="pre">bayes::Model</span> <span class="pre">make_uniform_model()</span></code> — the untrained model</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">static</span> <span class="pre">PackManifest</span> <span class="pre">manifest()</span></code></p></li>
+</ul>
+<p>A missing member is neither a pass nor a failure. The report puts a sentence in
+<code class="docutils literal notranslate"><span class="pre">ConformanceReport::skipped</span></code> and counts it, so a pack still being written
+reads as unfinished instead of red. That leaves a way to pass by omission, so
+one test asserts the exact set of packs that skip anything: a pack that quietly
+loses a member changes the set and turns the test red. Today that set is empty —
+both delivered rule packs satisfy every member, and a domain added without them
+fails the test rather than disappearing from the report.</p>
+</section>
+<section id="data-shapes">
+<h2>Data shapes<a class="headerlink" href="#data-shapes" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 34.0%" />
+<col style="width: 24.0%" />
+<col style="width: 22.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Shape</p></th>
+<th class="head"><p>What it holds</p></th>
+<th class="head"><p>Units and frame</p></th>
+<th class="head"><p>Default meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PackManifest</span></code></p></td>
+<td><p>id, version, safety class, fidelity, model validity, and four spans of declarations</p></td>
+<td><p>versions are pack strings; the safety class is a declared role, not a certification</p></td>
+<td><p>empty id and version, <code class="docutils literal notranslate"><span class="pre">NotApplicable</span></code>, <code class="docutils literal notranslate"><span class="pre">Skeleton</span></code>, <code class="docutils literal notranslate"><span class="pre">Unverified</span></code>, no declarations</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Fidelity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Frozen</span></code> or <code class="docutils literal notranslate"><span class="pre">Skeleton</span></code></p></td>
+<td><p>a maturity label</p></td>
+<td><p>no default; the manifest names one</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ModelValidity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Reference</span></code> or <code class="docutils literal notranslate"><span class="pre">Unverified</span></code></p></td>
+<td><p>states whether a reference exists, not whether the output is correct</p></td>
+<td><p>no default; the manifest names one</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ThresholdDecl</span></code></p></td>
+<td><p>a name, a role, and whether it may learn</p></td>
+<td><p>no unit</p></td>
+<td><p>empty name, no role, not learnable</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ClaimDecl</span></code></p></td>
+<td><p>a claim id, an artifact path, a falsifier path</p></td>
+<td><p>paths, not quantities</p></td>
+<td><p>all empty — a declaration nobody can check</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SourceRef</span></code></p></td>
+<td><p>id, type, title, url, access date, licence note, use, confidence</p></td>
+<td><p>the confidence is the author’s word, not a measurement</p></td>
+<td><p>all empty</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FieldSpec</span></code></p></td>
+<td><p>canonical name, two engine aliases, authoritative unit</p></td>
+<td><p>the unit is the one the library reports, such as a mass or a temperature</p></td>
+<td><p>empty names and unit</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Vocabulary</span></code></p></td>
+<td><p>two fixed-capacity field lists, one for input and one for output</p></td>
+<td><p>capacity 64 fields per list (<code class="docutils literal notranslate"><span class="pre">vocabulary.hpp:29</span></code>)</p></td>
+<td><p>both lists empty</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ConformanceReport</span></code></p></td>
+<td><p>the pack id and two string lists: failures and skipped</p></td>
+<td><p>no unit</p></td>
+<td><p>empty report, which means nothing was run</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UniformModelBuilder</span></code></p></td>
+<td><p>a model under construction, plus its declared dimensions</p></td>
+<td><p>the counts start equal at the base prior</p></td>
+<td><p>no attributes, so <code class="docutils literal notranslate"><span class="pre">finish</span></code> has nothing to hand over</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">PackManifest</span></code> is the single source for what a pack says about itself, and the
+count of delivered domains is derived from the two lists rather than written by
+hand (claim <code class="docutils literal notranslate"><span class="pre">domain-list-derived</span></code>; <code class="docutils literal notranslate"><span class="pre">domain_list.hpp:39</span></code> and
+<code class="docutils literal notranslate"><span class="pre">domain_list.hpp:49</span></code> are the lists).</p>
+</section>
+<section id="the-uniform-prior-and-its-three-invariants">
+<h2>The uniform prior and its three invariants<a class="headerlink" href="#the-uniform-prior-and-its-three-invariants" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">UniformModelBuilder</span></code> turns a domain’s own declarations into a
+<code class="docutils literal notranslate"><span class="pre">bayes::Model</span></code>. Three properties of the result are frozen contracts of the
+inference code rather than preferences of one domain, which is why they are
+written here instead of in a comment on one pack.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">support[0]</span></code> is the value a missing observation falls back to, so the most
+conservative value has to come first. The builder records that as
+<code class="docutils literal notranslate"><span class="pre">conservative_index:</span> <span class="pre">0</span></code> inside the same support data the engine reads, so
+the order and the claim cannot drift apart.</p></li>
+<li><p>An equal <code class="docutils literal notranslate"><span class="pre">alpha</span></code> is an empty cell. Every cell starts at <code class="docutils literal notranslate"><span class="pre">base_prior</span></code>, so a
+cell nobody observed equals the <code class="docutils literal notranslate"><span class="pre">m0_alpha</span></code> fallback and the distribution is
+uniform. A domain with no training data has no other honest prior.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">m0_alpha</span></code> is frozen. The builder sets <code class="docutils literal notranslate"><span class="pre">m0_frozen</span></code> on every attribute it
+emits, because <code class="docutils literal notranslate"><span class="pre">m0_alpha</span></code> is the distribution an unreadable input falls to:
+if it learned, “unknown input, safest output” would stop holding after a few
+adaptations. <code class="docutils literal notranslate"><span class="pre">alpha</span></code> for a cell that was observed still learns, which is
+what keeps the feedback loop visible.</p></li>
+</ul>
+<p>Condition dimensions are what make the Bayesian half a model rather than a
+counter. Without <code class="docutils literal notranslate"><span class="pre">condition_schema</span></code> an attribute has one cell and <code class="docutils literal notranslate"><span class="pre">infer</span></code>
+returns the same distribution for every observation. <code class="docutils literal notranslate"><span class="pre">add_condition</span></code> registers
+the domain’s own input dimensions and sets the cell count to their product.</p>
+</section>
+<section id="two-checks-that-are-easy-to-satisfy-falsely">
+<h2>Two checks that are easy to satisfy falsely<a class="headerlink" href="#two-checks-that-are-easy-to-satisfy-falsely" title="Link to this heading"></a></h2>
+<p>Both were once green without proving anything, so each reads its answer out of
+data rather than out of a claim.</p>
+<ul class="simple">
+<li><p><strong>Exhaustiveness.</strong> <code class="docutils literal notranslate"><span class="pre">input_case_count()</span></code> is a pack’s own assertion that it
+enumerated every input, and nothing can falsify it. Declaring
+<code class="docutils literal notranslate"><span class="pre">input_dim_sizes()</span></code> supplies a denominator: the product of the factors must
+equal the count, and a mismatch fails the check.</p></li>
+<li><p><strong>A conservative fallback.</strong> A tie in the argmax takes the smallest index, so
+the value a missing observation falls back to is always <code class="docutils literal notranslate"><span class="pre">support[0]</span></code>. That
+makes “the fallback is safe” a property of the order of <code class="docutils literal notranslate"><span class="pre">support</span></code>, which a
+later reordering would silently break. The pack therefore has to declare
+<code class="docutils literal notranslate"><span class="pre">support.conservative_index</span></code>, and the check fails unless it is 0.</p></li>
+</ul>
+</section>
+<section id="when-it-says-no">
+<h2>When it says no<a class="headerlink" href="#when-it-says-no" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_RANGE</span></code> is the only error code this group returns.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 42.0%" />
+<col style="width: 34.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Code</p></th>
+<th class="head"><p>Condition</p></th>
+<th class="head"><p>What to do</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_RANGE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Vocabulary::add_input</span></code> or <code class="docutils literal notranslate"><span class="pre">add_output</span></code> on a full list with a new canonical name (<code class="docutils literal notranslate"><span class="pre">vocabulary.hpp:59</span></code>)</p></td>
+<td><p>reuse a name already in the list, which overwrites in place; otherwise raise the capacity constant and rebuild</p></td>
+</tr>
+</tbody>
+</table>
+<p>The conformance checks do not return codes. A finding is a sentence in
+<code class="docutils literal notranslate"><span class="pre">ConformanceReport::failures</span></code>, and an item that could not be checked is a
+sentence in <code class="docutils literal notranslate"><span class="pre">skipped</span></code> — missing contract is neither a pass nor a failure.</p>
+</section>
+<section id="what-this-group-does-not-do">
+<h2>What this group does not do<a class="headerlink" href="#what-this-group-does-not-do" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>It does not decide. A pack declares; an engine evaluates. Neither trait turns
+a pack into a callable decision on its own.</p></li>
+<li><p>It does not certify. <code class="docutils literal notranslate"><span class="pre">SafetyClass</span></code> records an intended role, and no claim in
+the ledger raises it beyond that.</p></li>
+<li><p>It does not list internals: the traits’ detection idiom and the registries’
+expansion are outside the contract.</p></li>
+<li><p>It does not promise cycle counts or accuracy.</p></li>
+</ul>
+</section>
+<section id="related">
+<h2>Related<a class="headerlink" href="#related" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>the values a pack exchanges: <a class="reference internal" href="core.html"><span class="doc">Core types</span></a></p></li>
+<li><p>the domain vocabulary in prose: <a class="reference internal" href="../framework/vocabulary.html"><span class="doc">Domain vocabulary and name bridging</span></a></p></li>
+<li><p>why one pack can serve one engine and not the other: <a class="reference internal" href="../framework/engines.html"><span class="doc">Two engines: rule vs Bayesian</span></a></p></li>
+</ul>
+<p>Three claim ids cover part of this page. <code class="docutils literal notranslate"><span class="pre">domain-list-derived</span></code> covers the fact
+that the delivered count comes from the registry. <code class="docutils literal notranslate"><span class="pre">bounded-containers-refuse</span></code>
+covers the vocabulary’s refusal instead of overwrite. <code class="docutils literal notranslate"><span class="pre">interface-split-is-declared</span></code>
+covers which trait each engine satisfies. No claim in the ledger covers
+<code class="docutils literal notranslate"><span class="pre">PackManifest</span></code>’s individual declaration lists or <code class="docutils literal notranslate"><span class="pre">ConformanceReport</span></code>; those
+are read from <code class="docutils literal notranslate"><span class="pre">manifest.hpp</span></code> and <code class="docutils literal notranslate"><span class="pre">conformance.hpp</span></code>.</p>
+<p>The contract in <em>What a pack must declare</em> and the two checks below it are also
+uncovered: they describe what the check demands, which is a property of
+<code class="docutils literal notranslate"><span class="pre">conformance.hpp</span></code> rather than a measurement. One claim touches the uniform
+prior: <code class="docutils literal notranslate"><span class="pre">f2-bayes-frozen-fallback</span></code> shows the <code class="docutils literal notranslate"><span class="pre">m0_alpha</span></code> fallback does not
+learn, measured on one delivered pack. The builder-wide statement above is
+broader than that gate: it comes from <code class="docutils literal notranslate"><span class="pre">uniform_model.hpp</span></code>, which sets
+<code class="docutils literal notranslate"><span class="pre">m0_frozen</span></code> on every attribute it emits.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="bayes.html" class="btn btn-neutral float-left" title="Bayesian engine" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="platform.html" class="btn btn-neutral float-right" title="Platform primitives" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, HeT-FTI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

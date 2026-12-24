@@ -1,0 +1,461 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3. The claim ledger &mdash; xpert 0.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=db4ced98" />
+
+  
+    <link rel="shortcut icon" href="../_static/ALL_xpert_logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a58bc63e"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sidebar.js?v=cd59f2f2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="4. What has run, and what has not" href="verification.html" />
+    <link rel="prev" title="2. What the library does not do" href="boundaries.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            xpert
+              <img src="../_static/ALL_xpert_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">1. Getting started: a first decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">2. Installing and consuming xpert</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">3. Architecture: observation, decision, feedback</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../framework/index.html">1. Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/core-abstractions.html">2. Core abstractions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/engines.html">3. Two engines: rule vs Bayesian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/vocabulary.html">4. Domain vocabulary and name bridging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/symbols.html">5. Symbols, units and frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/conventions.html">6. Conventions and error codes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/cost-model.html">7. What the zero-heap design costs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/fidelity.html">8. How much an example proves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/glossary.html">9. Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bayesian adaptation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/index.html">1. The Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/the-model.html">2. What a Bayesian model is here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/mathematics.html">3. The mathematics of a counted posterior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/learning-from-feedback.html">4. Learning from feedback: what one call changes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/adaptation-curves.html">5. What adaptation looks like over time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/simulated-behaviour.html">6. What the simulations show, and what they do not</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Domain examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/washing_machine.html">1. Washing machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dryer.html">2. Dryer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dishwasher.html">3. Dishwasher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/refrigerator.html">4. Refrigerator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/hvac_mode.html">5. Air conditioner</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/water_heater.html">6. Water heater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/irrigation.html">7. Irrigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ev_charging.html">8. EV charging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/maintenance.html">9. Maintenance decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/triage.html">10. Work-item triage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides by task</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/index.html">1. Guides by task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/choose-engine.html">2. Choosing an engine for this task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/write-a-rule-pack.html">3. Writing a rule pack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/load-a-bayes-model.html">4. Loading a Bayes model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/apply-feedback.html">5. Applying feedback</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/thresholds-and-safety.html">6. Thresholds and safety roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/c-and-cpp-callers.html">7. Calling the same kernel from C and from C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/python-and-sil.html">8. What Python can do, and what it cannot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/mcu-and-zero-heap.html">9. What must hold to run on an MCU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/verify-a-pack.html">10. Proving a pack is correct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/add-a-domain.html">11. Adding a domain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/walkthrough.html">12. One load, step by step</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/core.html">Core types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/rule.html">Rule engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bayes.html">Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/pack.html">Domain packs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/platform.html">Platform primitives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api.html">C and Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/examples.html">Domain examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Evidence and limits</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="capabilities.html">1. What each capability owes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="boundaries.html">2. What the library does not do</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">3. The claim ledger</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#the-five-levels">3.1. The five levels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#where-every-field-comes-from">3.2. Where every field comes from</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-claims-the-whole-site-leans-on">3.3. The claims the whole site leans on</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-per-domain-families">3.4. The per-domain families</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#citing-a-claim">3.5. Citing a claim</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#targets-are-not-claims">3.6. Targets are not claims</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-this-page-does-not-claim">3.7. What this page does not claim</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">4. What has run, and what has not</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mcu-soc.html">5. MCU and SoC benchmark status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compliance/index.html">6. Compliance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development and provenance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development/index.html">1. Development and provenance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/reproducing.html">2. Reproducing the numbers on this site</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/sop.html">3. Changing a page safely</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xpert</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">3. </span>The claim ledger</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/evidence/usage.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="the-claim-ledger">
+<h1><span class="section-number">3. </span>The claim ledger<a class="headerlink" href="#the-claim-ledger" title="Link to this heading"></a></h1>
+<p>This page answers where a claim about xpert lives, what level it was recorded at,
+and which gate would notice it changing. It does not argue that any claim is
+true: every cell below is a field of <code class="docutils literal notranslate"><span class="pre">.github/project/claim-basis.json</span></code>, the
+only place a level is written.</p>
+<section id="the-five-levels">
+<h2><span class="section-number">3.1. </span>The five levels<a class="headerlink" href="#the-five-levels" title="Link to this heading"></a></h2>
+<p>The scale is ordered by what has actually executed. A level describes the run
+behind a claim, not whether the answer is right.</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-number">Table 3.4 </span><span class="caption-text">The scale, as the file defines it</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 8.0%" />
+<col style="width: 44.0%" />
+<col style="width: 48.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Level</p></th>
+<th class="head"><p>What it means</p></th>
+<th class="head"><p>What has to exist</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>designed: stated intent, nothing has executed</p></td>
+<td><p>a sentence and a gate that would red if the intent changed
+(<code class="docutils literal notranslate"><span class="pre">claim_gate.py:20</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>host reproducible: runs on a development host under an automated step</p></td>
+<td><p>an automated host step that fails when the claim drifts
+(<code class="docutils literal notranslate"><span class="pre">claim_gate.py:27</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>simulator or target build: QEMU or Renode, or cross-compiled for the
+target</p></td>
+<td><p>a named board and a heavy check already registered in <code class="docutils literal notranslate"><span class="pre">toolchains.json</span></code>
+(<code class="docutils literal notranslate"><span class="pre">claim_gate.py:15</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>runs on silicon: flashed and executed on a board</p></td>
+<td><p>the same, with an instrument of kind <code class="docutils literal notranslate"><span class="pre">hardware</span></code> (<code class="docutils literal notranslate"><span class="pre">claim_gate.py:15</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>measured on silicon: instrumented quantities recorded on a board</p></td>
+<td><p>the same, and the claim’s own text may carry performance vocabulary
+(<code class="docutils literal notranslate"><span class="pre">claim_gate.py:18</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="where-every-field-comes-from">
+<h2><span class="section-number">3.2. </span>Where every field comes from<a class="headerlink" href="#where-every-field-comes-from" title="Link to this heading"></a></h2>
+<p>The columns map to the file’s fields: <code class="docutils literal notranslate"><span class="pre">id</span></code>, <code class="docutils literal notranslate"><span class="pre">text</span></code> copied verbatim,
+<code class="docutils literal notranslate"><span class="pre">level</span></code>, <code class="docutils literal notranslate"><span class="pre">gate</span></code> shortened to file plus rule ids, and <code class="docutils literal notranslate"><span class="pre">test</span></code> or
+<code class="docutils literal notranslate"><span class="pre">artifacts</span></code>. The page prints the level rather than paraphrasing it, but nothing
+compares this copy with the file, which is the weakest link here.</p>
+<p>A test pin is a name rather than a line: test files sit outside the set of files
+a citation may point into, so the name is the pointer, and one rule proves that a named test
+still exists and still contains its anchor (<code class="docutils literal notranslate"><span class="pre">claim_gate.py:27</span></code>).</p>
+<p>Two fields are not rows. <code class="docutils literal notranslate"><span class="pre">commit</span></code> is the revision a claim was established at,
+which the gate requires to be an ancestor of HEAD (<code class="docutils literal notranslate"><span class="pre">claim_gate.py:22</span></code>); <code class="docutils literal notranslate"><span class="pre">why</span></code>
+explains that level and no higher, nothing checks it, and it is what a reviewer
+should read first.</p>
+<p>Two rules select the rows: every claim whose <code class="docutils literal notranslate"><span class="pre">subject</span></code> names no pack, and, from
+the per-domain claims, those that state a mechanism, a fidelity label or a
+domain’s role rather than the value one of its inputs must produce. The
+per-domain ceilings, orderings and conservative-fallback values are not listed
+one by one; the family table describes their mechanism and each domain page
+cites its own.</p>
+</section>
+<section id="the-claims-the-whole-site-leans-on">
+<h2><span class="section-number">3.3. </span>The claims the whole site leans on<a class="headerlink" href="#the-claims-the-whole-site-leans-on" title="Link to this heading"></a></h2>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 3.5 </span><span class="caption-text">Statements about the library, and the per-domain role and scope statements</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 30.0%" />
+<col style="width: 6.0%" />
+<col style="width: 20.0%" />
+<col style="width: 22.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Claim id</p></th>
+<th class="head"><p>What it says</p></th>
+<th class="head"><p>Level</p></th>
+<th class="head"><p>Gate</p></th>
+<th class="head"><p>Evidence</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rule-parity-5000</span></code></p></td>
+<td><p>rule pack parity holds over 5000 committed cases with 0 mismatches</p></td>
+<td><p>2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">docsurface_gate.py:11</span></code>, the rule that holds the mirrored copy to the
+sentence it repeats</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WashingRuleParity.SampleCsvMatchesPythonOracle</span></code> over the committed
+corpus</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bayes-golden-kat</span></code></p></td>
+<td><p>the Bayesian engine reproduces the golden answer vectors</p></td>
+<td><p>3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ci_policy_gate.py:7</span></code>, the two rules that keep a heavy check inside the
+caller declared for it</p></td>
+<td><p>the artifact directory <code class="docutils literal notranslate"><span class="pre">test_package/resources/kat/bayes_kat/</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bounded-containers-refuse</span></code></p></td>
+<td><p>every fixed-capacity container refuses an overflow instead of overwriting</p></td>
+<td><p>2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bounds_gate.py:29</span></code>, the seven rules that exercise each fixed-capacity
+container past its limit</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Bounds.ObservationRefusesTheFieldPastItsCapacity</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rule-engine-zero-heap</span></code></p></td>
+<td><p>the rule engine allocates nothing and decides identically for identical
+input</p></td>
+<td><p>2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">heap_gate.py:9</span></code>, the five rules that compile a probe, read its
+undefined symbols and compare repeated runs</p></td>
+<td><p>the artifact <code class="docutils literal notranslate"><span class="pre">.github/project/probes/rule_zero_heap.cpp</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bench-failure-is-red</span></code></p></td>
+<td><p>a failed benchmark case fails the run and publishes no measurement</p></td>
+<td><p>2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bench_gate.py:10</span></code>, the four rules that hold the benchmark report to its
+own exit code</p></td>
+<td><p>the gate, which compiles and runs the core</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">interface-split-is-declared</span></code></p></td>
+<td><p>the two engines do not share one ExpertSystem implementation, and the
+split is declared</p></td>
+<td><p>2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">interface_gate.py:12</span></code>, the five rules that read the split out of
+<code class="docutils literal notranslate"><span class="pre">pack.hpp</span></code></p></td>
+<td><p>the gate, which reads the trait out of <code class="docutils literal notranslate"><span class="pre">pack.hpp</span></code> and refuses a test
+that applies it to a registered pack</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">domain-list-derived</span></code></p></td>
+<td><p>the delivered domain count is derived from the registered packs, not
+written by hand</p></td>
+<td><p>2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">domain_gate.py:13</span></code>, the three rules that count packs and reconcile
+every surface with that count</p></td>
+<td><p>the gate, which reconciles every surface with one source</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">washing-frozen</span></code></p></td>
+<td><p>the washing-machine pack is the frozen reference specification; its rules are
+the spec</p></td>
+<td><p>2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">domain_gate.py:13</span></code>, the counting rules</p></td>
+<td><p>the gate, which reads the declaration</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">safety-class-a</span></code></p></td>
+<td><p>the washing-machine pack is intended for a Class A appliance safety
+context</p></td>
+<td><p>1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">claim_gate.py:31</span></code>, the ledger rule and the rendering rule</p></td>
+<td><p>the rendering rule prints it <code class="docutils literal notranslate"><span class="pre">Declared</span></code> until a level 4 claim exists</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">f2-bayes-frozen-fallback</span></code></p></td>
+<td><p>in a nine-domain Bayesian pack the observed cell learns while the
+missing-observation fallback does not</p></td>
+<td><p>2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">claim_gate.py:27</span></code>, the rules that check a named test and its ledger row</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BayesUpdate.FrozenM0AbsorbsNothingWhileTheCellLearns</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">f2-bayes-observation-discriminates</span></code></p></td>
+<td><p>a nine-domain Bayesian pack is a real conditional model, not a
+dimensionless uniform prior</p></td>
+<td><p>2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">claim_gate.py:27</span></code>, the rules that check a named test and its ledger row</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">F2Abi.EveryBayesPackExportsALoadableUniformModel</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">f2-rule-decidable-from-c</span></code></p></td>
+<td><p>each nine-domain rule pack is decidable from C by index, without a
+hand-written wrapper per domain</p></td>
+<td><p>2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">claim_gate.py:27</span></code>, the rules that check a named test and its ledger row</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">F2Abi.TriageRuleDecidesTheDocumentedFallback</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">triage-not-a-medical-device</span></code></p></td>
+<td><p>the triage domain is not a medical device and does not triage patients</p></td>
+<td><p>1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">claim_gate.py:29</span></code>, the ledger rule and the rendering rule</p></td>
+<td><p>the gate, which reads the declaration</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="the-per-domain-families">
+<h2><span class="section-number">3.4. </span>The per-domain families<a class="headerlink" href="#the-per-domain-families" title="Link to this heading"></a></h2>
+<p>Most of the file is one family per domain: the same sentence with the name
+changed, and sometimes the separator too. The suffixes below cover most of it;
+the rest are the rows above plus the ceilings each domain page cites.</p>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-number">Table 3.6 </span><span class="caption-text">One row per family suffix</span><a class="headerlink" href="#id3" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 42.0%" />
+<col style="width: 6.0%" />
+<col style="width: 26.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Suffix</p></th>
+<th class="head"><p>What the family says</p></th>
+<th class="head"><p>Level</p></th>
+<th class="head"><p>Pinned by</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-skeleton</span></code></p></td>
+<td><p>the pack exists and satisfies the members its trait tests</p></td>
+<td><p>2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Conformance.EveryRulePackConforms</span></code> and its Bayes twin</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-class-a-intent</span></code></p></td>
+<td><p>the pack is intended for a Class A role</p></td>
+<td><p>1</p></td>
+<td><p>nothing asserts the intent; the rendering rule is what stops it printing
+as more than <code class="docutils literal notranslate"><span class="pre">Declared</span></code> (<code class="docutils literal notranslate"><span class="pre">claim_gate.py:31</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-conservative-fallback</span></code></p></td>
+<td><p>an unknown input yields the conservative answer</p></td>
+<td><p>2</p></td>
+<td><p>the batch tests, one per domain, for example
+<code class="docutils literal notranslate"><span class="pre">F2Batch1Dryer.UnknownFabricIsLow</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-uniform-prior-fallback</span></code></p></td>
+<td><p>the uniform prior falls back to its first, conservative category; the
+ids spell the separator both ways, so the suffix matches either form</p></td>
+<td><p>2</p></td>
+<td><p>the batch tests, one per domain, for example
+<code class="docutils literal notranslate"><span class="pre">F2Batch1Bayes.EveryUniformPriorFallsBackToItsFirstCategory</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="citing-a-claim">
+<h2><span class="section-number">3.5. </span>Citing a claim<a class="headerlink" href="#citing-a-claim" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Write the id, not the level: <code class="docutils literal notranslate"><span class="pre">claim:rule-engine-zero-heap</span></code>.</p></li>
+<li><p>A level-1 claim is intent. Repeat it as intent — “intended for” — never as a
+result.</p></li>
+<li><p>With no <code class="docutils literal notranslate"><span class="pre">test</span></code> and no <code class="docutils literal notranslate"><span class="pre">artifact</span></code>, the gate holds a declaration rather than
+the behaviour: a file is not a run. Say so when you lean on it.</p></li>
+<li><p>A sentence that is not in the file is a new claim. Do not borrow a level from a
+neighbour: get it recorded, or drop it.</p></li>
+</ul>
+</section>
+<section id="targets-are-not-claims">
+<h2><span class="section-number">3.6. </span>Targets are not claims<a class="headerlink" href="#targets-are-not-claims" title="Link to this heading"></a></h2>
+<p>The per-decision time limit, the static-RAM limit and the zero-heap byte budget
+are deliberately absent: a claim below level 5 may not carry performance
+vocabulary (<code class="docutils literal notranslate"><span class="pre">claim_gate.py:18</span></code>), and nobody has measured one. They live in
+<code class="docutils literal notranslate"><span class="pre">budget.json</span></code> with an empty measurement and a written reason;
+<a class="reference internal" href="../framework/cost-model.html"><span class="doc">What the zero-heap design costs</span></a> prints them as limits.</p>
+</section>
+<section id="what-this-page-does-not-claim">
+<h2><span class="section-number">3.7. </span>What this page does not claim<a class="headerlink" href="#what-this-page-does-not-claim" title="Link to this heading"></a></h2>
+<p>This page does not claim that a level is a result: it repeats the level each
+claim was recorded at, and a level says what ran, not whether the answer is
+right.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="boundaries.html" class="btn btn-neutral float-left" title="2. What the library does not do" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="verification.html" class="btn btn-neutral float-right" title="4. What has run, and what has not" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, HeT-FTI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

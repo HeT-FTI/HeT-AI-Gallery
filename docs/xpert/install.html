@@ -1,0 +1,454 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2. Installing and consuming xpert &mdash; xpert 0.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=db4ced98" />
+
+  
+    <link rel="shortcut icon" href="_static/ALL_xpert_logo.svg"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=a58bc63e"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/sidebar.js?v=cd59f2f2"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="3. Architecture: observation, decision, feedback" href="architecture.html" />
+    <link rel="prev" title="1. Getting started: a first decision" href="getting-started.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            xpert
+              <img src="_static/ALL_xpert_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="getting-started.html">1. Getting started: a first decision</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">2. Installing and consuming xpert</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#the-task">2.1. The task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-you-need">2.2. What you need</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#three-ways-to-consume-it">2.3. Three ways to consume it</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#a-minimal-program">2.4. A minimal program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#where-the-version-numbers-come-from">2.5. Where the version numbers come from</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-it-goes-wrong">2.6. How it goes wrong</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#evidence">2.7. Evidence</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">3. Architecture: observation, decision, feedback</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="framework/index.html">1. Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="framework/core-abstractions.html">2. Core abstractions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="framework/engines.html">3. Two engines: rule vs Bayesian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="framework/vocabulary.html">4. Domain vocabulary and name bridging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="framework/symbols.html">5. Symbols, units and frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="framework/conventions.html">6. Conventions and error codes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="framework/cost-model.html">7. What the zero-heap design costs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="framework/fidelity.html">8. How much an example proves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="framework/glossary.html">9. Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bayesian adaptation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="bayesian/index.html">1. The Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bayesian/the-model.html">2. What a Bayesian model is here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bayesian/mathematics.html">3. The mathematics of a counted posterior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bayesian/learning-from-feedback.html">4. Learning from feedback: what one call changes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bayesian/adaptation-curves.html">5. What adaptation looks like over time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bayesian/simulated-behaviour.html">6. What the simulations show, and what they do not</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Domain examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/washing_machine.html">1. Washing machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/dryer.html">2. Dryer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/dishwasher.html">3. Dishwasher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/refrigerator.html">4. Refrigerator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/hvac_mode.html">5. Air conditioner</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/water_heater.html">6. Water heater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/irrigation.html">7. Irrigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/ev_charging.html">8. EV charging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/maintenance.html">9. Maintenance decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/triage.html">10. Work-item triage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides by task</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="guides/index.html">1. Guides by task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/choose-engine.html">2. Choosing an engine for this task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/write-a-rule-pack.html">3. Writing a rule pack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/load-a-bayes-model.html">4. Loading a Bayes model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/apply-feedback.html">5. Applying feedback</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/thresholds-and-safety.html">6. Thresholds and safety roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/c-and-cpp-callers.html">7. Calling the same kernel from C and from C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/python-and-sil.html">8. What Python can do, and what it cannot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/mcu-and-zero-heap.html">9. What must hold to run on an MCU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/verify-a-pack.html">10. Proving a pack is correct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/add-a-domain.html">11. Adding a domain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guides/walkthrough.html">12. One load, step by step</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference/core.html">Core types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference/rule.html">Rule engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference/bayes.html">Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference/pack.html">Domain packs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference/platform.html">Platform primitives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference/api.html">C and Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference/examples.html">Domain examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Evidence and limits</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="evidence/capabilities.html">1. What each capability owes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evidence/boundaries.html">2. What the library does not do</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evidence/usage.html">3. The claim ledger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evidence/verification.html">4. What has run, and what has not</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evidence/mcu-soc.html">5. MCU and SoC benchmark status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compliance/index.html">6. Compliance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development and provenance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="development/index.html">1. Development and provenance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development/reproducing.html">2. Reproducing the numbers on this site</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development/sop.html">3. Changing a page safely</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">xpert</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2. </span>Installing and consuming xpert</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/install.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="installing-and-consuming-xpert">
+<h1><span class="section-number">2. </span>Installing and consuming xpert<a class="headerlink" href="#installing-and-consuming-xpert" title="Link to this heading"></a></h1>
+<p>This page answers how a built package reaches a compiler, and what each failure
+looks like when it is nearly right. It does not answer what to do once the
+library links; that is <a class="reference internal" href="getting-started.html"><span class="doc">Getting started: a first decision</span></a>.</p>
+<table class="page-card docutils align-default" id="id1">
+<caption><span class="caption-number">Table 2.1 </span><span class="caption-text">Page card</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><strong>Audience</strong></p></td>
+<td><p>an integrator who has to put this library into somebody else’s build</p></td>
+<td><p><strong>Question</strong></p></td>
+<td><p>how is the package consumed, and which failure is this one?</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Before you start</strong></p></td>
+<td><p>Conan, CMake, a C++ compiler, and a C compiler only if you call the C ABI</p></td>
+<td><p><strong>After this page</strong></p></td>
+<td><p>you can choose a route, predict the link line, and name the cause of
+five failures</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Evidence</strong></p></td>
+<td><p>none — the claim ledger carries no packaging or install claim</p></td>
+<td><p><strong>Out of range</strong></p></td>
+<td><p>the first decision: <a class="reference internal" href="getting-started.html"><span class="doc">Getting started: a first decision</span></a>; the call contract:
+<a class="reference internal" href="reference/api.html"><span class="doc">C and Python API</span></a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="the-task">
+<h2><span class="section-number">2.1. </span>The task<a class="headerlink" href="#the-task" title="Link to this heading"></a></h2>
+<p>“Installed” has one test here: a consumer target of yours compiles, links, and
+runs. A package that a recipe built and a consumer cannot link is not installed,
+whatever the recipe reported.</p>
+</section>
+<section id="what-you-need">
+<h2><span class="section-number">2.2. </span>What you need<a class="headerlink" href="#what-you-need" title="Link to this heading"></a></h2>
+<p>Three of the files below — <code class="docutils literal notranslate"><span class="pre">metadata.json</span></code>, <code class="docutils literal notranslate"><span class="pre">conanfile.py</span></code> and
+<code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> — are outside the citation gate’s file set
+(<code class="docutils literal notranslate"><span class="pre">citation_gate.py:74</span></code>): a pointer to one of them is a path, not a checked
+line.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 50.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Tool</p></th>
+<th class="head"><p>What it must give you</p></th>
+<th class="head"><p>Where that is declared</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Conan</p></td>
+<td><p>resolves the recipe and writes the toolchain and dependency config a
+consumer reads</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">conanfile.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>CMake</p></td>
+<td><p>finds the exported config and turns it into a target</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>C++ compiler</p></td>
+<td><p>compiles the headers; the language level is read at configure time</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">metadata.json</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>C compiler</p></td>
+<td><p>compiles a C consumer; the C surface is declared as a C11 ABI</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">washing_api.h:7</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>C++ runtime</p></td>
+<td><p>the declarations are C, the implementation is C++, so a C program still
+links the C++ runtime</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">xpert_api.h:13</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>The C11 row is the only language level repeated here, because a C caller needs
+it before writing a line; the C++ level is declared once and read at configure
+time.</p>
+</section>
+<section id="three-ways-to-consume-it">
+<h2><span class="section-number">2.3. </span>Three ways to consume it<a class="headerlink" href="#three-ways-to-consume-it" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 40.0%" />
+<col style="width: 38.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>You have</p></th>
+<th class="head"><p>Do</p></th>
+<th class="head"><p>Then</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Conan</p></td>
+<td><p>add the package to your <code class="docutils literal notranslate"><span class="pre">requires()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">find_package(xpert</span> <span class="pre">CONFIG</span> <span class="pre">REQUIRED)</span></code>, then
+<code class="docutils literal notranslate"><span class="pre">target_link_libraries(app</span> <span class="pre">PRIVATE</span> <span class="pre">xpert::xpert)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>a generator folder, or an installed prefix</p></td>
+<td><p>put it on <code class="docutils literal notranslate"><span class="pre">CMAKE_PREFIX_PATH</span></code></p></td>
+<td><p>the same two calls and the same target</p></td>
+</tr>
+<tr class="row-even"><td><p>the repository itself</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">add_subdirectory</span></code></p></td>
+<td><p>the in-tree target names, <strong>without</strong> the <code class="docutils literal notranslate"><span class="pre">xpert::</span></code> prefix</p></td>
+</tr>
+</tbody>
+</table>
+<p>The prefix is added by the exported package config, not by the build tree. That
+is why the third route does not use it: a subdirectory build never runs the
+export step. <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> is where both facts are written, and the
+citation gate does not read it.</p>
+<p>Link the target the export names, not a library file path. The export carries
+both components and an interface target over them, and they are not
+interchangeable: the C ABI lives in the C++ component, so a C program linking
+only the C component fails at its entry point. The recorded packaging proof goes
+the other way on purpose — it links only <code class="docutils literal notranslate"><span class="pre">xpert::xpert_cpp</span></code> and adds no include
+path of its own, because what it has to prove is that a consumer compiles and
+links, not that the library does (<code class="docutils literal notranslate"><span class="pre">packaging_gate.py:31</span></code>).</p>
+<p>A subdirectory build must also satisfy the public dependency itself: the headers
+include <code class="docutils literal notranslate"><span class="pre">etl</span></code>, that include path arrives through the recipe when you consume
+the package, and in a subdirectory build nothing hands it to you
+(<code class="docutils literal notranslate"><span class="pre">packaging_gate.py:4</span></code>).</p>
+</section>
+<section id="a-minimal-program">
+<h2><span class="section-number">2.4. </span>A minimal program<a class="headerlink" href="#a-minimal-program" title="Link to this heading"></a></h2>
+<p>The program below is a C consumer. It is compiled as C and linked with the C++
+driver, which is the pair of steps the documentation build itself performs on
+this same file (<code class="docutils literal notranslate"><span class="pre">docsexamples_gate.py:57</span></code>), so what is shown is the file that
+was compiled.</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-number">Code 2.1 </span><span class="caption-text">docs/sphinx/examples/getting_started.c — a C consumer, built as C and linked as C++</span><a class="headerlink" href="#id2" title="Link to this code"></a></div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="linenos"> 2</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;xpert/api/xpert_api.h&quot;</span>
+<span class="linenos"> 3</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;xpert/examples/washing_machine/washing_api.h&quot;</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 6</span><span class="w">    </span><span class="n">xpert_washing_request_t</span><span class="w"> </span><span class="n">request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<span class="linenos"> 7</span><span class="w">    </span><span class="n">request</span><span class="p">.</span><span class="n">item_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="linenos"> 8</span><span class="w">    </span><span class="n">request</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">materials</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1u</span><span class="p">;</span><span class="w">       </span><span class="cm">/* cotton */</span>
+<span class="linenos"> 9</span><span class="w">    </span><span class="n">request</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">category</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">         </span><span class="cm">/* top */</span>
+<span class="linenos">10</span><span class="w">    </span><span class="n">request</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">dry_weight_g</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1000.0f</span><span class="p">;</span>
+<span class="linenos">11</span><span class="w">    </span><span class="n">request</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">soil_level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">       </span><span class="cm">/* light */</span>
+<span class="linenos">12</span><span class="w">    </span><span class="n">request</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">lint_giver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">       </span><span class="cm">/* no */</span>
+<span class="linenos">13</span><span class="w">    </span><span class="n">request</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">lint_taker</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">       </span><span class="cm">/* no */</span>
+<span class="linenos">14</span><span class="w">    </span><span class="n">request</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">constructions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1u</span><span class="p">;</span><span class="w">  </span><span class="cm">/* ordinary */</span>
+<span class="linenos">15</span><span class="w">    </span><span class="n">request</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">bulk_or_fill</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">16</span><span class="w">    </span><span class="n">request</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">special_finish</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0u</span><span class="p">;</span>
+<span class="linenos">17</span><span class="w">    </span><span class="n">request</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">stain_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1u</span><span class="p">;</span><span class="w">     </span><span class="cm">/* no visible stain */</span>
+<span class="linenos">18</span><span class="w">    </span><span class="n">request</span><span class="p">.</span><span class="n">color_strategy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">           </span><span class="cm">/* mixed colours */</span>
+<span class="linenos">19</span><span class="w">    </span><span class="n">request</span><span class="p">.</span><span class="n">color_group</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="linenos">20</span>
+<span class="linenos">21</span><span class="w">    </span><span class="n">xpert_washing_result_t</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<span class="linenos">22</span><span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">err</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xpert_washing_evaluate</span><span class="p">(</span><span class="o">&amp;</span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">result</span><span class="p">);</span>
+<span class="linenos">23</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">XPERT_OK</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">24</span><span class="w">        </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;evaluation error: %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">xpert_err_str</span><span class="p">((</span><span class="n">xpert_err_t</span><span class="p">)</span><span class="n">err</span><span class="p">));</span>
+<span class="linenos">25</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="linenos">26</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos">27</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="p">.</span><span class="n">status</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">28</span><span class="w">        </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;no recommendation: status=%d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">result</span><span class="p">.</span><span class="n">status</span><span class="p">);</span>
+<span class="linenos">29</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="linenos">30</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos">31</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;temperature=%d C, spin=%d rpm, duration=%d min</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+<span class="linenos">32</span><span class="w">           </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">result</span><span class="p">.</span><span class="n">temperature_c</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">result</span><span class="p">.</span><span class="n">spin_rpm</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">result</span><span class="p">.</span><span class="n">wash_duration_min</span><span class="p">);</span>
+<span class="linenos">33</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">34</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="where-the-version-numbers-come-from">
+<h2><span class="section-number">2.5. </span>Where the version numbers come from<a class="headerlink" href="#where-the-version-numbers-come-from" title="Link to this heading"></a></h2>
+<p>Two numbers travel with the package, and neither can carry a check.</p>
+<p><code class="docutils literal notranslate"><span class="pre">xpert_version_string</span></code> returns a literal (<code class="docutils literal notranslate"><span class="pre">version.c:16</span></code>). It is not derived
+from the release metadata, and no gate compares the two, so a release that bumps
+one and not the other ships a library reporting a version it is not
+(<code class="docutils literal notranslate"><span class="pre">xpert_api.h:11</span></code>).</p>
+<p><code class="docutils literal notranslate"><span class="pre">XPERT_ABI_VERSION</span></code> is a protocol counter, not a version: the header calls it
+a compatibility marker that increments on a breaking change
+(<code class="docutils literal notranslate"><span class="pre">xpert_types.h:25</span></code>), and its value is 100 (<code class="docutils literal notranslate"><span class="pre">xpert_types.h:29</span></code>). It is
+compared only against the function that returns the same macro, so the
+comparison cannot fail (<code class="docutils literal notranslate"><span class="pre">xpert_types.h:11</span></code>). Treat it as a value to record,
+not a test to run.</p>
+<p>The package version is declared once, in <code class="docutils literal notranslate"><span class="pre">metadata.json</span></code>; this page does not
+repeat it, because a second copy is the copy that goes stale.</p>
+</section>
+<section id="how-it-goes-wrong">
+<h2><span class="section-number">2.6. </span>How it goes wrong<a class="headerlink" href="#how-it-goes-wrong" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 38.0%" />
+<col style="width: 36.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Symptom</p></th>
+<th class="head"><p>Cause</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>a C program fails to link on <code class="docutils literal notranslate"><span class="pre">__cxa_*</span></code> or <code class="docutils literal notranslate"><span class="pre">std::__</span></code> symbols</p></td>
+<td><p>the target is being linked with the C driver. The declarations are C,
+the library is C++ (<code class="docutils literal notranslate"><span class="pre">xpert_api.h:13</span></code>)</p></td>
+<td><p>set the target’s linker language to C++, or add one empty C++ file</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">undefined</span> <span class="pre">reference</span></code> to a <code class="docutils literal notranslate"><span class="pre">xpert_rule_*</span></code> or <code class="docutils literal notranslate"><span class="pre">xpert_washing_*</span></code>
+entry point</p></td>
+<td><p>the C ABI’s translation unit lives in the C++ component
+(<code class="docutils literal notranslate"><span class="pre">bridge.cpp:403</span></code>, <code class="docutils literal notranslate"><span class="pre">bridge.cpp:214</span></code>), so the C component alone does
+not carry it</p></td>
+<td><p>link the whole exported target, not one component</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fatal</span> <span class="pre">error:</span> <span class="pre">etl/span.h:</span> <span class="pre">no</span> <span class="pre">such</span> <span class="pre">file</span> <span class="pre">or</span> <span class="pre">directory</span></code></p></td>
+<td><p>the public dependency’s include directory did not reach you
+(<code class="docutils literal notranslate"><span class="pre">packaging_gate.py:4</span></code>)</p></td>
+<td><p>rebuild the package so the requirement is declared with
+<code class="docutils literal notranslate"><span class="pre">transitive_headers</span></code> (<code class="docutils literal notranslate"><span class="pre">packaging_gate.py:19</span></code>); do not paper over it
+with an include path of your own</p></td>
+</tr>
+<tr class="row-odd"><td><p>undefined <code class="docutils literal notranslate"><span class="pre">gcov</span></code> symbols from a Release consumer</p></td>
+<td><p>an instrumented library in a build type where nobody asked for
+instrumentation (<code class="docutils literal notranslate"><span class="pre">packaging_gate.py:25</span></code>)</p></td>
+<td><p>consume a build produced in the type <code class="docutils literal notranslate"><span class="pre">metadata.json</span></code> declares, where
+the measurement floors live (<code class="docutils literal notranslate"><span class="pre">packaging_gate.py:26</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">find_package</span></code> reports the package was not found</p></td>
+<td><p>the generator folder is not on the prefix path, or the CMake files were
+never generated</p></td>
+<td><p>run the install step with <code class="docutils literal notranslate"><span class="pre">CMakeDeps</span></code> and <code class="docutils literal notranslate"><span class="pre">CMakeToolchain</span></code> before
+configuring, and check that the folder they wrote is the one CMake reads</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="evidence">
+<h2><span class="section-number">2.7. </span>Evidence<a class="headerlink" href="#evidence" title="Link to this heading"></a></h2>
+<p>No claim id in the ledger covers packaging, the three routes, or the failures
+above. The load-bearing sentences are read from <code class="docutils literal notranslate"><span class="pre">xpert_api.h</span></code>,
+<code class="docutils literal notranslate"><span class="pre">xpert_types.h</span></code>, <code class="docutils literal notranslate"><span class="pre">version.c</span></code>, <code class="docutils literal notranslate"><span class="pre">bridge.cpp</span></code> and <code class="docutils literal notranslate"><span class="pre">packaging_gate.py</span></code>. Two
+claims do touch what the linked library then does — <code class="docutils literal notranslate"><span class="pre">f2-rule-decidable-from-c</span></code>
+and <code class="docutils literal notranslate"><span class="pre">interface-split-is-declared</span></code> — and neither is about installation.</p>
+<p>This page does not claim that any route is exercised end to end in continuous
+integration. The behavioural proof is a consumer that compiles and links, and
+<code class="docutils literal notranslate"><span class="pre">packaging.json</span></code> records it as a local step, not a CI one
+(<code class="docutils literal notranslate"><span class="pre">packaging_gate.py:33</span></code>). What this page claims is narrower: which target to
+link, why a C program needs the C++ driver, and where each version number is
+declared.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="getting-started.html" class="btn btn-neutral float-left" title="1. Getting started: a first decision" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="architecture.html" class="btn btn-neutral float-right" title="3. Architecture: observation, decision, feedback" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, HeT-FTI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,490 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C and Python API &mdash; xpert 0.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=db4ced98" />
+
+  
+    <link rel="shortcut icon" href="../_static/ALL_xpert_logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a58bc63e"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sidebar.js?v=cd59f2f2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Domain examples" href="examples.html" />
+    <link rel="prev" title="Platform primitives" href="platform.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            xpert
+              <img src="../_static/ALL_xpert_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">1. Getting started: a first decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">2. Installing and consuming xpert</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">3. Architecture: observation, decision, feedback</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../framework/index.html">1. Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/core-abstractions.html">2. Core abstractions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/engines.html">3. Two engines: rule vs Bayesian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/vocabulary.html">4. Domain vocabulary and name bridging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/symbols.html">5. Symbols, units and frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/conventions.html">6. Conventions and error codes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/cost-model.html">7. What the zero-heap design costs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/fidelity.html">8. How much an example proves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/glossary.html">9. Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bayesian adaptation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/index.html">1. The Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/the-model.html">2. What a Bayesian model is here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/mathematics.html">3. The mathematics of a counted posterior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/learning-from-feedback.html">4. Learning from feedback: what one call changes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/adaptation-curves.html">5. What adaptation looks like over time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/simulated-behaviour.html">6. What the simulations show, and what they do not</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Domain examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/washing_machine.html">1. Washing machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dryer.html">2. Dryer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dishwasher.html">3. Dishwasher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/refrigerator.html">4. Refrigerator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/hvac_mode.html">5. Air conditioner</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/water_heater.html">6. Water heater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/irrigation.html">7. Irrigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ev_charging.html">8. EV charging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/maintenance.html">9. Maintenance decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/triage.html">10. Work-item triage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides by task</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/index.html">1. Guides by task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/choose-engine.html">2. Choosing an engine for this task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/write-a-rule-pack.html">3. Writing a rule pack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/load-a-bayes-model.html">4. Loading a Bayes model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/apply-feedback.html">5. Applying feedback</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/thresholds-and-safety.html">6. Thresholds and safety roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/c-and-cpp-callers.html">7. Calling the same kernel from C and from C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/python-and-sil.html">8. What Python can do, and what it cannot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/mcu-and-zero-heap.html">9. What must hold to run on an MCU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/verify-a-pack.html">10. Proving a pack is correct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/add-a-domain.html">11. Adding a domain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/walkthrough.html">12. One load, step by step</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core.html">Core types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rule.html">Rule engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bayes.html">Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pack.html">Domain packs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="platform.html">Platform primitives</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">C and Python API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#three-surfaces-one-set-of-engines">Three surfaces, one set of engines</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#this-group-serves">This group serves</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#entry-points">Entry points</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#data-shapes">Data shapes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-five-error-code-families">The five error-code families</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#when-it-says-no">When it says no</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-this-group-does-not-do">What this group does not do</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#related">Related</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Domain examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Evidence and limits</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/capabilities.html">1. What each capability owes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/boundaries.html">2. What the library does not do</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/usage.html">3. The claim ledger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/verification.html">4. What has run, and what has not</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/mcu-soc.html">5. MCU and SoC benchmark status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compliance/index.html">6. Compliance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development and provenance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development/index.html">1. Development and provenance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/reproducing.html">2. Reproducing the numbers on this site</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/sop.html">3. Changing a page safely</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xpert</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">C and Python API</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/reference/api.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="c-and-python-api">
+<h1>C and Python API<a class="headerlink" href="#c-and-python-api" title="Link to this heading"></a></h1>
+<p>The frozen C surface callers outside C++ link against, and the Python module that
+binds it. Two headers, one stable ABI, and a Python module built on top of it.</p>
+<section id="three-surfaces-one-set-of-engines">
+<h2>Three surfaces, one set of engines<a class="headerlink" href="#three-surfaces-one-set-of-engines" title="Link to this heading"></a></h2>
+<p>xpert exposes the same two engines through three surfaces. None of them is a
+reimplementation: each one hands its work to the layer below it.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 34.0%" />
+<col style="width: 48.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Surface</p></th>
+<th class="head"><p>Header or entry</p></th>
+<th class="head"><p>Who calls it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>C11 ABI</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">api/xpert_types.h</span></code> + <code class="docutils literal notranslate"><span class="pre">api/xpert_api.h</span></code></p></td>
+<td><p>non-C++ controllers, scripts, third-party firmware; a C caller still
+links the C++ runtime, because the declarations are C and the bodies
+are C++ (<code class="docutils literal notranslate"><span class="pre">xpert_api.h:13</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>C++ headers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">include/xpert/**</span></code></p></td>
+<td><p>C++ consumers that can instantiate the rule engine over their own pack</p></td>
+</tr>
+<tr class="row-even"><td><p>Python</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">xpert_python</span></code></p></td>
+<td><p>simulation and case authoring; the module binds the C ABI and adds no
+logic of its own</p></td>
+</tr>
+</tbody>
+</table>
+<p>The exported names carry the split: <code class="docutils literal notranslate"><span class="pre">xpert_*</span></code> is the rule side and
+<code class="docutils literal notranslate"><span class="pre">xpert_bayes_*</span></code> is the Bayesian side, so a linker error names which half is
+missing.</p>
+</section>
+<section id="this-group-serves">
+<h2>This group serves<a class="headerlink" href="#this-group-serves" title="Link to this heading"></a></h2>
+<p>Read this page when you are calling the library from C, from another language, or
+from Python. If you are writing C++, the C++ pages apply instead: this surface
+exists so the same engines can be reached without a C++ compiler at the call
+site.</p>
+</section>
+<section id="entry-points">
+<h2>Entry points<a class="headerlink" href="#entry-points" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+<col style="width: 34.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Entry</p></th>
+<th class="head"><p>Input</p></th>
+<th class="head"><p>Returns</p></th>
+<th class="head"><p>Failure</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert_abi_version</span></code></p></td>
+<td><p>nothing</p></td>
+<td><p>the ABI number compiled into the library</p></td>
+<td><p>cannot fail; it returns a constant</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert_version_string</span></code></p></td>
+<td><p>nothing</p></td>
+<td><p>a static string</p></td>
+<td><p>cannot fail; the string is a literal</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert_err_str</span></code></p></td>
+<td><p>an error code</p></td>
+<td><p>its description</p></td>
+<td><p>cannot fail; an unrecognised code gets its own fallback string</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert_rule_shape</span></code></p></td>
+<td><p>a pack id and a buffer</p></td>
+<td><p>the number of dimensions and their sizes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_NULL</span></code> for a missing argument, <code class="docutils literal notranslate"><span class="pre">XPERT_ERR_RANGE</span></code> for an unknown id or a buffer too small (<code class="docutils literal notranslate"><span class="pre">bridge.cpp:165</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert_rule_decide</span></code></p></td>
+<td><p>a pack id, per-dimension indices and a label buffer</p></td>
+<td><p>one output label</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_NULL</span></code>, or <code class="docutils literal notranslate"><span class="pre">XPERT_ERR_RANGE</span></code> for an out-of-range index or a short buffer</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert_bayes_uniform_export</span></code></p></td>
+<td><p>a pack id and a buffer</p></td>
+<td><p>the pack’s uniform model, as model.bin bytes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_NULL</span></code>, or <code class="docutils literal notranslate"><span class="pre">XPERT_ERR_RANGE</span></code> for an unknown id or a short buffer</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert_pack_manifest_json</span></code></p></td>
+<td><p>a pack id and a buffer</p></td>
+<td><p>that pack’s manifest as JSON</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_NULL</span></code>, or <code class="docutils literal notranslate"><span class="pre">XPERT_ERR_RANGE</span></code> for an unknown id or a short buffer (<code class="docutils literal notranslate"><span class="pre">bridge.cpp:383</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert_bayes_load_model</span></code></p></td>
+<td><p>a path</p></td>
+<td><p>a handle, or a null pointer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_NULL</span></code> for a missing path; otherwise the loader’s own code is written through the out-parameter (<code class="docutils literal notranslate"><span class="pre">bridge.cpp:263</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert_bayes_infer</span></code></p></td>
+<td><p>a handle, request JSON and an output buffer</p></td>
+<td><p>the recommended values as JSON</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_NULL</span></code> for a missing argument, <code class="docutils literal notranslate"><span class="pre">XPERT_ERR_FEEDBACK_RANGE</span></code> for text that does not parse or a request the model refuses (<code class="docutils literal notranslate"><span class="pre">bridge.cpp:291</span></code>), <code class="docutils literal notranslate"><span class="pre">XPERT_ERR_RANGE</span></code> for a short buffer</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert_bayes_adapt</span></code></p></td>
+<td><p>a handle and feedback JSON</p></td>
+<td><p>a status code</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_NULL</span></code>, <code class="docutils literal notranslate"><span class="pre">XPERT_ERR_FEEDBACK_RANGE</span></code> for text that does not parse, and whatever the update itself returns (<code class="docutils literal notranslate"><span class="pre">bridge.cpp:336</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+<p>These ten rows are a selection: <code class="docutils literal notranslate"><span class="pre">xpert_api.h</span></code> declares fourteen functions, and
+<code class="docutils literal notranslate"><span class="pre">xpert_types.h</span></code> declares none — it holds the types they exchange. The
+remaining four are <code class="docutils literal notranslate"><span class="pre">xpert_bayes_free</span></code>, <code class="docutils literal notranslate"><span class="pre">xpert_bayes_infer_full</span></code>,
+<code class="docutils literal notranslate"><span class="pre">xpert_bayes_export</span></code> and <code class="docutils literal notranslate"><span class="pre">xpert_bayes_import</span></code>, each following the same
+pattern — null check first, then the engine’s own code passed through.</p>
+<p>The Python module is a consumer of this surface, not a fourth implementation. It
+is built from <code class="docutils literal notranslate"><span class="pre">api/python_bindings.cpp</span></code> and calls these C functions, so a
+behaviour fixed here is fixed for Python too.</p>
+</section>
+<section id="data-shapes">
+<h2>Data shapes<a class="headerlink" href="#data-shapes" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 30.0%" />
+<col style="width: 22.0%" />
+<col style="width: 22.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Shape</p></th>
+<th class="head"><p>What it holds</p></th>
+<th class="head"><p>Units and frame</p></th>
+<th class="head"><p>Default meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert_err_t</span></code></p></td>
+<td><p>one of the declared status codes</p></td>
+<td><p>a classification, not a quantity</p></td>
+<td><p>zero is success; every other value is a refusal</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert_bayes_model_t</span></code></p></td>
+<td><p>an opaque handle to a loaded model</p></td>
+<td><p>no unit; the model carries the domain’s vocabulary</p></td>
+<td><p>a null pointer, which every call but <code class="docutils literal notranslate"><span class="pre">xpert_bayes_free</span></code> rejects</p></td>
+</tr>
+<tr class="row-even"><td><p>the ABI version constant</p></td>
+<td><p>the interface number this build exposes</p></td>
+<td><p>a compatibility marker, not a library version</p></td>
+<td><p>not applicable; it is a compile-time literal in the header</p></td>
+</tr>
+<tr class="row-odd"><td><p>JSON text in and out</p></td>
+<td><p>the caller owns both buffers</p></td>
+<td><p>byte strings; the library writes a terminator into the output</p></td>
+<td><p>an empty buffer is legal only when the function is asked for its size</p></td>
+</tr>
+</tbody>
+</table>
+<p>A caller supplies every output buffer and its capacity. The library never
+allocates an output buffer on the caller’s behalf, and a too-small buffer is a
+refusal rather than a partial write.</p>
+</section>
+<section id="the-five-error-code-families">
+<h2>The five error-code families<a class="headerlink" href="#the-five-error-code-families" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">xpert_err_t</span></code> is one enumeration with a decade per family, so a code’s number
+says which layer produced it.</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-number">Table 1 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">xpert_err_t</span></code> (<code class="docutils literal notranslate"><span class="pre">api/xpert_types.h</span></code>)</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 14.0%" />
+<col style="width: 34.0%" />
+<col style="width: 22.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Family</p></th>
+<th class="head"><p>Codes</p></th>
+<th class="head"><p>Numbers</p></th>
+<th class="head"><p>What it means</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>General</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XPERT_OK</span></code> / <code class="docutils literal notranslate"><span class="pre">_NULL</span></code> / <code class="docutils literal notranslate"><span class="pre">_RANGE</span></code> / <code class="docutils literal notranslate"><span class="pre">_STATE</span></code></p></td>
+<td><p>0–3</p></td>
+<td><p>success, a missing pointer, an out-of-range value, a state error</p></td>
+</tr>
+<tr class="row-odd"><td><p>Model</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_MODEL_SCHEMA</span></code> / <code class="docutils literal notranslate"><span class="pre">_VERSION</span></code> / <code class="docutils literal notranslate"><span class="pre">_SHAPE</span></code></p></td>
+<td><p>10–12</p></td>
+<td><p>the model file contradicts the contract, its version, or its shape</p></td>
+</tr>
+<tr class="row-even"><td><p>State</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_STATE_VERSION</span></code> / <code class="docutils literal notranslate"><span class="pre">_STATE_CORRUPT</span></code></p></td>
+<td><p>20–21</p></td>
+<td><p>an imported state blob from another version, or unreadable</p></td>
+</tr>
+<tr class="row-odd"><td><p>Feedback</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_FEEDBACK_INCONSISTENT</span></code> / <code class="docutils literal notranslate"><span class="pre">_RANGE</span></code></p></td>
+<td><p>30–31</p></td>
+<td><p>self-contradictory feedback, or a value outside the vocabulary</p></td>
+</tr>
+<tr class="row-even"><td><p>Role</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_ROLE</span></code></p></td>
+<td><p>40</p></td>
+<td><p>a frozen threshold entered the updatable channel</p></td>
+</tr>
+</tbody>
+</table>
+<p>Two of these families are almost entirely unused, and the header says so
+itself: <code class="docutils literal notranslate"><span class="pre">XPERT_ERR_STATE</span></code>, <code class="docutils literal notranslate"><span class="pre">XPERT_ERR_MODEL_VERSION</span></code> and
+<code class="docutils literal notranslate"><span class="pre">XPERT_ERR_STATE_VERSION</span></code> are declared, stringified by <code class="docutils literal notranslate"><span class="pre">xpert_err_str</span></code> and
+produced by nothing in the library (<code class="docutils literal notranslate"><span class="pre">error.hpp:13</span></code>). A branch on one cannot
+fire. <a class="reference internal" href="../evidence/boundaries.html"><span class="doc">What the library does not do</span></a> carries that as a limitation.</p>
+</section>
+<section id="when-it-says-no">
+<h2>When it says no<a class="headerlink" href="#when-it-says-no" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 40.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Code</p></th>
+<th class="head"><p>Condition</p></th>
+<th class="head"><p>What to do</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_NULL</span></code></p></td>
+<td><p>a required pointer is null (<code class="docutils literal notranslate"><span class="pre">bridge.cpp:264</span></code>)</p></td>
+<td><p>pass the argument; for a load, a null path cannot be recovered</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_RANGE</span></code></p></td>
+<td><p>an unknown pack id, an index outside the pack’s shape, or an output buffer too small</p></td>
+<td><p>query the shape first, then size the buffer from the answer</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_FEEDBACK_RANGE</span></code></p></td>
+<td><p>request or feedback text does not parse, or the model rejects the observation (<code class="docutils literal notranslate"><span class="pre">bridge.cpp:291</span></code>)</p></td>
+<td><p>fix the JSON, or supply a value the model’s vocabulary contains</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_MODEL_SCHEMA</span></code></p></td>
+<td><p>the model file cannot be read or its header is malformed, surfaced through <code class="docutils literal notranslate"><span class="pre">xpert_bayes_load_model</span></code></p></td>
+<td><p>check the path and that the file is complete</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_STATE_CORRUPT</span></code></p></td>
+<td><p>a stored distribution cannot be normalised during inference</p></td>
+<td><p>reload the model; the stored state is the problem, not the call</p></td>
+</tr>
+</tbody>
+</table>
+<p>The enum declares more codes than the surface returns today.
+<code class="docutils literal notranslate"><span class="pre">XPERT_ERR_MODEL_VERSION</span></code>, <code class="docutils literal notranslate"><span class="pre">XPERT_ERR_STATE_VERSION</span></code> and <code class="docutils literal notranslate"><span class="pre">XPERT_ERR_STATE</span></code>
+have no producer in this library, so a caller branching on one of them branches
+on a case that does not arise yet.</p>
+</section>
+<section id="what-this-group-does-not-do">
+<h2>What this group does not do<a class="headerlink" href="#what-this-group-does-not-do" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>It does not hide the C++ runtime. A C program still links the C++ library, as
+the header states.</p></li>
+<li><p>It does not offer a per-domain wrapper for each rule pack; one indexed entry
+serves the packs that declare their shape.</p></li>
+<li><p>It does not list internals: the bridges and their dispatch are outside the
+contract.</p></li>
+<li><p>It does not promise cycle counts or accuracy.</p></li>
+</ul>
+</section>
+<section id="related">
+<h2>Related<a class="headerlink" href="#related" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>the values these calls exchange: <a class="reference internal" href="core.html"><span class="doc">Core types</span></a></p></li>
+<li><p>the engine behind the handle: <a class="reference internal" href="bayes.html"><span class="doc">Bayesian engine</span></a></p></li>
+<li><p>what a manifest contains: <a class="reference internal" href="pack.html"><span class="doc">Domain packs</span></a></p></li>
+<li><p>the surfaces and the error families in prose: this page</p></li>
+</ul>
+<p>Two claim ids cover part of this page. <code class="docutils literal notranslate"><span class="pre">f2-rule-decidable-from-c</span></code> covers the
+indexed rule entry: a delivered rule pack is decidable from C without a
+hand-written wrapper per domain. <code class="docutils literal notranslate"><span class="pre">bounded-containers-refuse</span></code> covers the buffer
+rule: a short output buffer is refused, not truncated. No claim in the ledger
+covers the version, error-string or manifest functions; those are read from
+<code class="docutils literal notranslate"><span class="pre">xpert_api.h</span></code> and <code class="docutils literal notranslate"><span class="pre">src/version.c</span></code>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="platform.html" class="btn btn-neutral float-left" title="Platform primitives" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="examples.html" class="btn btn-neutral float-right" title="Domain examples" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, HeT-FTI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

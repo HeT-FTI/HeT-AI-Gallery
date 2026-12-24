@@ -1,0 +1,530 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6. Thresholds and safety roles &mdash; xpert 0.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=db4ced98" />
+
+  
+    <link rel="shortcut icon" href="../_static/ALL_xpert_logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a58bc63e"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sidebar.js?v=cd59f2f2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="7. Calling the same kernel from C and from C++" href="c-and-cpp-callers.html" />
+    <link rel="prev" title="5. Applying feedback" href="apply-feedback.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            xpert
+              <img src="../_static/ALL_xpert_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">1. Getting started: a first decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">2. Installing and consuming xpert</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">3. Architecture: observation, decision, feedback</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../framework/index.html">1. Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/core-abstractions.html">2. Core abstractions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/engines.html">3. Two engines: rule vs Bayesian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/vocabulary.html">4. Domain vocabulary and name bridging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/symbols.html">5. Symbols, units and frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/conventions.html">6. Conventions and error codes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/cost-model.html">7. What the zero-heap design costs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/fidelity.html">8. How much an example proves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/glossary.html">9. Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bayesian adaptation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/index.html">1. The Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/the-model.html">2. What a Bayesian model is here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/mathematics.html">3. The mathematics of a counted posterior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/learning-from-feedback.html">4. Learning from feedback: what one call changes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/adaptation-curves.html">5. What adaptation looks like over time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/simulated-behaviour.html">6. What the simulations show, and what they do not</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Domain examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/washing_machine.html">1. Washing machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dryer.html">2. Dryer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dishwasher.html">3. Dishwasher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/refrigerator.html">4. Refrigerator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/hvac_mode.html">5. Air conditioner</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/water_heater.html">6. Water heater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/irrigation.html">7. Irrigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ev_charging.html">8. EV charging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/maintenance.html">9. Maintenance decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/triage.html">10. Work-item triage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides by task</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">1. Guides by task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="choose-engine.html">2. Choosing an engine for this task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="write-a-rule-pack.html">3. Writing a rule pack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="load-a-bayes-model.html">4. Loading a Bayes model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="apply-feedback.html">5. Applying feedback</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">6. Thresholds and safety roles</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#the-task">6.1. The task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-you-need">6.2. What you need</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#a-minimal-program">6.3. A minimal program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#where-the-numbers-come-from">6.4. Where the numbers come from</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-it-goes-wrong">6.5. How it goes wrong</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#evidence">6.6. Evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#figure">6.7. Figure</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="c-and-cpp-callers.html">7. Calling the same kernel from C and from C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python-and-sil.html">8. What Python can do, and what it cannot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mcu-and-zero-heap.html">9. What must hold to run on an MCU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verify-a-pack.html">10. Proving a pack is correct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="add-a-domain.html">11. Adding a domain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="walkthrough.html">12. One load, step by step</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/core.html">Core types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/rule.html">Rule engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bayes.html">Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/pack.html">Domain packs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/platform.html">Platform primitives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api.html">C and Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/examples.html">Domain examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Evidence and limits</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/capabilities.html">1. What each capability owes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/boundaries.html">2. What the library does not do</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/usage.html">3. The claim ledger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/verification.html">4. What has run, and what has not</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/mcu-soc.html">5. MCU and SoC benchmark status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compliance/index.html">6. Compliance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development and provenance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development/index.html">1. Development and provenance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/reproducing.html">2. Reproducing the numbers on this site</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/sop.html">3. Changing a page safely</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xpert</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">6. </span>Thresholds and safety roles</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guides/thresholds-and-safety.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="thresholds-and-safety-roles">
+<h1><span class="section-number">6. </span>Thresholds and safety roles<a class="headerlink" href="#thresholds-and-safety-roles" title="Link to this heading"></a></h1>
+<p>A threshold is a number with a consequence, and its role says who may change
+it. This page answers what the roles mean, which of four gatekeepers actually
+answers, and where a safety limit can still be overwritten. It does not claim
+any pack holds a safety approval, nor that the roles are enforced at run time.</p>
+<table class="page-card docutils align-default" id="id1">
+<caption><span class="caption-number">Table 6.1 </span><span class="caption-text">Page card</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><strong>Audience</strong></p></td>
+<td><p>an engineer deciding which numbers in a pack may be tuned by feedback and
+which may not</p></td>
+<td><p><strong>Question</strong></p></td>
+<td><p>what does each role guarantee, and which check enforces it?</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Before you start</strong></p></td>
+<td><p>a pack with thresholds, a C++17 compiler and the ETL headers</p></td>
+<td><p><strong>After this page</strong></p></td>
+<td><p>you can place a value in the right role and say which gate would catch a
+mistake — and which would not</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Evidence</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">safety-class-a</span></code>, <code class="docutils literal notranslate"><span class="pre">washing-frozen</span></code></p></td>
+<td><p><strong>Out of range</strong></p></td>
+<td><p>certifying a pack for IEC 60730; see <a class="reference internal" href="../framework/engines.html"><span class="doc">Two engines: rule vs Bayesian</span></a> for the
+engine split this chapter assumes</p></td>
+</tr>
+</tbody>
+</table>
+<section id="the-task">
+<h2><span class="section-number">6.1. </span>The task<a class="headerlink" href="#the-task" title="Link to this heading"></a></h2>
+<p>One question per role: is getting this wrong a hazard, a constraint the
+appliance must respect, or taste? The answer picks the type that holds the
+number, and the type decides which operations exist.</p>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 6.2 </span><span class="caption-text">The three roles</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 16.0%" />
+<col style="width: 36.0%" />
+<col style="width: 48.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Role</p></th>
+<th class="head"><p>What it is for</p></th>
+<th class="head"><p>What the library gives you</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Safety</span></code></p></td>
+<td><p>a value whose violation is a hazard: a dry-weight ceiling, a scald limit</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SafetyThreshold&lt;T&gt;</span></code>, an alias of <code class="docutils literal notranslate"><span class="pre">FrozenThreshold&lt;Safety,</span> <span class="pre">T&gt;</span></code>
+(<code class="docutils literal notranslate"><span class="pre">thresholds.hpp:64</span></code>); it has a value, a role and no update member</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Engineering</span></code></p></td>
+<td><p>a boundary the appliance must respect that is not itself a hazard:
+load tiers, cycle boundaries</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EngineeringThreshold&lt;T&gt;</span></code>, the same type at another role
+(<code class="docutils literal notranslate"><span class="pre">thresholds.hpp:70</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Preference</span></code></p></td>
+<td><p>taste, or a default a user may overrule</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ExternalThreshold&lt;T&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">thresholds.hpp:79</span></code>): fallback, current,
+<code class="docutils literal notranslate"><span class="pre">update</span></code>, <code class="docutils literal notranslate"><span class="pre">reset</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><em>any of them</em></p></td>
+<td><p>the role as a manifest string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ThresholdDecl</span></code>, three free fields (<code class="docutils literal notranslate"><span class="pre">manifest.hpp:46</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+<p>The two frozen types and the updatable one are different shapes, not different
+permissions on one shape. That is the compile-time half, and it is real. The
+run-time half is where the word “Safety” stops meaning anything.</p>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-number">Table 6.3 </span><span class="caption-text">Four gates, and which of them answers</span><a class="headerlink" href="#id3" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 40.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Gate</p></th>
+<th class="head"><p>What it is</p></th>
+<th class="head"><p>Does it answer?</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the type</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FrozenThreshold</span></code> refuses <code class="docutils literal notranslate"><span class="pre">Preference</span></code> at instantiation
+(<code class="docutils literal notranslate"><span class="pre">thresholds.hpp:47</span></code>)</p></td>
+<td><p>yes, at compile time: the illegal form will not build</p></td>
+</tr>
+<tr class="row-odd"><td><p>the missing member</p></td>
+<td><p>the frozen types have no <code class="docutils literal notranslate"><span class="pre">update</span></code>, so the call cannot be written</p></td>
+<td><p>yes, at compile time: neither will that</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">guard_learnable</span></code></p></td>
+<td><p>returns <code class="docutils literal notranslate"><span class="pre">XPERT_ERR_ROLE</span></code> for Safety and Engineering
+(<code class="docutils literal notranslate"><span class="pre">thresholds.hpp:35</span></code>)</p></td>
+<td><p>only if you call it; nothing in the library does</p></td>
+</tr>
+<tr class="row-odd"><td><p>the manifest</p></td>
+<td><p>the role string and the <code class="docutils literal notranslate"><span class="pre">learnable</span></code> flag per declaration</p></td>
+<td><p>no: the conformance pass never reads the list
+(<code class="docutils literal notranslate"><span class="pre">conformance.hpp:104</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+<p>The header says so about itself at <code class="docutils literal notranslate"><span class="pre">thresholds.hpp:9</span></code>: nothing in the library
+calls the guard. And a pack can declare a Safety threshold <code class="docutils literal notranslate"><span class="pre">learnable</span> <span class="pre">=</span> <span class="pre">true</span></code>
+while every check stays green, because the manifest is a declaration and not
+the subject of any check.</p>
+</section>
+<section id="what-you-need">
+<h2><span class="section-number">6.2. </span>What you need<a class="headerlink" href="#what-you-need" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 36.0%" />
+<col style="width: 64.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Header</p></th>
+<th class="head"><p>What it is responsible for</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/engine/rule/thresholds.hpp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ThresholdRole</span></code>, the two frozen aliases, <code class="docutils literal notranslate"><span class="pre">ExternalThreshold</span></code> and
+<code class="docutils literal notranslate"><span class="pre">guard_learnable</span></code> — every gate on this page except the manifest</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/pack/manifest.hpp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ThresholdDecl</span></code> and <code class="docutils literal notranslate"><span class="pre">SafetyClass</span></code>: the declaration that no check
+reads</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/pack/conformance.hpp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">check_rule_pack</span></code>, so the probe can be asked whether it noticed</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/examples/washing_machine/rule_pack.hpp</span></code></p></td>
+<td><p>the only manifest in the tree that declares threshold roles</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="a-minimal-program">
+<h2><span class="section-number">6.3. </span>A minimal program<a class="headerlink" href="#a-minimal-program" title="Link to this heading"></a></h2>
+<p>The program builds the table above and prints it, then tries the three ways a
+value can be held and updated. The declaration of a pack with the flags
+deliberately wrong is what asks the conformance check whether it noticed.</p>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-number">Code 6.5 </span><span class="caption-text">docs/sphinx/examples/thresholds_and_safety.cxx — three roles, four gates, computed</span><a class="headerlink" href="#id4" title="Link to this code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1">/// The compile-time gate: `FrozenThreshold&lt;Role, T&gt;` instantiates for Safety and Engineering</span>
+<span class="linenos"> 2</span><span class="c1">/// and `static_assert`s against Preference, so that cell is a refusal we cannot execute.</span>
+<span class="linenos"> 3</span><span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="nf">frozen_cell</span><span class="p">(</span><span class="n">r</span><span class="o">::</span><span class="n">ThresholdRole</span><span class="w"> </span><span class="n">role</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 4</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">role</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">r</span><span class="o">::</span><span class="n">ThresholdRole</span><span class="o">::</span><span class="n">Preference</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot;refused&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">&quot;allowed&quot;</span><span class="p">;</span>
+<span class="linenos"> 5</span><span class="p">}</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="c1">/// The update gate. `ExternalThreshold` carries no role parameter, so this column says &quot;the</span>
+<span class="linenos"> 8</span><span class="c1">/// frozen type has no update member&quot;, not &quot;a Safety value cannot be updated&quot; -- the program</span>
+<span class="linenos"> 9</span><span class="c1">/// demonstrates the difference two lines later.</span>
+<span class="linenos">10</span><span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="nf">update_cell</span><span class="p">(</span><span class="n">r</span><span class="o">::</span><span class="n">ThresholdRole</span><span class="w"> </span><span class="n">role</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">11</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">role</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">r</span><span class="o">::</span><span class="n">ThresholdRole</span><span class="o">::</span><span class="n">Safety</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">12</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">has_update</span><span class="o">&lt;</span><span class="n">r</span><span class="o">::</span><span class="n">SafetyThreshold</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&gt;::</span><span class="n">value</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot;allowed&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">&quot;refused&quot;</span><span class="p">;</span>
+<span class="linenos">13</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos">14</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">role</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">r</span><span class="o">::</span><span class="n">ThresholdRole</span><span class="o">::</span><span class="n">Engineering</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">15</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">has_update</span><span class="o">&lt;</span><span class="n">r</span><span class="o">::</span><span class="n">EngineeringThreshold</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&gt;::</span><span class="n">value</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot;allowed&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">&quot;refused&quot;</span><span class="p">;</span>
+<span class="linenos">16</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos">17</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">has_update</span><span class="o">&lt;</span><span class="n">r</span><span class="o">::</span><span class="n">ExternalThreshold</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&gt;::</span><span class="n">value</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot;allowed&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">&quot;refused&quot;</span><span class="p">;</span>
+<span class="linenos">18</span><span class="p">}</span>
+<span class="linenos">19</span>
+<span class="linenos">20</span><span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="nf">guard_cell</span><span class="p">(</span><span class="n">r</span><span class="o">::</span><span class="n">ThresholdRole</span><span class="w"> </span><span class="n">role</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">21</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">r</span><span class="o">::</span><span class="n">guard_learnable</span><span class="p">(</span><span class="n">role</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">XPERT_OK</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot;allowed&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">&quot;refused&quot;</span><span class="p">;</span>
+<span class="linenos">22</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>And the part that is easy to miss: the learnable type is not parameterised by
+role, so it will happily hold a safety limit.</p>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-number">Code 6.6 </span><span class="caption-text">docs/sphinx/examples/thresholds_and_safety.cxx — a safety limit in the learnable type</span><a class="headerlink" href="#id5" title="Link to this code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;the learnable type does not ask what it holds:</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="linenos">2</span><span class="n">r</span><span class="o">::</span><span class="n">ExternalThreshold</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">borrowed</span><span class="p">{</span><span class="mi">9000</span><span class="p">};</span><span class="w"> </span><span class="c1">// a dry-weight safety limit, in the learnable type</span>
+<span class="linenos">3</span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  ExternalThreshold&lt;int&gt;{9000}: expected=%d role=%s is_learnable=%d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">borrowed</span><span class="p">.</span><span class="n">expected</span><span class="p">(),</span>
+<span class="linenos">4</span><span class="w">            </span><span class="n">role_name</span><span class="p">(</span><span class="n">borrowed</span><span class="p">.</span><span class="n">role</span><span class="p">),</span><span class="w"> </span><span class="n">borrowed</span><span class="p">.</span><span class="n">is_learnable</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="linenos">5</span><span class="n">borrowed</span><span class="p">.</span><span class="n">update</span><span class="p">(</span><span class="mi">9500</span><span class="p">);</span>
+<span class="linenos">6</span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  update(9500) -&gt; %d, reset() -&gt; &quot;</span><span class="p">,</span><span class="w"> </span><span class="n">borrowed</span><span class="p">.</span><span class="n">expected</span><span class="p">());</span>
+<span class="linenos">7</span><span class="n">borrowed</span><span class="p">.</span><span class="n">reset</span><span class="p">();</span>
+<span class="linenos">8</span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">borrowed</span><span class="p">.</span><span class="n">expected</span><span class="p">());</span>
+</pre></div>
+</div>
+</div>
+<p>It prints:</p>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-number">Code 6.7 </span><span class="caption-text">docs/sphinx/examples/thresholds_and_safety.expected — the matrix, the borrowed limit and a green conformance report</span><a class="headerlink" href="#id6" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>thresholds_and_safety: 3 roles x 4 gates
+role         frozen     update     guard    manifest
+Safety       allowed    refused    40       unchecked
+Engineering  allowed    refused    40       unchecked
+Preference   refused    allowed    0        unchecked
+  frozen: Safety and Engineering instantiate; Preference is a static_assert, not a run
+  guard:  Safety=40 Engineering=40 Preference=0, and nothing in the library calls it
+the learnable type does not ask what it holds:
+  ExternalThreshold&lt;int&gt;{9000}: expected=9000 role=Preference is_learnable=1
+  update(9500) -&gt; 9500, reset() -&gt; 9000
+washing_machine thresholds, from the pack&#39;s own manifest:
+  total_dry_weight_limit_g   Safety       learnable=0
+  load_tier_boundary_g       Engineering  learnable=0
+  soil_index_boundary        Preference   learnable=1
+probe: Safety and Engineering declared learnable, Preference declared frozen
+  check_rule_pack -&gt; ok=1 failures=0 skipped=1
+</pre></div>
+</div>
+</div>
+</section>
+<section id="where-the-numbers-come-from">
+<h2><span class="section-number">6.4. </span>Where the numbers come from<a class="headerlink" href="#where-the-numbers-come-from" title="Link to this heading"></a></h2>
+<p>The numbers in the guard column are error codes: 0 for <code class="docutils literal notranslate"><span class="pre">XPERT_OK</span></code>, 40 for
+<code class="docutils literal notranslate"><span class="pre">XPERT_ERR_ROLE</span></code> (<code class="docutils literal notranslate"><span class="pre">xpert_types.h:57</span></code>). The page never types 40; it is the
+enum’s value.</p>
+<p><code class="docutils literal notranslate"><span class="pre">is_learnable</span></code> is a constant each type declares about itself
+(<code class="docutils literal notranslate"><span class="pre">thresholds.hpp:54</span></code>, <code class="docutils literal notranslate"><span class="pre">thresholds.hpp:96</span></code>), so the “update” column is not a
+policy the engine consults but a probe for whether a member exists. That is why
+the column says “refused” while the borrowed-limit lines update a 9000-gram
+safety ceiling to 9500: the frozen type refuses, the learnable one refuses
+nothing.</p>
+<p>The washing machine’s are the only threshold roles declared in the tree. They
+come from that pack’s own manifest (<code class="docutils literal notranslate"><span class="pre">rule_pack.hpp:774</span></code>): one Safety at
+9000 g, an Engineering pair at 3000 and 6000 g, one Preference — and the last
+is the only <code class="docutils literal notranslate"><span class="pre">learnable</span> <span class="pre">=</span> <span class="pre">true</span></code> in the repository.</p>
+</section>
+<section id="how-it-goes-wrong">
+<h2><span class="section-number">6.5. </span>How it goes wrong<a class="headerlink" href="#how-it-goes-wrong" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 38.0%" />
+<col style="width: 36.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Symptom</p></th>
+<th class="head"><p>Cause</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>a safety limit changes value at run time and nothing objects</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ExternalThreshold::update</span></code> assigns whatever it is given and never
+consults <code class="docutils literal notranslate"><span class="pre">role</span></code> (<code class="docutils literal notranslate"><span class="pre">thresholds.hpp:89</span></code>); <code class="docutils literal notranslate"><span class="pre">role</span></code> is a constant the
+type states about itself (<code class="docutils literal notranslate"><span class="pre">thresholds.hpp:95</span></code>)</p></td>
+<td><p>keep the value in <code class="docutils literal notranslate"><span class="pre">SafetyThreshold</span></code>. The program prints
+<code class="docutils literal notranslate"><span class="pre">expected=9000</span></code>, then <code class="docutils literal notranslate"><span class="pre">9500</span></code> after one <code class="docutils literal notranslate"><span class="pre">update</span></code>, from the type that
+was supposed to be the safe one</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">guard_learnable</span></code> returns 40 and the value still changed</p></td>
+<td><p>it is the only producer of <code class="docutils literal notranslate"><span class="pre">XPERT_ERR_ROLE</span></code> (<code class="docutils literal notranslate"><span class="pre">thresholds.hpp:35</span></code>)
+and no code in the library calls it (<code class="docutils literal notranslate"><span class="pre">thresholds.hpp:9</span></code>)</p></td>
+<td><p>call it yourself before every update, as a check and not as a
+guarantee. The program prints 40 for both frozen roles</p></td>
+</tr>
+<tr class="row-even"><td><p>a manifest marks a Safety threshold learnable and every check is green</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ThresholdDecl</span></code> restates the role and the flag as free data
+(<code class="docutils literal notranslate"><span class="pre">manifest.hpp:46</span></code>), and the conformance pass never reads the list
+(<code class="docutils literal notranslate"><span class="pre">conformance.hpp:104</span></code>)</p></td>
+<td><p>read <code class="docutils literal notranslate"><span class="pre">manifest().thresholds</span></code> yourself. The program’s probe declares
+two wrong flags and prints <code class="docutils literal notranslate"><span class="pre">failures=0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FrozenThreshold&lt;ThresholdRole::Preference,</span> <span class="pre">T&gt;</span></code> will not compile</p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">static_assert</span></code> at <code class="docutils literal notranslate"><span class="pre">thresholds.hpp:47</span></code>; this is the refusal
+working, not a defect</p></td>
+<td><p>use <code class="docutils literal notranslate"><span class="pre">ExternalThreshold</span></code> for Preference. The program does not
+instantiate the illegal form, which is why the page says so instead of
+showing a build error</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="evidence">
+<h2><span class="section-number">6.6. </span>Evidence<a class="headerlink" href="#evidence" title="Link to this heading"></a></h2>
+<p>Two claim ids cover part of this page. <code class="docutils literal notranslate"><span class="pre">safety-class-a</span></code> records that the
+washing-machine pack is <em>intended</em> for a Class A appliance context, and
+<code class="docutils literal notranslate"><span class="pre">washing-frozen</span></code> records that its rules are the frozen specification. Neither
+says anything about the threshold types: no claim in the ledger covers role
+enforcement, the compile-time constraint, or the fact that the manifest is
+unchecked.</p>
+<p>This page does not claim that any pack holds a safety approval, that a Safety
+threshold is immutable at run time, or that the conformance report validates a
+role. What it claims is narrower and checkable: the frozen types have no update
+member, the guard returns the code, and the manifest is not read.</p>
+</section>
+<section id="figure">
+<h2><span class="section-number">6.7. </span>Figure<a class="headerlink" href="#figure" title="Link to this heading"></a></h2>
+<figure class="align-center" id="id7">
+<a class="reference internal image-reference" href="../_images/OUT_thresholds_and_safety_decision.png"><img alt="three roles against four gates, coloured by whether the gate refuses, allows or says nothing" src="../_images/OUT_thresholds_and_safety_decision.png" width="900" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 6.6 </span><span class="caption-text">The type column refuses Preference and the update column is its mirror; the
+guard column refuses the two frozen roles; the manifest column is uniformly
+<code class="docutils literal notranslate"><span class="pre">unchecked</span></code>, which is the finding and not a gap in the drawing. <strong>It
+does not show a certification, a standard’s approval, or a run-time
+guarantee: it shows which checks exist, and the fourth column shows where
+none does.</strong></span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-number">Code 6.8 </span><span class="caption-text">docs/sphinx/examples/thresholds_and_safety.csv — the twelve rows behind the figure</span><a class="headerlink" href="#id8" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># xpert decision table v1
+# domain=thresholds_and_safety
+# dims=gate:4,role:3
+# values=gate:frozen|update|guard|manifest
+# values=role:Safety|Engineering|Preference
+# labels=refused|allowed|unchecked
+case,d0,d1,label
+0,0,0,allowed
+1,0,1,allowed
+2,0,2,refused
+3,1,0,refused
+4,1,1,refused
+5,1,2,allowed
+6,2,0,refused
+7,2,1,refused
+8,2,2,allowed
+9,3,0,unchecked
+10,3,1,unchecked
+11,3,2,unchecked
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="apply-feedback.html" class="btn btn-neutral float-left" title="5. Applying feedback" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="c-and-cpp-callers.html" class="btn btn-neutral float-right" title="7. Calling the same kernel from C and from C++" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, HeT-FTI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

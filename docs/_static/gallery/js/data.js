@@ -3,7 +3,7 @@ window.__GALLERY_DATA__ = {
     "title": "轻舟 · AI Gallery",
     "subtitle": "算法、模型与工程组件的统一入口",
     "eyebrow": "GALLERY INDEX",
-    "assetVersion": "03df021093b36c53355d6424433d89460b9a6c27",
+    "assetVersion": "e4a95e07f39e46514004ceceaf635d4256f93d26",
     "logo": "_static/pngs/logo.png",
     "brandMark": "轻",
     "repoUrl": "https://github.com/HeT-FTI/HeT-AI-Gallery",
@@ -559,6 +559,53 @@ window.__GALLERY_DATA__ = {
         {
           "preset": "version",
           "value": "1.0.0"
+        }
+      ]
+    },
+    {
+      "name": "xpert",
+      "displayName": "xpert",
+      "origin": "first-party",
+      "kind": "library",
+      "status": "incubating",
+      "domains": [
+        "control"
+      ],
+      "order": 9,
+      "version": "0.1.1",
+      "license": "Apache-2.0",
+      "summary": "通用专家系统框架：确定性规则引擎与贝叶斯自适应引擎，一套声明、两种决策。",
+      "description": "通用专家系统框架：确定性规则引擎与贝叶斯自适应引擎，一套声明、两种决策。核心为 C++17，提供 C11 可调用接口；规则引擎在编译期求值、决策路径不分配内存，可用于 MCU；贝叶斯引擎依据显式反馈更新，目前在 Linux 板上完成上板验证。",
+      "highlights": [
+        "C++17",
+        "C11 ABI",
+        "规则引擎",
+        "贝叶斯"
+      ],
+      "tags": [
+        "决策",
+        "自适应",
+        "嵌入式"
+      ],
+      "url": "xpert/",
+      "monogram": "X",
+      "color": "#2584DB",
+      "note": "",
+      "author": "MengWANG-HeT",
+      "cover": "_static/gallery/assets/covers/xpert.svg",
+      "logo": "_static/gallery/assets/logos/xpert.svg",
+      "badges": [
+        {
+          "preset": "author",
+          "value": "MengWANG-HeT"
+        },
+        {
+          "preset": "version",
+          "value": "0.1.1"
+        },
+        {
+          "preset": "license",
+          "value": "Apache-2.0"
         }
       ]
     },
@@ -1128,6 +1175,163 @@ window.__GALLERY_DATA__ = {
       "featured": false,
       "order": 2,
       "reviewedAt": "2026-11-24",
+      "visible": true
+    },
+    {
+      "slug": "adaptation-three-domains",
+      "projects": [
+        "xpert"
+      ],
+      "title": "八轮反馈、三个领域：规则一条直线，贝叶斯一路上升",
+      "outcome": "同一条纠正重复八轮：规则引擎始终是 1.0000；贝叶斯后验从 1/4、1/3、1/4 分别升到 9/12、9/11、9/12。",
+      "summary": "用页面大小的程序把“规则不变、模型会变”画成形状；被冻结的兜底行收到再多纠正也不动，这是特性，不是缺陷。",
+      "audience": [
+        "算法工程师",
+        "家电软件",
+        "安全评审"
+      ],
+      "tags": [
+        "反馈自适应",
+        "多领域",
+        "安全兜底"
+      ],
+      "cover": "_static/gallery/assets/cases/adaptation-three-domains.webp",
+      "coverAlt": "三个领域八轮反馈：三条规则线都在 1.0，三条贝叶斯后验从不同起点逐步上升",
+      "figureCaption": "三条虚线是规则引擎，各自恒为 1.0000；三条实线是贝叶斯后验，起点分别为 0.2500、0.3333、0.2500，并以不同速度上升。",
+      "sourceLabel": "What adaptation looks like over time",
+      "sourceUrl": "xpert/bayesian/adaptation-curves.html",
+      "sections": {
+        "context": "洗碗机、烘干机、电动车充电三个领域，各取一个输入。用户每一轮都要求同一个值，连续八轮。",
+        "problem": "“规则永远不变，模型会变”通常只是一句话，看不出两者的差别。需要把差别画成形状，并确认“未知输入 → 最安全输出”在学习之后依然成立。",
+        "approach": [
+          "用各领域自己的 `make_uniform_model()` 构造均匀先验的模型",
+          "每一轮都重新调用规则包的 `evaluate()`，不缓存，这样“直线”是被展示出来的，而不是被断言",
+          "两轮之间用同一个观察调用 `apply_feedback`；曲线读的是 `infer` 的分布，在该轮反馈生效之前",
+          "缺少观察时，声明了 `m0_frozen` 的属性不会更新兜底行，答案保持不变"
+        ],
+        "result": "三条规则线都在 1.0000，因为 `evaluate()` 是纯函数。洗碗机的后验从 0.2500 升到 0.7500，第 1 轮起 argmax 就等于被要求的值；三个领域的候选值个数不同，所以起点分别是 1/4、1/3、1/4，第八次纠正后分别留下 9/12、9/11、9/12。缺少观察的那条兜底线一直停在 0.2500，答案始终是 `glass40`。",
+        "boundary": "先验是均匀的、没有用任何数据，起点是 1/k，不是测得的频率。上升的曲线是后验质量，不是准确率的证据；规则线在 1.0000，只是因为恰好与要求一致，换一个输入就会是 0。argmax 的翻转是算术，不是“理解”。"
+      },
+      "featured": false,
+      "order": 2,
+      "reviewedAt": "2026-12-24",
+      "visible": true
+    },
+    {
+      "slug": "dual-engine-coexistence",
+      "projects": [
+        "xpert"
+      ],
+      "title": "双引擎并存：规则稳住基本盘，贝叶斯随反馈漂移",
+      "outcome": "同一输入下，规则引擎无论收到多少反馈都给出同一个答案；贝叶斯引擎随计数积累离开先验。两者都按设计工作。",
+      "summary": "选规则还是选贝叶斯，是对领域的决策，而不是准确率之争。图是模拟情景，不是实测。",
+      "audience": [
+        "算法工程师",
+        "系统集成",
+        "产品负责人"
+      ],
+      "tags": [
+        "双引擎",
+        "自适应",
+        "可解释"
+      ],
+      "cover": "_static/gallery/assets/cases/dual-engine-coexistence.webp",
+      "coverAlt": "规则引擎的水温答案是一条水平线，贝叶斯引擎的推荐值随反馈轮次发生阶跃，后验均值平滑漂移",
+      "figureCaption": "规则引擎对同一输入始终返回同一个答案；贝叶斯引擎随计数积累离开先验。图来自外部记录的模拟运行，是情景而非实测。",
+      "sourceLabel": "What the simulations show, and what they do not",
+      "sourceUrl": "xpert/bayesian/simulated-behaviour.html",
+      "sections": {
+        "context": "一个家电领域，例如洗衣机的水温，既需要确定、可审计的基本行为，又希望随用户的反馈逐步适应偏好。",
+        "problem": "只用规则，系统永远不会学习；只用贝叶斯，没有反馈时的行为难以解释，也难以保证安全。两者并存时，用户反馈不断到来，行为会如何分化？",
+        "approach": [
+          "规则引擎把专家知识在编译期编成 if/else，`evaluate()` 是输入的纯函数，没有状态",
+          "贝叶斯引擎把同一份知识表示成条件计数，每次显式反馈给对应单元加一次计数",
+          "两个引擎相互独立，任何一个都可以单独使用；选哪一个取决于领域，而不是准确率"
+        ],
+        "result": "图中规则引擎的答案是一条水平线，无论反馈来多少都不变；贝叶斯引擎的推荐值（argmax）在计数积累后发生阶跃，后验均值则平滑地离开先验。文档的结论是：两者都按设计工作，选择它们是对领域的决策。",
+        "boundary": "这是一次运行、一个种子的模拟情景，展示的是更新的形状，不是速率。生成脚本和运行数据不在仓库里，干净克隆无法重画，文档因此把它们声明为未钉住的图，而不是证据。图回答不了\"推荐是否正确\"，那需要在真实机器上测得的结果。"
+      },
+      "featured": true,
+      "order": 1,
+      "reviewedAt": "2026-12-24",
+      "visible": true
+    },
+    {
+      "slug": "safety-roles-and-gates",
+      "projects": [
+        "xpert"
+      ],
+      "title": "安全阈值谁能改：三种角色，四道关卡",
+      "outcome": "类型系统在编译期拒绝非法写法，但运行时的清单没有任何检查。图把“哪里有关卡、哪里没有”画了出来。",
+      "summary": "阈值是带后果的数字，角色决定谁可以改它。文档不声称任何包获得了安全认证。",
+      "audience": [
+        "安全评审",
+        "算法工程师",
+        "系统集成"
+      ],
+      "tags": [
+        "安全角色",
+        "阈值",
+        "反馈边界"
+      ],
+      "cover": "_static/gallery/assets/cases/safety-roles-and-gates.webp",
+      "coverAlt": "三种阈值角色对四道关卡的矩阵，按拒绝、允许、不检查着色",
+      "figureCaption": "类型列拒绝 Preference，update 列与它相反；guard 列拒绝两个冻结角色；manifest 列全是 unchecked，这是发现本身，不是画漏了。",
+      "sourceLabel": "Thresholds and safety roles",
+      "sourceUrl": "xpert/guides/thresholds-and-safety.html",
+      "sections": {
+        "context": "一个包里有若干阈值：干重上限、烫伤限值、负载分档、用户偏好。需要判断哪些可以被反馈调整，哪些绝不可以。",
+        "problem": "“安全”这个词在运行时不意味着任何东西，除非有检查在执行它。哪些关卡真的会回答，哪些只是一句声明？",
+        "approach": [
+          "三种角色：`Safety` 是违反即危险的值，`Engineering` 是设备必须遵守但本身不是危险的边界，`Preference` 是口味或可被用户覆盖的默认值",
+          "`Safety`、`Engineering` 使用冻结类型，没有 `update` 成员，更新调用写不出来；`Preference` 使用 `ExternalThreshold`，带 `update` 与 `reset`",
+          "冻结类型在实例化时拒绝 `Preference`；`guard_learnable` 对 `Safety` 和 `Engineering` 返回 `XPERT_ERR_ROLE`"
+        ],
+        "result": "四道关卡里，前两道是编译期的，非法形式根本无法编译。`guard_learnable` 只有被调用才起作用；清单（manifest）一列在图里全是 unchecked，一致性检查从不读取它。读完这一页，你能把一个值放进正确的角色，并说出哪一道关卡会拦下错误，哪一道不会。",
+        "boundary": "图不展示认证、标准批准或运行时保证，只展示哪些检查存在，第四列显示的正是没有检查的地方。库里没有任何地方调用 `guard_learnable`；包可以把 Safety 阈值声明为 `learnable = true`，而所有检查仍然是绿色的。为某个包做 IEC 60730 认证，不在这一页的范围内。"
+      },
+      "featured": false,
+      "order": 4,
+      "reviewedAt": "2026-12-24",
+      "visible": true
+    },
+    {
+      "slug": "washing-machine-decision",
+      "projects": [
+        "xpert"
+      ],
+      "title": "洗衣机：一张材质×脏污表，决定八个程序之一",
+      "outcome": "一件 1000 g 的普通上衣，其余字段不变，只按材质和脏污等级给出确定的程序；有风险或无法判定的材质统一走 protect20。",
+      "summary": "洗衣机是这个库围绕的领域：一个规则包、冻结的八程序目录，以及逐用例对拍的 Python 参考实现。",
+      "audience": [
+        "家电软件",
+        "算法工程师",
+        "测试负责人"
+      ],
+      "tags": [
+        "规则引擎",
+        "洗衣机",
+        "可审计"
+      ],
+      "cover": "_static/gallery/assets/cases/washing-machine-decision.webp",
+      "coverAlt": "材质对脏污等级的决策表，每个格子标出推荐的洗涤程序编号",
+      "figureCaption": "一件 1000 g 的普通上衣，按材质与脏污等级展开，其余字段保持不变；数据来自 washing_machine.csv。",
+      "sourceLabel": "Washing machine",
+      "sourceUrl": "xpert/examples/washing_machine.html",
+      "sections": {
+        "context": "洗衣机要根据衣物的材质、类别、重量、脏污、色彩等字段，在八个洗涤程序中选一个，或者要求重新输入、重新称重、拆分衣物。",
+        "problem": "把专家规则写成嵌套的 if/else，很难审计，也很难证明一次改动没有改变决策。",
+        "approach": [
+          "`WashingRulePack::evaluate` 按固定顺序处理：超过 32 件、空载或任何非法字段返回 `RetryInput`；干重超过 9000 g 返回 `ReloadReweigh`；任何拆分原因返回 `SuggestSplit`；否则选八个程序之一",
+          "先为每件衣物派生护理事实（洗涤风险、机械动作、可见污染、限制性填充），再做决策；是派生，而不是目录，决定了两份相似的负载为何不同",
+          "规则包通过 C 入口 `xpert_washing_evaluate` 调用，这也是它唯一的 C 入口"
+        ],
+        "result": "图里棉、麻在轻、中度脏污时走 daily，重度走 heavy；羊毛恒走 wool；羊绒、丝、粘胶、皮革和毛皮等有风险或无法判定的材质统一走 protect20，所以材质这一维被 protect20 主导。引擎对已提交的用例与 Python 参考实现零偏差。",
+        "boundary": "与参考实现一致不等于洗涤结果：引擎复现的是规格，不知道衣物能否承受它给出的程序。图只固定了一件普通上衣的其余字段，十个字段乘以 32 件没有可枚举的乘积，所以它不是整个输入空间。洗衣机的自适应一半只是一份冻结的已知答案资产（`washing-model-v1`），没有注册为包，也没有对真实负载的准确率。"
+      },
+      "featured": false,
+      "order": 3,
+      "reviewedAt": "2026-12-24",
       "visible": true
     }
   ]

@@ -1,0 +1,734 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1. Washing machine &mdash; xpert 0.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=db4ced98" />
+
+  
+    <link rel="shortcut icon" href="../_static/ALL_xpert_logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a58bc63e"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sidebar.js?v=cd59f2f2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="2. Dryer" href="dryer.html" />
+    <link rel="prev" title="6. What the simulations show, and what they do not" href="../bayesian/simulated-behaviour.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            xpert
+              <img src="../_static/ALL_xpert_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">1. Getting started: a first decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">2. Installing and consuming xpert</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">3. Architecture: observation, decision, feedback</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../framework/index.html">1. Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/core-abstractions.html">2. Core abstractions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/engines.html">3. Two engines: rule vs Bayesian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/vocabulary.html">4. Domain vocabulary and name bridging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/symbols.html">5. Symbols, units and frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/conventions.html">6. Conventions and error codes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/cost-model.html">7. What the zero-heap design costs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/fidelity.html">8. How much an example proves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/glossary.html">9. Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bayesian adaptation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/index.html">1. The Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/the-model.html">2. What a Bayesian model is here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/mathematics.html">3. The mathematics of a counted posterior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/learning-from-feedback.html">4. Learning from feedback: what one call changes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/adaptation-curves.html">5. What adaptation looks like over time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/simulated-behaviour.html">6. What the simulations show, and what they do not</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Domain examples</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">1. Washing machine</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#dual-engine-coexistence">1.1. Dual-engine coexistence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#input-vocabulary">1.2. Input vocabulary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#derived-facts-and-conditions">1.3. Derived facts and conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#decision-cascade-rule-engine">1.4. Decision cascade (rule engine)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#inference-topology-bayesian-engine">1.5. Inference topology (Bayesian engine)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#output-vocabulary">1.6. Output vocabulary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#thresholds-and-constraint-roles">1.7. Thresholds and constraint roles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#learning-demonstration">1.8. Learning demonstration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#behaviour-comparison">1.9. Behaviour comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#provenance-and-assumptions">1.10. Provenance and assumptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#disclaimer-and-may-not-say">1.11. Disclaimer and “may not say”</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#stage-timing">1.12. Stage timing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#parity-evidence">1.13. Parity evidence</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="dryer.html">2. Dryer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dishwasher.html">3. Dishwasher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="refrigerator.html">4. Refrigerator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hvac_mode.html">5. Air conditioner</a></li>
+<li class="toctree-l1"><a class="reference internal" href="water_heater.html">6. Water heater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="irrigation.html">7. Irrigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ev_charging.html">8. EV charging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="maintenance.html">9. Maintenance decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="triage.html">10. Work-item triage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides by task</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/index.html">1. Guides by task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/choose-engine.html">2. Choosing an engine for this task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/write-a-rule-pack.html">3. Writing a rule pack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/load-a-bayes-model.html">4. Loading a Bayes model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/apply-feedback.html">5. Applying feedback</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/thresholds-and-safety.html">6. Thresholds and safety roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/c-and-cpp-callers.html">7. Calling the same kernel from C and from C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/python-and-sil.html">8. What Python can do, and what it cannot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/mcu-and-zero-heap.html">9. What must hold to run on an MCU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/verify-a-pack.html">10. Proving a pack is correct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/add-a-domain.html">11. Adding a domain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/walkthrough.html">12. One load, step by step</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/core.html">Core types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/rule.html">Rule engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bayes.html">Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/pack.html">Domain packs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/platform.html">Platform primitives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api.html">C and Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/examples.html">Domain examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Evidence and limits</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/capabilities.html">1. What each capability owes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/boundaries.html">2. What the library does not do</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/usage.html">3. The claim ledger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/verification.html">4. What has run, and what has not</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/mcu-soc.html">5. MCU and SoC benchmark status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compliance/index.html">6. Compliance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development and provenance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development/index.html">1. Development and provenance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/reproducing.html">2. Reproducing the numbers on this site</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/sop.html">3. Changing a page safely</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xpert</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">1. </span>Washing machine</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/examples/washing_machine.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="washing-machine">
+<h1><span class="section-number">1. </span>Washing machine<a class="headerlink" href="#washing-machine" title="Link to this heading"></a></h1>
+<div class="admonition">
+<p class="admonition-title">Status of this example</p>
+<p><strong>Example level: reference-aligned · Real-world validity: agrees with its reference, which is not the field · Safety class: A (declared, not measured)</strong></p>
+<p>This example’s rules are the frozen specification, and the implementation is compared against them. That comparison says the code matches the specification. It does not say the specification is right for your machine, and it says nothing about outcomes in the field.</p>
+</div>
+<p>The washing machine is the domain this library was built around: one rule pack,
+a frozen eight-program catalogue, and a Python reference the port is compared
+against case by case. The banner above describes the <strong>rule half</strong>, the half
+the manifest registers. Reference agreement is not a washing outcome: the
+engine reproduces a specification, and nothing here knows whether a garment
+survives the cycle it prescribes.</p>
+<section id="dual-engine-coexistence">
+<h2><span class="section-number">1.1. </span>Dual-engine coexistence<a class="headerlink" href="#dual-engine-coexistence" title="Link to this heading"></a></h2>
+<p>This page does not print the shared dual-engine table: that table states a
+uniform prior over one enumerable product, true of the nine domains that
+register a <code class="docutils literal notranslate"><span class="pre">BayesPack</span></code> and false here, because this domain registers none.
+<code class="docutils literal notranslate"><span class="pre">xpert_washing_evaluate</span></code> is its only C entry point, and the program below
+prints <code class="docutils literal notranslate"><span class="pre">registry:</span> <span class="pre">rule=present</span> <span class="pre">bayes=absent</span></code>.</p>
+<p>The adaptive half ships as a frozen known-answer asset —
+<code class="docutils literal notranslate"><span class="pre">test_package/resources/kat/bayes_kat/model.bin</span></code>, schema <code class="docutils literal notranslate"><span class="pre">washing-model-v1</span></code>
+— not as a pack:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Aspect</p></th>
+<th class="head"><p>Rule engine</p></th>
+<th class="head"><p>Adaptive half</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Decision</p></td>
+<td><p>a deterministic cascade over garment care facts</p></td>
+<td><p>twelve execution-plan attributes from the reference’s deployment model</p></td>
+</tr>
+<tr class="row-odd"><td><p>Certainty</p></td>
+<td><p>a status, not a certainty</p></td>
+<td><p>out of reach: no pack runs it</p></td>
+</tr>
+<tr class="row-even"><td><p>Learning</p></td>
+<td><p>none: <code class="docutils literal notranslate"><span class="pre">adapt</span></code> is an empty body</p></td>
+<td><p>the engine has a feedback path; no registered pack receives one</p></td>
+</tr>
+<tr class="row-odd"><td><p>Evidence</p></td>
+<td><p>zero divergence over the committed cases</p></td>
+<td><p>78 frozen answer vectors; no accuracy against a real load</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="input-vocabulary">
+<h2><span class="section-number">1.2. </span>Input vocabulary<a class="headerlink" href="#input-vocabulary" title="Link to this heading"></a></h2>
+<p>The rule C API takes garments and colour settings; the model takes four
+observed fields. The vocabularies differ in size:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 36.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Rule engine</p></th>
+<th class="head"><p>Model</p></th>
+<th class="head"><p>Note</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">materials</span></code> / <code class="docutils literal notranslate"><span class="pre">material</span></code></p></td>
+<td><p>18-bit mask</p></td>
+<td><p>one of 9</p></td>
+<td><p>coarser than the header’s bitset</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">category</span></code> / <code class="docutils literal notranslate"><span class="pre">garment_type</span></code></p></td>
+<td><p>19 categories</p></td>
+<td><p>one of 9</p></td>
+<td><p>same name, different depth</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dry_weight_g</span></code> / <code class="docutils literal notranslate"><span class="pre">weight_kg</span></code></p></td>
+<td><p>grams, NaN = missing</p></td>
+<td><p>kilograms</p></td>
+<td><p>a non-finite weight is a retry</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">soil_level</span></code> / <code class="docutils literal notranslate"><span class="pre">stain</span></code></p></td>
+<td><p>4 soil levels</p></td>
+<td><p>one of 7 stains</p></td>
+<td><p>two axes, not one under two names</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lint_giver</span></code> / <code class="docutils literal notranslate"><span class="pre">lint_taker</span></code></p></td>
+<td><p>yes / no / unknown</p></td>
+<td><p>not observed</p></td>
+<td><p>rule-only; a conflict is a split</p></td>
+</tr>
+<tr class="row-odd"><td><p>constructions, fill, finish, stain type, colour</p></td>
+<td><p>masks and enums</p></td>
+<td><p>not observed</p></td>
+<td><p>rule-only</p></td>
+</tr>
+</tbody>
+</table>
+<p>The 9 and the 7 are the model’s own vocabulary sizes, not a summary of the
+header’s enums; every field is validated first, so an out-of-range mask is a
+retry rather than a clamp.</p>
+</section>
+<section id="derived-facts-and-conditions">
+<h2><span class="section-number">1.3. </span>Derived facts and conditions<a class="headerlink" href="#derived-facts-and-conditions" title="Link to this heading"></a></h2>
+<p>The rule engine derives a care fact per garment before deciding; the
+derivation, not the catalogue, makes two similar loads differ:</p>
+<ul class="simple">
+<li><p><strong>Wash risk</strong> — a 20 °C ceiling for leather, fur or viscose;
+<code class="docutils literal notranslate"><span class="pre">indeterminate</span></code> for cashmere, silk, an unmasked “other”, or unknown.</p></li>
+<li><p><strong>Mechanical action</strong> — <code class="docutils literal notranslate"><span class="pre">gentle_action</span></code> is cleared only by an ordinary
+candidate, so lace, velvet, decoration and compression keep it.</p></li>
+<li><p><strong>Visible contamination</strong> — a bio-stained garment cannot share a load.</p></li>
+<li><p><strong>Restrictive fill</strong> — bulky, down, feather or polyester fill asks for the
+protective wash.</p></li>
+</ul>
+<p>A risky or indeterminate garment routes the whole load to <code class="docutils literal notranslate"><span class="pre">protect20</span></code>, which
+is why the material slice below is dominated by that program.</p>
+</section>
+<section id="decision-cascade-rule-engine">
+<h2><span class="section-number">1.4. </span>Decision cascade (rule engine)<a class="headerlink" href="#decision-cascade-rule-engine" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">WashingRulePack::evaluate</span></code> runs in a fixed order:</p>
+<ol class="arabic simple">
+<li><p>More than 32 garments → <code class="docutils literal notranslate"><span class="pre">RetryInput</span></code>; the bound is checked, not truncated.</p></li>
+<li><p>No garments → <code class="docutils literal notranslate"><span class="pre">RetryInput</span></code> with the empty-load prompt.</p></li>
+<li><p>Any invalid field → <code class="docutils literal notranslate"><span class="pre">RetryInput</span></code>.</p></li>
+<li><p>Dry weight above <code class="docutils literal notranslate"><span class="pre">kDryWeightLimitG</span> <span class="pre">=</span> <span class="pre">9000</span> <span class="pre">g</span></code> → <code class="docutils literal notranslate"><span class="pre">ReloadReweigh</span></code>.</p></li>
+<li><p>Any split reason → <code class="docutils literal notranslate"><span class="pre">SuggestSplit</span></code>. The four reasons are a bitset computed
+in one pass, not a cascade; the transcript prints <code class="docutils literal notranslate"><span class="pre">0x9</span></code> for a load that is
+soil- and temperature-conflicted.</p></li>
+<li><p>Otherwise one of eight programs: <code class="docutils literal notranslate"><span class="pre">protect20</span></code> for any risky, indeterminate
+or restrictive garment, then wool, denim, gentle, general, <code class="docutils literal notranslate"><span class="pre">protect30</span></code>,
+<code class="docutils literal notranslate"><span class="pre">protect40</span></code>.</p></li>
+</ol>
+<p>Every transcript line carries <code class="docutils literal notranslate"><span class="pre">rc=0</span></code>; the recommendation is <code class="docutils literal notranslate"><span class="pre">out-&gt;status</span></code>,
+not the return value, because the two share the 0–3 range.</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-number">Code 1.3 </span><span class="caption-text">examples/washing_machine.cxx — the decision table</span><a class="headerlink" href="#id1" title="Link to this code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;washing_machine_rule: %zu single-garment cases over %zu x %zu</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">kMaterialCount</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">kSoilCount</span><span class="p">,</span><span class="w"> </span><span class="n">kMaterialCount</span><span class="p">,</span>
+<span class="linenos"> 2</span><span class="w">       </span><span class="n">kSoilCount</span><span class="p">);</span>
+<span class="linenos"> 3</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">hist</span><span class="p">[</span><span class="k">sizeof</span><span class="p">(</span><span class="n">kPrograms</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">kPrograms</span><span class="p">[</span><span class="mi">0</span><span class="p">])]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<span class="linenos"> 4</span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">kMaterialCount</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">kSoilCount</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 5</span><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">xpert_washing_result_t</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">run</span><span class="p">(</span><span class="n">slice_case</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">kMaterialCount</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">kMaterialCount</span><span class="p">),</span><span class="w"> </span><span class="k">nullptr</span><span class="p">);</span>
+<span class="linenos"> 6</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="n">program</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">program</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 7</span><span class="w">        </span><span class="n">hist</span><span class="p">[</span><span class="n">r</span><span class="p">.</span><span class="n">program</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="linenos"> 8</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos"> 9</span><span class="p">}</span>
+<span class="linenos">10</span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">kPrograms</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">kPrograms</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">11</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  %-12s %2zu</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">kPrograms</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="w"> </span><span class="n">hist</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="linenos">12</span><span class="p">}</span>
+<span class="linenos">13</span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="n">kMaterialCount</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">kSoilCount</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">14</span><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">xpert_washing_result_t</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">run</span><span class="p">(</span><span class="n">slice_case</span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">kMaterialCount</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">kMaterialCount</span><span class="p">),</span><span class="w"> </span><span class="k">nullptr</span><span class="p">);</span>
+<span class="linenos">15</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;case %zu -&gt; %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">program_tag</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="n">program</span><span class="p">));</span>
+<span class="linenos">16</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-number">Code 1.4 </span><span class="caption-text">examples/washing_machine.expected — this page’s numbers</span><a class="headerlink" href="#id2" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>washing_machine: one named load per path the cascade can take
+daily_cotton         rc=0 status=Recommendable  program=daily      temp=30C     spin=1000 min=51 rinse=2 split=0x0
+heavy_cotton         rc=0 status=Recommendable  program=heavy      temp=40C     spin=1000 min=90 rinse=2 split=0x0
+wool_knit            rc=0 status=Recommendable  program=wool       temp=30C     spin=600 min=52 rinse=2 split=0x0
+dark_denim           rc=0 status=Recommendable  program=denim      temp=ambient spin=800 min=50 rinse=2 split=0x0
+lace_top             rc=0 status=Recommendable  program=gentle     temp=30C     spin=800 min=75 rinse=2 split=0x0
+down_jacket          rc=0 status=Recommendable  program=protect20  temp=20C     spin=400 min=53 rinse=2 split=0x0
+split_soil           rc=0 status=SuggestSplit   program=none       temp=--     spin=--- min=-- rinse=- split=0x1
+split_lint           rc=0 status=SuggestSplit   program=none       temp=--     spin=--- min=-- rinse=- split=0x2
+split_contamination  rc=0 status=SuggestSplit   program=none       temp=--     spin=--- min=-- rinse=- split=0x4
+split_temperature    rc=0 status=SuggestSplit   program=none       temp=--     spin=--- min=-- rinse=- split=0x8
+split_two_reasons    rc=0 status=SuggestSplit   program=none       temp=--     spin=--- min=-- rinse=- split=0x9
+overload             rc=0 status=ReloadReweigh  program=none       temp=--     spin=--- min=-- rinse=- split=0x0 reload=总干重超过9kg上限，请取出部分衣物后重新放入；系统将重新读取每件衣物重量并重新判断总干重
+missing_weight       rc=0 status=RetryInput     program=none       temp=--     spin=--- min=-- rinse=- split=0x0 retry=衣物重量读取失败，请重新放置衣物后再提交。
+empty_load           rc=0 status=RetryInput     program=none       temp=--     spin=--- min=-- rinse=- split=0x0 retry=请至少添加一件衣物后再提交。
+invalid_fields       rc=0 status=RetryInput     program=none       temp=--     spin=--- min=-- rinse=- split=0x0 retry=请重新选择对应衣物信息后再提交。
+washing_machine_rule: 72 single-garment cases over 18 x 4
+  daily        10
+  heavy         2
+  wool          4
+  denim         0
+  gentle        0
+  protect20    36
+  protect30    17
+  protect40     3
+case 0 -&gt; daily
+case 71 -&gt; protect20
+same_input_1         rc=0 status=Recommendable  program=daily      temp=30C     spin=1000 min=51 rinse=2 split=0x0
+same_input_2         rc=0 status=Recommendable  program=daily      temp=30C     spin=1000 min=51 rinse=2 split=0x0
+repeat: identical=yes
+registry: rule=present bayes=absent
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-number">Code 1.5 </span><span class="caption-text">examples/washing_machine.csv — the 72 rows counted above</span><a class="headerlink" href="#id3" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># xpert decision table v1
+# domain=washing_machine
+# dims=material:18,soil:4
+# values=material:cotton|linen|wool|cashmere|silk|viscose|modal|lyocell|polyester|nylon|acrylic|stretch|natural_leather|artificial_leather|natural_fur|artificial_fur|other_special|unknown
+# values=soil:light|medium|heavy|unknown
+# labels=daily|heavy|wool|denim|gentle|protect20|protect30|protect40
+case,d0,d1,label
+0,0,0,daily
+1,1,0,daily
+2,2,0,wool
+3,3,0,protect20
+4,4,0,protect20
+5,5,0,protect20
+6,6,0,protect30
+7,7,0,protect30
+8,8,0,daily
+9,9,0,daily
+10,10,0,daily
+11,11,0,protect30
+12,12,0,protect20
+13,13,0,protect20
+14,14,0,protect20
+15,15,0,protect20
+16,16,0,protect20
+17,17,0,protect20
+18,0,1,daily
+19,1,1,daily
+20,2,1,wool
+21,3,1,protect20
+22,4,1,protect20
+23,5,1,protect20
+24,6,1,protect30
+25,7,1,protect30
+26,8,1,daily
+27,9,1,daily
+28,10,1,daily
+29,11,1,protect30
+30,12,1,protect20
+31,13,1,protect20
+32,14,1,protect20
+33,15,1,protect20
+34,16,1,protect20
+35,17,1,protect20
+36,0,2,heavy
+37,1,2,heavy
+38,2,2,wool
+39,3,2,protect20
+40,4,2,protect20
+41,5,2,protect20
+42,6,2,protect30
+43,7,2,protect30
+44,8,2,protect40
+45,9,2,protect40
+46,10,2,protect40
+47,11,2,protect30
+48,12,2,protect20
+49,13,2,protect20
+50,14,2,protect20
+51,15,2,protect20
+52,16,2,protect20
+53,17,2,protect20
+54,0,3,protect30
+55,1,3,protect30
+56,2,3,wool
+57,3,3,protect20
+58,4,3,protect20
+59,5,3,protect20
+60,6,3,protect30
+61,7,3,protect30
+62,8,3,protect30
+63,9,3,protect30
+64,10,3,protect30
+65,11,3,protect30
+66,12,3,protect20
+67,13,3,protect20
+68,14,3,protect20
+69,15,3,protect20
+70,16,3,protect20
+71,17,3,protect20
+</pre></div>
+</div>
+</div>
+<p>Ten fields per garment over 32 garments leave no enumerable product, so the
+table fixes every field but material and soil. <code class="docutils literal notranslate"><span class="pre">washing_machine.csv</span></code> holds the
+72 rows; <code class="docutils literal notranslate"><span class="pre">gentle</span></code> and <code class="docutils literal notranslate"><span class="pre">denim</span></code> count zero because no plain top reaches them.</p>
+<figure class="align-default" id="id4">
+<img alt="The decision table: programme and settings for one plain top across every soil level" src="../_images/OUT_washing_machine_decision.png" />
+<figcaption>
+<p><span class="caption-number">Figure 1.1 </span><span class="caption-text">One plain top at 1000 g, material by soil level, every other field flat —
+drawn from <code class="docutils literal notranslate"><span class="pre">washing_machine.csv</span></code> and pinned in <code class="docutils literal notranslate"><span class="pre">figures.json</span></code>.</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="inference-topology-bayesian-engine">
+<h2><span class="section-number">1.5. </span>Inference topology (Bayesian engine)<a class="headerlink" href="#inference-topology-bayesian-engine" title="Link to this heading"></a></h2>
+<p>The shipped model declares twelve attributes and a <code class="docutils literal notranslate"><span class="pre">topology_order</span></code> of
+twelve, so inference walks a dependency chain. Drying is gated by the drying
+switch: where <code class="docutils literal notranslate"><span class="pre">execution_plan.dry_enabled</span></code> is 0 the frozen vectors record
+<code class="docutils literal notranslate"><span class="pre">dry_temperature_c</span></code> and <code class="docutils literal notranslate"><span class="pre">dry_minutes</span></code> as <code class="docutils literal notranslate"><span class="pre">not_applicable</span></code>. Each attribute
+runs locate-cell → build and mask → gate → take the mode (<code class="docutils literal notranslate"><span class="pre">infer.hpp:116</span></code>,
+<code class="docutils literal notranslate"><span class="pre">infer.hpp:866</span></code>, <code class="docutils literal notranslate"><span class="pre">infer.hpp:1120</span></code>).</p>
+<p>No prior figure appears here: <code class="docutils literal notranslate"><span class="pre">domain-prior</span></code> reads a mirrored pack and no
+washing-machine Bayesian pack is registered. The model’s first anchor, a clean
+cotton top at 3.5 kg, resolves to 20 °C, 800 rpm and 50 minutes.</p>
+</section>
+<section id="output-vocabulary">
+<h2><span class="section-number">1.6. </span>Output vocabulary<a class="headerlink" href="#output-vocabulary" title="Link to this heading"></a></h2>
+<p>The C ABI returns one flat struct: a four-state <code class="docutils literal notranslate"><span class="pre">status</span></code>, a <code class="docutils literal notranslate"><span class="pre">program</span></code> and
+its borrowed <code class="docutils literal notranslate"><span class="pre">program_name</span></code>, temperature, spin, duration and rinse count, the
+<code class="docutils literal notranslate"><span class="pre">split_reasons</span></code> bitset, and optional borrowed prompts. <code class="docutils literal notranslate"><span class="pre">temperature_c</span></code> is
+<code class="docutils literal notranslate"><span class="pre">-2</span></code> when nothing was recommended and <code class="docutils literal notranslate"><span class="pre">-1</span></code> for ambient water, so neither
+sentinel is a temperature and only <code class="docutils literal notranslate"><span class="pre">program</span></code> separates “no recommendation”
+from “cold wash”.</p>
+<p>The struct carries no <code class="docutils literal notranslate"><span class="pre">origin</span></code> and no <code class="docutils literal notranslate"><span class="pre">certainty</span></code>; the C++ adapter writes
+one <code class="docutils literal notranslate"><span class="pre">recommendation_status</span></code> field, marked <code class="docutils literal notranslate"><span class="pre">Deterministic</span></code>. The model’s
+twelve attributes cover the execution plan (prewash, soak, water temperature,
+spin speed), the drying switch and its two gated values, spin and wash minutes,
+detergent and softener dose, and one cleaning event.</p>
+</section>
+<section id="thresholds-and-constraint-roles">
+<h2><span class="section-number">1.7. </span>Thresholds and constraint roles<a class="headerlink" href="#thresholds-and-constraint-roles" title="Link to this heading"></a></h2>
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-number">Table 1.3 </span><span class="caption-text">Rule-engine thresholds / constraints (role)</span><a class="headerlink" href="#id5" title="Link to this table"></a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Constant</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Role</p></th>
+<th class="head"><p>Note</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kDryWeightLimitG</span></code></p></td>
+<td><p>9000 g</p></td>
+<td><p>Safety</p></td>
+<td><p>total dry weight; never learns</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kLoadTierLowG</span></code> / <code class="docutils literal notranslate"><span class="pre">kLoadTierHighG</span></code></p></td>
+<td><p>3000 / 6000 g</p></td>
+<td><p>Engineering</p></td>
+<td><p>load tiers for program selection</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">soil_index_boundary</span></code></p></td>
+<td><p>30 / 70</p></td>
+<td><p>Preference</p></td>
+<td><p>the manifest marks it learnable; the rule pack cannot act on that</p></td>
+</tr>
+<tr class="row-odd"><td><p>per-program temperature/spin/duration</p></td>
+<td><p>catalogue</p></td>
+<td><p>Engineering</p></td>
+<td><p>frozen parameters</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="learning-demonstration">
+<h2><span class="section-number">1.8. </span>Learning demonstration<a class="headerlink" href="#learning-demonstration" title="Link to this heading"></a></h2>
+<p>The rule pack cannot learn: <code class="docutils literal notranslate"><span class="pre">RuleEngine::adapt</span></code> is an empty body and the
+engine holds no state, so a repeated call returns the same program, minutes and
+spin whatever feedback it is handed. The transcript’s last two decision lines
+are that statement as an experiment — <code class="docutils literal notranslate"><span class="pre">same_input_1</span></code> and <code class="docutils literal notranslate"><span class="pre">same_input_2</span></code>
+differ in nothing.</p>
+<p>The adaptive half has a feedback path in the engine, but nothing here feeds this
+domain’s model through it: the model is a frozen asset, and the vectors exercise
+inference, not learning. No program here can produce a prior/posterior pair.</p>
+</section>
+<section id="behaviour-comparison">
+<h2><span class="section-number">1.9. </span>Behaviour comparison<a class="headerlink" href="#behaviour-comparison" title="Link to this heading"></a></h2>
+<p>Every other page here puts two answers on one input side by side, because both
+engines are registered. Only one is here, so the comparison is a call against
+a second call, plus the registry line that explains the missing column:</p>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-number">Code 1.6 </span><span class="caption-text">examples/washing_machine.cxx — one input, two calls, and the registry</span><a class="headerlink" href="#id6" title="Link to this code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="n">req</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">request</span><span class="p">();</span>
+<span class="linenos"> 2</span><span class="n">req</span><span class="p">.</span><span class="n">item_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="linenos"> 3</span><span class="n">req</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">garment</span><span class="p">(</span><span class="n">ex</span><span class="o">::</span><span class="n">kCotton</span><span class="p">,</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">int32_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">ex</span><span class="o">::</span><span class="n">GarmentCategory</span><span class="o">::</span><span class="n">Top</span><span class="p">),</span><span class="w"> </span><span class="n">ex</span><span class="o">::</span><span class="n">kOrdinary</span><span class="p">,</span><span class="w"> </span><span class="mf">1000.0f</span><span class="p">,</span>
+<span class="linenos"> 4</span><span class="w">                       </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">int32_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">ex</span><span class="o">::</span><span class="n">SoilLevel</span><span class="o">::</span><span class="n">Light</span><span class="p">));</span>
+<span class="linenos"> 5</span><span class="k">const</span><span class="w"> </span><span class="n">xpert_washing_result_t</span><span class="w"> </span><span class="n">first</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">run</span><span class="p">(</span><span class="n">req</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">rc</span><span class="p">);</span>
+<span class="linenos"> 6</span><span class="k">const</span><span class="w"> </span><span class="n">xpert_washing_result_t</span><span class="w"> </span><span class="n">second</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">run</span><span class="p">(</span><span class="n">req</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">rc</span><span class="p">);</span>
+<span class="linenos"> 7</span><span class="k">const</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">identical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">first</span><span class="p">.</span><span class="n">status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">second</span><span class="p">.</span><span class="n">status</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">first</span><span class="p">.</span><span class="n">program</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">second</span><span class="p">.</span><span class="n">program</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="linenos"> 8</span><span class="w">                       </span><span class="n">first</span><span class="p">.</span><span class="n">temperature_c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">second</span><span class="p">.</span><span class="n">temperature_c</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">first</span><span class="p">.</span><span class="n">spin_rpm</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">second</span><span class="p">.</span><span class="n">spin_rpm</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="linenos"> 9</span><span class="w">                       </span><span class="n">first</span><span class="p">.</span><span class="n">wash_duration_min</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">second</span><span class="p">.</span><span class="n">wash_duration_min</span><span class="p">;</span>
+<span class="linenos">10</span><span class="n">print_decision</span><span class="p">(</span><span class="s">&quot;same_input_1&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">first</span><span class="p">,</span><span class="w"> </span><span class="n">rc</span><span class="p">);</span>
+<span class="linenos">11</span><span class="n">print_decision</span><span class="p">(</span><span class="s">&quot;same_input_2&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">second</span><span class="p">,</span><span class="w"> </span><span class="n">rc</span><span class="p">);</span>
+<span class="linenos">12</span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;repeat: identical=%s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">identical</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot;yes&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">&quot;no&quot;</span><span class="p">);</span>
+<span class="linenos">13</span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;registry: rule=%s bayes=%s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+<span class="linenos">14</span><span class="w">       </span><span class="n">xpert</span><span class="o">::</span><span class="n">find_rule_manifest</span><span class="p">(</span><span class="s">&quot;washing_machine&quot;</span><span class="p">).</span><span class="n">has_value</span><span class="p">()</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot;present&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">&quot;absent&quot;</span><span class="p">,</span>
+<span class="linenos">15</span><span class="w">       </span><span class="n">xpert</span><span class="o">::</span><span class="n">find_bayes_manifest</span><span class="p">(</span><span class="s">&quot;washing_machine&quot;</span><span class="p">).</span><span class="n">has_value</span><span class="p">()</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot;present&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">&quot;absent&quot;</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<p>The two lines are identical because the cascade has no state: nothing lets this
+engine disagree with itself, and <code class="docutils literal notranslate"><span class="pre">bayes=absent</span></code> is printed, not assumed.</p>
+</section>
+<section id="provenance-and-assumptions">
+<h2><span class="section-number">1.10. </span>Provenance and assumptions<a class="headerlink" href="#provenance-and-assumptions" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Rule engine</strong> — a line-for-line port of <code class="docutils literal notranslate"><span class="pre">washing_machine_expert</span></code>, the
+frozen reference specification.</p></li>
+<li><p><strong>Adaptive model</strong> — the reference implementation’s deployment artefact,
+schema <code class="docutils literal notranslate"><span class="pre">washing-model-v1</span></code>, twelve attributes, reproduced as a test vector
+whose sha256 the vector gate pins.</p></li>
+</ul>
+</section>
+<section id="disclaimer-and-may-not-say">
+<h2><span class="section-number">1.11. </span>Disclaimer and “may not say”<a class="headerlink" href="#disclaimer-and-may-not-say" title="Link to this heading"></a></h2>
+<p>This library promises no real washing, sterilising, shrinkage, deformation or
+no-damage outcome; its limits are suggestions that a control layer must
+enforce.</p>
+<p><strong>May say</strong> — the rule engine has zero divergence from its reference over the
+committed cases; the recommender is a Class A software item.
+<strong>May not say</strong> — “supports Class B”, “meets IEC 60730”, “AI-driven”,
+“automatically learns user habits”.</p>
+</section>
+<section id="stage-timing">
+<h2><span class="section-number">1.12. </span>Stage timing<a class="headerlink" href="#stage-timing" title="Link to this heading"></a></h2>
+<p>Main wash and spin are recomputed for daily and heavy loads: a 1 kg heavy
+cotton load prints 90 minutes where the catalogue lists 97.</p>
+<table class="docutils align-default" id="id7">
+<caption><span class="caption-number">Table 1.4 </span><span class="caption-text">8-program catalogue defaults (temperature/spin/total + five stage minutes)</span><a class="headerlink" href="#id7" title="Link to this table"></a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Program</p></th>
+<th class="head"><p>Temp</p></th>
+<th class="head"><p>Spin</p></th>
+<th class="head"><p>Total</p></th>
+<th class="head"><p>Steam soak</p></th>
+<th class="head"><p>Main wash</p></th>
+<th class="head"><p>One rinse</p></th>
+<th class="head"><p>Softener rinse</p></th>
+<th class="head"><p>Final spin</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Daily wash</p></td>
+<td><p>30°C</p></td>
+<td><p>800</p></td>
+<td><p>58</p></td>
+<td><p>—</p></td>
+<td><p>32</p></td>
+<td><p>10</p></td>
+<td><p>5</p></td>
+<td><p>11</p></td>
+</tr>
+<tr class="row-odd"><td><p>Heavy soil</p></td>
+<td><p>40°C</p></td>
+<td><p>800</p></td>
+<td><p>97</p></td>
+<td><p>30</p></td>
+<td><p>37</p></td>
+<td><p>12</p></td>
+<td><p>7</p></td>
+<td><p>11</p></td>
+</tr>
+<tr class="row-even"><td><p>Wool</p></td>
+<td><p>30°C</p></td>
+<td><p>600</p></td>
+<td><p>52</p></td>
+<td><p>—</p></td>
+<td><p>32</p></td>
+<td><p>9</p></td>
+<td><p>5</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p>Dark denim</p></td>
+<td><p>cold</p></td>
+<td><p>800</p></td>
+<td><p>50</p></td>
+<td><p>—</p></td>
+<td><p>29</p></td>
+<td><p>9</p></td>
+<td><p>5</p></td>
+<td><p>7</p></td>
+</tr>
+<tr class="row-even"><td><p>Gentle</p></td>
+<td><p>30°C</p></td>
+<td><p>800</p></td>
+<td><p>75</p></td>
+<td><p>30</p></td>
+<td><p>24</p></td>
+<td><p>9</p></td>
+<td><p>5</p></td>
+<td><p>7</p></td>
+</tr>
+<tr class="row-odd"><td><p>Protective 20°C</p></td>
+<td><p>20°C</p></td>
+<td><p>400</p></td>
+<td><p>53</p></td>
+<td><p>—</p></td>
+<td><p>31</p></td>
+<td><p>9</p></td>
+<td><p>5</p></td>
+<td><p>8</p></td>
+</tr>
+<tr class="row-even"><td><p>Protective 30°C</p></td>
+<td><p>30°C</p></td>
+<td><p>600</p></td>
+<td><p>75</p></td>
+<td><p>30</p></td>
+<td><p>24</p></td>
+<td><p>9</p></td>
+<td><p>5</p></td>
+<td><p>7</p></td>
+</tr>
+<tr class="row-odd"><td><p>Protective 40°C</p></td>
+<td><p>40°C</p></td>
+<td><p>600</p></td>
+<td><p>85</p></td>
+<td><p>30</p></td>
+<td><p>34</p></td>
+<td><p>9</p></td>
+<td><p>5</p></td>
+<td><p>7</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parity-evidence">
+<h2><span class="section-number">1.13. </span>Parity evidence<a class="headerlink" href="#parity-evidence" title="Link to this heading"></a></h2>
+<p>The rule engine matches the Python reference <code class="docutils literal notranslate"><span class="pre">washing_machine_expert</span></code> with
+zero divergence over the <strong>5,000 committed sample cases</strong>
+(<code class="docutils literal notranslate"><span class="pre">test_package/resources/parity_cases.sample.csv</span></code>). All eight programs and all
+four status codes appear, and the denim branch alone supplies 640 rows, so the
+sample is not a short prefix. It exercises soil, lint and soil-plus-temperature
+as split reasons; a case whose only reason is visible contamination does not
+occur here.</p>
+<p>A larger sweep run outside this repository is not evidence here: its logs are
+not shipped. On the adaptive half the evidence is the 78 frozen vectors, which pin
+implementation against contract attribute by attribute and say nothing about
+“contract = real world”.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../bayesian/simulated-behaviour.html" class="btn btn-neutral float-left" title="6. What the simulations show, and what they do not" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="dryer.html" class="btn btn-neutral float-right" title="2. Dryer" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, HeT-FTI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,430 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5. Symbols, units and frames &mdash; xpert 0.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=db4ced98" />
+
+  
+    <link rel="shortcut icon" href="../_static/ALL_xpert_logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a58bc63e"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sidebar.js?v=cd59f2f2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="6. Conventions and error codes" href="conventions.html" />
+    <link rel="prev" title="4. Domain vocabulary and name bridging" href="vocabulary.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            xpert
+              <img src="../_static/ALL_xpert_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">1. Getting started: a first decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">2. Installing and consuming xpert</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">3. Architecture: observation, decision, feedback</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">1. Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core-abstractions.html">2. Core abstractions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="engines.html">3. Two engines: rule vs Bayesian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vocabulary.html">4. Domain vocabulary and name bridging</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">5. Symbols, units and frames</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#where-a-unit-is-written-down">5.1. Where a unit is written down</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-symbol-table">5.2. The symbol table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#three-frames-that-change-the-meaning">5.3. Three frames that change the meaning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#roles-and-value-families">5.4. Roles and value families</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-this-page-does-not-claim">5.5. What this page does not claim</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="conventions.html">6. Conventions and error codes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cost-model.html">7. What the zero-heap design costs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fidelity.html">8. How much an example proves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">9. Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bayesian adaptation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/index.html">1. The Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/the-model.html">2. What a Bayesian model is here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/mathematics.html">3. The mathematics of a counted posterior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/learning-from-feedback.html">4. Learning from feedback: what one call changes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/adaptation-curves.html">5. What adaptation looks like over time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/simulated-behaviour.html">6. What the simulations show, and what they do not</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Domain examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/washing_machine.html">1. Washing machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dryer.html">2. Dryer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dishwasher.html">3. Dishwasher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/refrigerator.html">4. Refrigerator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/hvac_mode.html">5. Air conditioner</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/water_heater.html">6. Water heater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/irrigation.html">7. Irrigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ev_charging.html">8. EV charging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/maintenance.html">9. Maintenance decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/triage.html">10. Work-item triage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides by task</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/index.html">1. Guides by task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/choose-engine.html">2. Choosing an engine for this task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/write-a-rule-pack.html">3. Writing a rule pack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/load-a-bayes-model.html">4. Loading a Bayes model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/apply-feedback.html">5. Applying feedback</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/thresholds-and-safety.html">6. Thresholds and safety roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/c-and-cpp-callers.html">7. Calling the same kernel from C and from C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/python-and-sil.html">8. What Python can do, and what it cannot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/mcu-and-zero-heap.html">9. What must hold to run on an MCU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/verify-a-pack.html">10. Proving a pack is correct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/add-a-domain.html">11. Adding a domain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/walkthrough.html">12. One load, step by step</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/core.html">Core types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/rule.html">Rule engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bayes.html">Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/pack.html">Domain packs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/platform.html">Platform primitives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api.html">C and Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/examples.html">Domain examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Evidence and limits</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/capabilities.html">1. What each capability owes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/boundaries.html">2. What the library does not do</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/usage.html">3. The claim ledger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/verification.html">4. What has run, and what has not</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/mcu-soc.html">5. MCU and SoC benchmark status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compliance/index.html">6. Compliance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development and provenance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development/index.html">1. Development and provenance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/reproducing.html">2. Reproducing the numbers on this site</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/sop.html">3. Changing a page safely</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xpert</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">5. </span>Symbols, units and frames</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/framework/symbols.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="symbols-units-and-frames">
+<h1><span class="section-number">5. </span>Symbols, units and frames<a class="headerlink" href="#symbols-units-and-frames" title="Link to this heading"></a></h1>
+<p>This page answers where a quantity’s unit, frame and sign are written down, and
+what each name in the prose is allowed to mean. It does not answer which role a
+threshold carries — that is <a class="reference internal" href="../guides/thresholds-and-safety.html"><span class="doc">Thresholds and safety roles</span></a> — and it does
+not redefine a term, which is <a class="reference internal" href="glossary.html"><span class="doc">Glossary</span></a>.</p>
+<section id="where-a-unit-is-written-down">
+<h2><span class="section-number">5.1. </span>Where a unit is written down<a class="headerlink" href="#where-a-unit-is-written-down" title="Link to this heading"></a></h2>
+<p>The vocabulary has a field for it. <code class="docutils literal notranslate"><span class="pre">FieldSpec</span></code> carries a <code class="docutils literal notranslate"><span class="pre">unit</span></code> beside the
+canonical name and the two engine aliases, and its comment names the spellings
+in use (<code class="docutils literal notranslate"><span class="pre">vocabulary.hpp:39</span></code>). The field is never filled: every rule pack
+declares <code class="docutils literal notranslate"><span class="pre">Vocabulary</span></code> as an empty marker type — the washing pack at
+<code class="docutils literal notranslate"><span class="pre">rule_pack.hpp:190</span></code>, and the other nine rule packs the same way — so no symbol
+in the tree arrives with a declared unit attached. The Bayesian packs do not
+declare one at all; their schema is a different shape.</p>
+<p>That leaves two places a unit can live, and both are weaker than a field:</p>
+<ul class="simple">
+<li><p>inside the identifier, when the author put it there — <code class="docutils literal notranslate"><span class="pre">dry_weight_g</span></code>
+(<code class="docutils literal notranslate"><span class="pre">types.hpp:296</span></code>), <code class="docutils literal notranslate"><span class="pre">spin_rpm</span></code> (<code class="docutils literal notranslate"><span class="pre">types.hpp:279</span></code>),
+<code class="docutils literal notranslate"><span class="pre">wash_duration_min</span></code> (<code class="docutils literal notranslate"><span class="pre">types.hpp:280</span></code>);</p></li>
+<li><p>in a trailing comment, when the author did not — <code class="docutils literal notranslate"><span class="pre">ambient_water</span></code> means
+“cold or ambient water”, scoped to denim (<code class="docutils literal notranslate"><span class="pre">types.hpp:278</span></code>), which is a
+temperature class and a fabric hint rather than a unit: the boolean name can
+say none of it.</p></li>
+</ul>
+<p>The named constants give the unit up entirely. <code class="docutils literal notranslate"><span class="pre">kTemp20</span></code>, <code class="docutils literal notranslate"><span class="pre">kSpin400</span></code> and
+<code class="docutils literal notranslate"><span class="pre">kMin52</span></code> are temperature, drum speed and minutes respectively
+(<code class="docutils literal notranslate"><span class="pre">rule_pack.hpp:39</span></code>, <code class="docutils literal notranslate"><span class="pre">rule_pack.hpp:43</span></code>, <code class="docutils literal notranslate"><span class="pre">rule_pack.hpp:71</span></code>), and nothing
+in the name survives to tell you which is which. The table below is what the
+suffixes would have been.</p>
+</section>
+<section id="the-symbol-table">
+<h2><span class="section-number">5.2. </span>The symbol table<a class="headerlink" href="#the-symbol-table" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 30.0%" />
+<col style="width: 12.0%" />
+<col style="width: 20.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Symbol</p></th>
+<th class="head"><p>What it names</p></th>
+<th class="head"><p>Unit</p></th>
+<th class="head"><p>Frame</p></th>
+<th class="head"><p>Defined at</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dry_weight_g</span></code></p></td>
+<td><p>mass of one garment</p></td>
+<td><p>gram</p></td>
+<td><p>one item; the pack sums the load</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">types.hpp:296</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kDryWeightLimitG</span></code></p></td>
+<td><p>ceiling on that sum</p></td>
+<td><p>gram</p></td>
+<td><p>the whole load</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rule_pack.hpp:35</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kLoadTierLowG</span></code></p></td>
+<td><p>first tier boundary on the same sum</p></td>
+<td><p>gram</p></td>
+<td><p>the whole load</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rule_pack.hpp:36</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">temperature_c</span></code></p></td>
+<td><p>the setpoint a program runs at</p></td>
+<td><p>°C</p></td>
+<td><p>the program</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">types.hpp:277</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">care_wash_max_c</span></code></p></td>
+<td><p>the maximum wash temperature the garment tolerates</p></td>
+<td><p>°C</p></td>
+<td><p>the garment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">types.hpp:329</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ambient_water</span></code></p></td>
+<td><p>“do not heat”, as a boolean</p></td>
+<td><p>none</p></td>
+<td><p>the program</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">types.hpp:278</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">spin_rpm</span></code></p></td>
+<td><p>drum speed</p></td>
+<td><p>rpm</p></td>
+<td><p>the program</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">types.hpp:279</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wash_duration_min</span></code>, stage <code class="docutils literal notranslate"><span class="pre">_min</span></code></p></td>
+<td><p>elapsed time, per stage and per program</p></td>
+<td><p>minute</p></td>
+<td><p>program and stage</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">types.hpp:280</span></code>, <code class="docutils literal notranslate"><span class="pre">types.hpp:259</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rinse_count</span></code></p></td>
+<td><p>how many rinses the answer asks for</p></td>
+<td><p>count</p></td>
+<td><p>the recommendation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">types.hpp:349</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">temperature_c</span></code> (C ABI)</p></td>
+<td><p>the same setpoint through the C surface, widened to 32 bits</p></td>
+<td><p>°C</p></td>
+<td><p>the C result</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">washing_api.h:65</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kTemp20</span></code> … <code class="docutils literal notranslate"><span class="pre">kMin97</span></code></p></td>
+<td><p>the same quantities with the unit dropped from the name</p></td>
+<td><p>none in the name</p></td>
+<td><p>the pack</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rule_pack.hpp:39</span></code>, <code class="docutils literal notranslate"><span class="pre">rule_pack.hpp:76</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">item_count</span></code>, <code class="docutils literal notranslate"><span class="pre">kMaxLoadItems</span></code></p></td>
+<td><p>how many garments a request carries</p></td>
+<td><p>count</p></td>
+<td><p>the load</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">types.hpp:311</span></code>, <code class="docutils literal notranslate"><span class="pre">types.hpp:33</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kMaxObservationFields</span></code></p></td>
+<td><p>how many fields one observation holds</p></td>
+<td><p>count</p></td>
+<td><p>the container</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">observation.hpp:33</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kMaxVocabularyFields</span></code></p></td>
+<td><p>the same bound, counted per list</p></td>
+<td><p>count</p></td>
+<td><p>the container</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vocabulary.hpp:29</span></code>, <code class="docutils literal notranslate"><span class="pre">vocabulary.hpp:11</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">prior_strength</span></code></p></td>
+<td><p>extra prior weight for one expert answer</p></td>
+<td><p>a pseudo-count, no unit</p></td>
+<td><p>the prior table</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">prior.hpp:30</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">alpha</span></code>, <code class="docutils literal notranslate"><span class="pre">m0_alpha</span></code></p></td>
+<td><p>the stored counts a distribution is formed from</p></td>
+<td><p>pseudo-counts, no unit</p></td>
+<td><p>posterior, and missing-observation fallback</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">update.hpp:148</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-2</span></code> / <code class="docutils literal notranslate"><span class="pre">-1</span></code> in the C result</p></td>
+<td><p>“nothing recommended” / “ambient water”</p></td>
+<td><p>none; packed into the value</p></td>
+<td><p>the C ABI result</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">washing_api.h:65</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="three-frames-that-change-the-meaning">
+<h2><span class="section-number">5.3. </span>Three frames that change the meaning<a class="headerlink" href="#three-frames-that-change-the-meaning" title="Link to this heading"></a></h2>
+<p><strong>Per item and per load.</strong> <code class="docutils literal notranslate"><span class="pre">dry_weight_g</span></code> is one garment. The pack sums the
+finite ones into a total (<code class="docutils literal notranslate"><span class="pre">rule_pack.hpp:692</span></code>) and compares that total with the
+load ceiling (<code class="docutils literal notranslate"><span class="pre">rule_pack.hpp:695</span></code>). The two are both grams and both named
+<code class="docutils literal notranslate"><span class="pre">_g</span></code>; using one where the other belongs is off by the number of garments.</p>
+<p><strong>Setpoint, label ceiling, and “no heating”.</strong> A program runs at a temperature
+(<code class="docutils literal notranslate"><span class="pre">types.hpp:277</span></code>), a garment carries a maximum it will tolerate
+(<code class="docutils literal notranslate"><span class="pre">types.hpp:329</span></code>), and ambient water is a boolean that says the question does
+not apply (<code class="docutils literal notranslate"><span class="pre">types.hpp:278</span></code>). Three declarations, one physical quantity, three
+different frames.</p>
+<p><strong>Sentinel and flag.</strong> The C++ result says “there is no temperature” with a
+separate field, <code class="docutils literal notranslate"><span class="pre">has_temperature</span></code> (<code class="docutils literal notranslate"><span class="pre">types.hpp:344</span></code>). The C ABI says it in the
+value: <code class="docutils literal notranslate"><span class="pre">-2</span></code> when nothing was recommended and <code class="docutils literal notranslate"><span class="pre">-1</span></code> when the answer is ambient
+water (<code class="docutils literal notranslate"><span class="pre">washing_api.h:65</span></code>), which the header notes means a single test for
+“less than zero” cannot tell the two apart (<code class="docutils literal notranslate"><span class="pre">washing_api.h:11</span></code>). Same
+quantity, two encodings, and a caller moving between the surfaces has to know
+which one it is reading. The width moves with it: the C++ member is a 16-bit
+integer (<code class="docutils literal notranslate"><span class="pre">types.hpp:277</span></code>) and the C field is 32 bits (<code class="docutils literal notranslate"><span class="pre">washing_api.h:65</span></code>), so
+a value copied across needs the range checked at the narrow end, not the wide
+one.</p>
+</section>
+<section id="roles-and-value-families">
+<h2><span class="section-number">5.4. </span>Roles and value families<a class="headerlink" href="#roles-and-value-families" title="Link to this heading"></a></h2>
+<p>The remaining names carry no unit at all, and the point of listing them is that
+nobody should attach one.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 44.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>What it encodes</p></th>
+<th class="head"><p>Where</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ThresholdRole</span></code></p></td>
+<td><p>who may change a value: Safety, Engineering, Preference</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">thresholds.hpp:34</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">role</span></code> on a declaration</p></td>
+<td><p>the same three words as free text, checked by nothing</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">manifest.hpp:48</span></code>, <code class="docutils literal notranslate"><span class="pre">manifest.hpp:9</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Origin</span></code></p></td>
+<td><p>where a value came from: computed here, a domain default, or outside
+this engine’s vocabulary</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">decision.hpp:30</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Certainty</span></code></p></td>
+<td><p>how much the engine trusts it</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">decision.hpp:40</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SafetyClass</span></code></p></td>
+<td><p>the context a pack is intended for</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">manifest.hpp:28</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ABI_VERSION</span></code></p></td>
+<td><p>a protocol counter, not a version</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">xpert_types.h:29</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">Origin</span></code> and <code class="docutils literal notranslate"><span class="pre">Certainty</span></code> are independent: a value the engine computed can
+still be the fallback one, because the two fields have separate defaults and
+were never combined into one scale (<code class="docutils literal notranslate"><span class="pre">decision.hpp:90</span></code>, <code class="docutils literal notranslate"><span class="pre">decision.hpp:91</span></code>).</p>
+</section>
+<section id="what-this-page-does-not-claim">
+<h2><span class="section-number">5.5. </span>What this page does not claim<a class="headerlink" href="#what-this-page-does-not-claim" title="Link to this heading"></a></h2>
+<p>There is no symbol registry behind this page and no gate over it. The table is
+maintained by hand from the declarations it points at, and a symbol that appears
+in the documentation without a row here turns nothing red.</p>
+<p>No claim in the ledger covers units, frames or signs.</p>
+<p>This page does not claim that any unit is checked: the vocabulary declares a
+<code class="docutils literal notranslate"><span class="pre">unit</span></code> field that no pack fills, nothing in the tree converts between units,
+and no gate reads this table.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="vocabulary.html" class="btn btn-neutral float-left" title="4. Domain vocabulary and name bridging" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="conventions.html" class="btn btn-neutral float-right" title="6. Conventions and error codes" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, HeT-FTI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

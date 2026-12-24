@@ -1,0 +1,594 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3. Writing a rule pack &mdash; xpert 0.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=db4ced98" />
+
+  
+    <link rel="shortcut icon" href="../_static/ALL_xpert_logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a58bc63e"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sidebar.js?v=cd59f2f2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="4. Loading a Bayes model" href="load-a-bayes-model.html" />
+    <link rel="prev" title="2. Choosing an engine for this task" href="choose-engine.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            xpert
+              <img src="../_static/ALL_xpert_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">1. Getting started: a first decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">2. Installing and consuming xpert</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">3. Architecture: observation, decision, feedback</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../framework/index.html">1. Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/core-abstractions.html">2. Core abstractions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/engines.html">3. Two engines: rule vs Bayesian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/vocabulary.html">4. Domain vocabulary and name bridging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/symbols.html">5. Symbols, units and frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/conventions.html">6. Conventions and error codes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/cost-model.html">7. What the zero-heap design costs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/fidelity.html">8. How much an example proves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/glossary.html">9. Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bayesian adaptation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/index.html">1. The Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/the-model.html">2. What a Bayesian model is here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/mathematics.html">3. The mathematics of a counted posterior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/learning-from-feedback.html">4. Learning from feedback: what one call changes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/adaptation-curves.html">5. What adaptation looks like over time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/simulated-behaviour.html">6. What the simulations show, and what they do not</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Domain examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/washing_machine.html">1. Washing machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dryer.html">2. Dryer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dishwasher.html">3. Dishwasher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/refrigerator.html">4. Refrigerator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/hvac_mode.html">5. Air conditioner</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/water_heater.html">6. Water heater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/irrigation.html">7. Irrigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ev_charging.html">8. EV charging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/maintenance.html">9. Maintenance decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/triage.html">10. Work-item triage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides by task</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">1. Guides by task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="choose-engine.html">2. Choosing an engine for this task</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">3. Writing a rule pack</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#the-task">3.1. The task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-you-need">3.2. What you need</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#a-minimal-program">3.3. A minimal program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#where-the-numbers-come-from">3.4. Where the numbers come from</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-it-goes-wrong">3.5. How it goes wrong</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#evidence">3.6. Evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#figure">3.7. Figure</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="load-a-bayes-model.html">4. Loading a Bayes model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="apply-feedback.html">5. Applying feedback</a></li>
+<li class="toctree-l1"><a class="reference internal" href="thresholds-and-safety.html">6. Thresholds and safety roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="c-and-cpp-callers.html">7. Calling the same kernel from C and from C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python-and-sil.html">8. What Python can do, and what it cannot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mcu-and-zero-heap.html">9. What must hold to run on an MCU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verify-a-pack.html">10. Proving a pack is correct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="add-a-domain.html">11. Adding a domain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="walkthrough.html">12. One load, step by step</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/core.html">Core types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/rule.html">Rule engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bayes.html">Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/pack.html">Domain packs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/platform.html">Platform primitives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api.html">C and Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/examples.html">Domain examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Evidence and limits</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/capabilities.html">1. What each capability owes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/boundaries.html">2. What the library does not do</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/usage.html">3. The claim ledger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/verification.html">4. What has run, and what has not</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/mcu-soc.html">5. MCU and SoC benchmark status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compliance/index.html">6. Compliance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development and provenance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development/index.html">1. Development and provenance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/reproducing.html">2. Reproducing the numbers on this site</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/sop.html">3. Changing a page safely</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xpert</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">3. </span>Writing a rule pack</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guides/write-a-rule-pack.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="writing-a-rule-pack">
+<h1><span class="section-number">3. </span>Writing a rule pack<a class="headerlink" href="#writing-a-rule-pack" title="Link to this heading"></a></h1>
+<p>A policy that a person can sign — “wool never goes above thirty degrees” — has
+to become something the engine can drive, and the result has to convince the
+repository’s own checks. This page answers what to create and which surface
+asks for what. It does not answer which threshold role a value belongs to
+(that is <a class="reference internal" href="../reference/rule.html"><span class="doc">Rule engine</span></a>), and it does not claim that a pack which
+compiles, or which passes the conformance check, decides correctly for a real
+machine.</p>
+<table class="page-card docutils align-default" id="id1">
+<caption><span class="caption-number">Table 3.2 </span><span class="caption-text">Page card</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><strong>Audience</strong></p></td>
+<td><p>an engineer holding a decision table somebody else wrote</p></td>
+<td><p><strong>Question</strong></p></td>
+<td><p>what files do I create, and what will the engine actually call?</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Before you start</strong></p></td>
+<td><p>a decision table, a C++17 compiler and the ETL headers</p></td>
+<td><p><strong>After this page</strong></p></td>
+<td><p>a pack the engine drives, whose decision table the conformance check
+accepts</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Evidence</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">interface-split-is-declared</span></code>, <code class="docutils literal notranslate"><span class="pre">bounded-containers-refuse</span></code>,
+<code class="docutils literal notranslate"><span class="pre">rule-engine-zero-heap</span></code></p></td>
+<td><p><strong>Out of range</strong></p></td>
+<td><p>proving the pack against a reference implementation; see
+<a class="reference internal" href="../reference/examples.html"><span class="doc">Domain examples</span></a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="the-task">
+<h2><span class="section-number">3.1. </span>The task<a class="headerlink" href="#the-task" title="Link to this heading"></a></h2>
+<p>The engine does not read your policy. It reads a struct. Three separate
+contracts decide whether that struct is usable, and they overlap without
+containing one another — which is why a pack can satisfy one and still be
+unusable.</p>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 3.3 </span><span class="caption-text">Three surfaces, three questions</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 30.0%" />
+<col style="width: 48.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Surface</p></th>
+<th class="head"><p>Who asks</p></th>
+<th class="head"><p>What it accepts</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>five member type names — <code class="docutils literal notranslate"><span class="pre">Vocabulary</span></code>, <code class="docutils literal notranslate"><span class="pre">Derivation</span></code>, <code class="docutils literal notranslate"><span class="pre">Policy</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ThresholdRoles</span></code>, <code class="docutils literal notranslate"><span class="pre">Messages</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">is_rule_pack_v</span></code>, at compile time</p></td>
+<td><p>any five names. A struct whose five members are all <code class="docutils literal notranslate"><span class="pre">using</span> <span class="pre">Vocabulary</span>
+<span class="pre">=</span> <span class="pre">int;</span></code> passes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">parse</span></code>, <code class="docutils literal notranslate"><span class="pre">evaluate</span></code>, <code class="docutils literal notranslate"><span class="pre">write_decision</span></code>, <code class="docutils literal notranslate"><span class="pre">manifest</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rule::RuleEngine&lt;Pack&gt;</span></code>, when you call <code class="docutils literal notranslate"><span class="pre">decide</span></code></p></td>
+<td><p>the hooks it calls. Miss one and the engine does not compile against
+your pack</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">input_case_count</span></code>, <code class="docutils literal notranslate"><span class="pre">input_case</span></code>, <code class="docutils literal notranslate"><span class="pre">input_dim_sizes</span></code>,
+<code class="docutils literal notranslate"><span class="pre">output_labels</span></code>, <code class="docutils literal notranslate"><span class="pre">output_label</span></code>, <code class="docutils literal notranslate"><span class="pre">input_is_unknown</span></code>,
+<code class="docutils literal notranslate"><span class="pre">is_conservative</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">check_rule_pack&lt;Pack&gt;()</span></code>, when something verifies the table</p></td>
+<td><p>an exhaustive enumeration whose declared product matches its count</p></td>
+</tr>
+</tbody>
+</table>
+<p>Only one pack in this repository implements the middle row —
+<code class="docutils literal notranslate"><span class="pre">include/xpert/examples/washing_machine/rule_pack.hpp</span></code>. The nine example rule
+packs implement the third row instead and are not drivable by <code class="docutils literal notranslate"><span class="pre">RuleEngine</span></code>. That is
+a real gap and not a page’s mistake: it is why the split between the two
+engines is declared in data rather than left to prose. If you want both, you
+have to write both rows.</p>
+<p>You are done with this page when <code class="docutils literal notranslate"><span class="pre">engine.decide</span></code> returns fields you expected
+and <code class="docutils literal notranslate"><span class="pre">check_rule_pack</span></code> reports zero failures, on a pack you wrote.</p>
+</section>
+<section id="what-you-need">
+<h2><span class="section-number">3.2. </span>What you need<a class="headerlink" href="#what-you-need" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 66.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Header</p></th>
+<th class="head"><p>What it is responsible for</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/engine/rule/rule.hpp</span></code></p></td>
+<td><p>the pipeline and the 64-slot output buffer. It calls your three hooks
+and refuses a field count larger than the buffer it gave you</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/core/observation.hpp</span></code></p></td>
+<td><p>the input map. <code class="docutils literal notranslate"><span class="pre">get</span></code> answers “no value” in two shapes, and telling
+them apart is your <code class="docutils literal notranslate"><span class="pre">parse</span></code>’s job</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/core/decision.hpp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FieldValue</span></code>, <code class="docutils literal notranslate"><span class="pre">Origin</span></code> and <code class="docutils literal notranslate"><span class="pre">Certainty</span></code> — what a decision is made
+of, and the only place a domain says “this is a fallback”</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/pack/pack.hpp</span></code></p></td>
+<td><p>the two traits. The rule one looks for five member type names and
+nothing else</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/pack/manifest.hpp</span></code></p></td>
+<td><p>what the pack says about itself: identity, safety class, fidelity, and
+four declaration lists</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/pack/conformance.hpp</span></code></p></td>
+<td><p>the decision-table contract: exhaustiveness, named outputs, reachable
+outputs, and the conservative-answer rule for unknown input</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="a-minimal-program">
+<h2><span class="section-number">3.3. </span>A minimal program<a class="headerlink" href="#a-minimal-program" title="Link to this heading"></a></h2>
+<p>The pack is small on purpose: two dimensions of three values each, nine cells,
+three programmes. Every member the engine or the check reads is present, and
+nothing else is.</p>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-number">Code 3.5 </span><span class="caption-text">docs/sphinx/examples/rule_pack.cxx — the pack, and the one list its labels come from</span><a class="headerlink" href="#id3" title="Link to this code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="cm">/** Fabric. `Unknown` must come last: `read_enum` uses its value as the upper bound. */</span>
+<span class="linenos"> 2</span><span class="k">enum</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Fabric</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">uint8_t</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Cotton</span><span class="p">,</span><span class="w"> </span><span class="n">Wool</span><span class="p">,</span><span class="w"> </span><span class="n">Unknown</span><span class="w"> </span><span class="p">};</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="cm">/** Load size. */</span>
+<span class="linenos"> 5</span><span class="k">enum</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Load</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">uint8_t</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Light</span><span class="p">,</span><span class="w"> </span><span class="n">Heavy</span><span class="p">,</span><span class="w"> </span><span class="n">Unknown</span><span class="w"> </span><span class="p">};</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="cm">/** Programme. The name and the temperature are one decision; see `kWashNames`. */</span>
+<span class="linenos"> 8</span><span class="k">enum</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Program</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">uint8_t</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Quick30</span><span class="p">,</span><span class="w"> </span><span class="n">Normal40</span><span class="p">,</span><span class="w"> </span><span class="n">Wool30</span><span class="w"> </span><span class="p">};</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="cm">/** The rule output: a programme, and whether the answer is a deterministic one. */</span>
+<span class="linenos">11</span><span class="k">struct</span><span class="w"> </span><span class="nc">WashOut</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">12</span><span class="w">    </span><span class="n">Program</span><span class="w"> </span><span class="n">program</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Program</span><span class="o">::</span><span class="n">Quick30</span><span class="p">;</span>
+<span class="linenos">13</span><span class="w">    </span><span class="n">Certainty</span><span class="w"> </span><span class="n">certainty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Certainty</span><span class="o">::</span><span class="n">Fallback</span><span class="p">;</span>
+<span class="linenos">14</span><span class="p">};</span>
+<span class="linenos">15</span>
+<span class="linenos">16</span><span class="cm">/** A minimal rule pack: two dimensions of three values each, so nine cells. */</span>
+<span class="linenos">17</span><span class="k">struct</span><span class="w"> </span><span class="nc">MinimalRulePack</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">18</span><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">Vocabulary</span><span class="w"> </span><span class="p">{};</span>
+<span class="linenos">19</span><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">Derivation</span><span class="w"> </span><span class="p">{};</span>
+<span class="linenos">20</span><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">Policy</span><span class="w"> </span><span class="p">{};</span>
+<span class="linenos">21</span><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">ThresholdRoles</span><span class="w"> </span><span class="p">{};</span>
+<span class="linenos">22</span><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">Messages</span><span class="w"> </span><span class="p">{};</span>
+<span class="linenos">23</span>
+<span class="linenos">24</span><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">Input</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">25</span><span class="w">        </span><span class="n">Fabric</span><span class="w"> </span><span class="n">fabric</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Fabric</span><span class="o">::</span><span class="n">Unknown</span><span class="p">;</span>
+<span class="linenos">26</span><span class="w">        </span><span class="n">Load</span><span class="w"> </span><span class="n">load</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Load</span><span class="o">::</span><span class="n">Unknown</span><span class="p">;</span>
+<span class="linenos">27</span><span class="w">    </span><span class="p">};</span>
+<span class="linenos">28</span><span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="n">Request</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Input</span><span class="p">;</span>
+<span class="linenos">29</span><span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="n">Output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WashOut</span><span class="p">;</span>
+<span class="linenos">30</span>
+<span class="linenos">31</span><span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">kFabricCount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="linenos">32</span><span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">kLoadCount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="linenos">33</span>
+<span class="linenos">34</span><span class="w">    </span><span class="c1">/// The vocabulary: the only array that maps an enum to a name. The CSV axis labels and</span>
+<span class="linenos">35</span><span class="w">    </span><span class="c1">/// `output_label` both read it, but nothing ties the array to the enum, and only</span>
+<span class="linenos">36</span><span class="w">    </span><span class="c1">/// `kFabricCount` can be caught disagreeing.</span>
+<span class="linenos">37</span><span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">Name</span><span class="w"> </span><span class="n">kFabricNames</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;cotton&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;wool&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;unknown&quot;</span><span class="p">};</span>
+<span class="linenos">38</span><span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">Name</span><span class="w"> </span><span class="n">kLoadNames</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;light&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;heavy&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;unknown&quot;</span><span class="p">};</span>
+<span class="linenos">39</span><span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">Name</span><span class="w"> </span><span class="n">kWashNames</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;quick30&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;normal40&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;wool30&quot;</span><span class="p">};</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-number">Code 3.6 </span><span class="caption-text">docs/sphinx/examples/rule_pack.cxx — the four hooks the engine calls</span><a class="headerlink" href="#id4" title="Link to this code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="w">    </span><span class="c1">/// Read one observed field into the enum: an absent field and `Unknown` are the same thing,</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="c1">/// and out of range is a refusal rather than a truncation.</span>
+<span class="linenos"> 3</span><span class="w">    </span><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">E</span><span class="o">&gt;</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">read_enum</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Observation</span><span class="o">&amp;</span><span class="w"> </span><span class="n">obs</span><span class="p">,</span><span class="w"> </span><span class="n">Name</span><span class="w"> </span><span class="n">field</span><span class="p">,</span><span class="w"> </span><span class="n">E</span><span class="o">&amp;</span><span class="w"> </span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 4</span><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">Modal</span><span class="o">&lt;</span><span class="n">Value</span><span class="o">&gt;*</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">obs</span><span class="p">.</span><span class="n">get</span><span class="p">(</span><span class="n">field</span><span class="p">);</span>
+<span class="linenos"> 5</span><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">m</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">nullptr</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="n">m</span><span class="o">-&gt;</span><span class="n">is_observed</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 6</span><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span><span class="w"> </span><span class="c1">// not given means Unknown, so the engine takes the conservative branch</span>
+<span class="linenos"> 7</span><span class="w">        </span><span class="p">}</span>
+<span class="linenos"> 8</span><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">m</span><span class="o">-&gt;</span><span class="n">value</span><span class="p">().</span><span class="n">kind</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">Value</span><span class="o">::</span><span class="n">Kind</span><span class="o">::</span><span class="n">Int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 9</span><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="linenos">10</span><span class="w">        </span><span class="p">}</span>
+<span class="linenos">11</span><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">int64_t</span><span class="w"> </span><span class="n">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">value</span><span class="p">().</span><span class="n">as_int</span><span class="p">;</span>
+<span class="linenos">12</span><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">raw</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">raw</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">int64_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">E</span><span class="o">::</span><span class="n">Unknown</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">13</span><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span><span class="w"> </span><span class="c1">// an out-of-range field is a transport failure, not a domain verdict</span>
+<span class="linenos">14</span><span class="w">        </span><span class="p">}</span>
+<span class="linenos">15</span><span class="w">        </span><span class="n">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">E</span><span class="o">&gt;</span><span class="p">(</span><span class="n">raw</span><span class="p">);</span>
+<span class="linenos">16</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="linenos">17</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos">18</span>
+<span class="linenos">19</span><span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">Expected</span><span class="o">&lt;</span><span class="n">Input</span><span class="o">&gt;</span><span class="w"> </span><span class="n">parse</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Observation</span><span class="o">&amp;</span><span class="w"> </span><span class="n">obs</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">20</span><span class="w">        </span><span class="n">Input</span><span class="w"> </span><span class="n">in</span><span class="p">;</span>
+<span class="linenos">21</span><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">read_enum</span><span class="p">(</span><span class="n">obs</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fabric&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">in</span><span class="p">.</span><span class="n">fabric</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="n">read_enum</span><span class="p">(</span><span class="n">obs</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;load&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">in</span><span class="p">.</span><span class="n">load</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">22</span><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">fail</span><span class="p">(</span><span class="n">XPERT_ERR_RANGE</span><span class="p">);</span>
+<span class="linenos">23</span><span class="w">        </span><span class="p">}</span>
+<span class="linenos">24</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">in</span><span class="p">;</span>
+<span class="linenos">25</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos">26</span>
+<span class="linenos">27</span><span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">Output</span><span class="w"> </span><span class="n">evaluate</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Input</span><span class="o">&amp;</span><span class="w"> </span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">28</span><span class="w">        </span><span class="n">Output</span><span class="w"> </span><span class="n">o</span><span class="p">;</span>
+<span class="linenos">29</span><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">in</span><span class="p">.</span><span class="n">fabric</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Fabric</span><span class="o">::</span><span class="n">Unknown</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">in</span><span class="p">.</span><span class="n">load</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Load</span><span class="o">::</span><span class="n">Unknown</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">30</span><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">o</span><span class="p">;</span><span class="w"> </span><span class="c1">// quick30 and Fallback: the gentlest step this pack will still call a wash</span>
+<span class="linenos">31</span><span class="w">        </span><span class="p">}</span>
+<span class="linenos">32</span><span class="w">        </span><span class="n">o</span><span class="p">.</span><span class="n">certainty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Certainty</span><span class="o">::</span><span class="n">Deterministic</span><span class="p">;</span>
+<span class="linenos">33</span><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">in</span><span class="p">.</span><span class="n">fabric</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Fabric</span><span class="o">::</span><span class="n">Wool</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">34</span><span class="w">            </span><span class="n">o</span><span class="p">.</span><span class="n">program</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Program</span><span class="o">::</span><span class="n">Wool30</span><span class="p">;</span>
+<span class="linenos">35</span><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">in</span><span class="p">.</span><span class="n">load</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Load</span><span class="o">::</span><span class="n">Heavy</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">36</span><span class="w">            </span><span class="n">o</span><span class="p">.</span><span class="n">program</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Program</span><span class="o">::</span><span class="n">Normal40</span><span class="p">;</span>
+<span class="linenos">37</span><span class="w">        </span><span class="p">}</span>
+<span class="linenos">38</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">o</span><span class="p">;</span>
+<span class="linenos">39</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos">40</span>
+<span class="linenos">41</span><span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">Expected</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="o">&gt;</span><span class="w"> </span><span class="n">write_decision</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Output</span><span class="o">&amp;</span><span class="w"> </span><span class="n">o</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">etl</span><span class="o">::</span><span class="n">span</span><span class="o">&lt;</span><span class="n">FieldValue</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">42</span><span class="w">        </span><span class="k">constexpr</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">kNeeded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="linenos">43</span><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">out</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">kNeeded</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">44</span><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">fail</span><span class="p">(</span><span class="n">XPERT_ERR_RANGE</span><span class="p">);</span><span class="w"> </span><span class="c1">// check before writing: not fitting is a failure, not</span>
+<span class="linenos">45</span><span class="w">                                          </span><span class="c1">// one field fewer</span>
+<span class="linenos">46</span><span class="w">        </span><span class="p">}</span>
+<span class="linenos">47</span><span class="w">        </span><span class="n">out</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FieldValue</span><span class="p">{</span><span class="s">&quot;program&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Value</span><span class="o">::</span><span class="n">text</span><span class="p">(</span><span class="n">output_label</span><span class="p">(</span><span class="n">o</span><span class="p">)),</span><span class="w"> </span><span class="n">Origin</span><span class="o">::</span><span class="n">Supported</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">certainty</span><span class="p">};</span>
+<span class="linenos">48</span><span class="w">        </span><span class="n">out</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FieldValue</span><span class="p">{</span><span class="s">&quot;certainty&quot;</span><span class="p">,</span>
+<span class="linenos">49</span><span class="w">                            </span><span class="n">Value</span><span class="o">::</span><span class="n">text</span><span class="p">(</span><span class="n">o</span><span class="p">.</span><span class="n">certainty</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Certainty</span><span class="o">::</span><span class="n">Deterministic</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot;deterministic&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">&quot;fallback&quot;</span><span class="p">),</span>
+<span class="linenos">50</span><span class="w">                            </span><span class="n">Origin</span><span class="o">::</span><span class="n">Supported</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">certainty</span><span class="p">};</span>
+<span class="linenos">51</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">kNeeded</span><span class="p">;</span>
+<span class="linenos">52</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos">53</span>
+<span class="linenos">54</span><span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">PackManifest</span><span class="w"> </span><span class="n">manifest</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">55</span><span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">ClaimDecl</span><span class="w"> </span><span class="n">kClaims</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">56</span><span class="w">            </span><span class="p">{</span><span class="s">&quot;conservative fallback&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;docs/sphinx/examples/rule_pack.cxx&quot;</span><span class="p">,</span>
+<span class="linenos">57</span><span class="w">                 </span><span class="s">&quot;any dimension that is Unknown must fall back to quick30&quot;</span><span class="p">},</span>
+<span class="linenos">58</span><span class="w">        </span><span class="p">};</span>
+<span class="linenos">59</span><span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">SourceRef</span><span class="w"> </span><span class="n">kSources</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">60</span><span class="w">            </span><span class="p">{</span><span class="s">&quot;docs-assumption&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;model_knowledge&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;minimal pack for the guide page&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">,</span>
+<span class="linenos">61</span><span class="w">             </span><span class="s">&quot;three fabric values and three load values stand in for a policy table&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;low&quot;</span><span class="p">},</span>
+<span class="linenos">62</span><span class="w">        </span><span class="p">};</span>
+<span class="linenos">63</span><span class="w">        </span><span class="n">PackManifest</span><span class="w"> </span><span class="n">m</span><span class="p">;</span>
+<span class="linenos">64</span><span class="w">        </span><span class="n">m</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;minimal_rule&quot;</span><span class="p">;</span>
+<span class="linenos">65</span><span class="w">        </span><span class="n">m</span><span class="p">.</span><span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;0.1.0&quot;</span><span class="p">;</span>
+<span class="linenos">66</span><span class="w">        </span><span class="n">m</span><span class="p">.</span><span class="n">safety_class</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SafetyClass</span><span class="o">::</span><span class="n">ClassA</span><span class="p">;</span>
+<span class="linenos">67</span><span class="w">        </span><span class="n">m</span><span class="p">.</span><span class="n">fidelity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Fidelity</span><span class="o">::</span><span class="n">Skeleton</span><span class="p">;</span>
+<span class="linenos">68</span><span class="w">        </span><span class="n">m</span><span class="p">.</span><span class="n">validity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ModelValidity</span><span class="o">::</span><span class="n">Unverified</span><span class="p">;</span>
+<span class="linenos">69</span><span class="w">        </span><span class="n">m</span><span class="p">.</span><span class="n">claims</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">etl</span><span class="o">::</span><span class="n">span</span><span class="o">&lt;</span><span class="k">const</span><span class="w"> </span><span class="n">ClaimDecl</span><span class="o">&gt;</span><span class="p">(</span><span class="n">kClaims</span><span class="p">);</span>
+<span class="linenos">70</span><span class="w">        </span><span class="n">m</span><span class="p">.</span><span class="n">sources</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">etl</span><span class="o">::</span><span class="n">span</span><span class="o">&lt;</span><span class="k">const</span><span class="w"> </span><span class="n">SourceRef</span><span class="o">&gt;</span><span class="p">(</span><span class="n">kSources</span><span class="p">);</span>
+<span class="linenos">71</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">m</span><span class="p">;</span>
+<span class="linenos">72</span><span class="w">    </span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>Driven once, and checked:</p>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-number">Code 3.7 </span><span class="caption-text">docs/sphinx/examples/rule_pack.expected — nine cases, one decision, one conformance report</span><a class="headerlink" href="#id5" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>rule_pack: 9 cases over 3 x 3
+  quick30     6
+  normal40    1
+  wool30      2
+decide(cotton, heavy) -&gt; program=normal40 certainty=deterministic
+conformance: 0 failure(s), 0 skipped
+probe: five-type shell is_rule_pack_v=1
+probe: unset field get()==nullptr 1
+probe: set-unknown get()==nullptr 0 is_observed=0
+probe: 1 failure(s)
+  - input_case_count() = 5 but the declared dimensions give 9 combinations -- the table is not exhaustive
+probe: 1 failure(s)
+  - output label &#39;delicate30&#39; is declared but no input combination produces it (a declared value must be reachable)
+</pre></div>
+</div>
+</div>
+</section>
+<section id="where-the-numbers-come-from">
+<h2><span class="section-number">3.4. </span>Where the numbers come from<a class="headerlink" href="#where-the-numbers-come-from" title="Link to this heading"></a></h2>
+<p>The case count is the product of the two declared dimensions, not a literal.
+<code class="docutils literal notranslate"><span class="pre">input_dim_sizes()</span></code> returns the same two factors the count multiplies, and
+<code class="docutils literal notranslate"><span class="pre">check_rule_pack</span></code> compares them: write <code class="docutils literal notranslate"><span class="pre">9</span></code> by hand and the check reports
+the product beside it.</p>
+<p>The programme names live in one array, <code class="docutils literal notranslate"><span class="pre">kWashNames</span></code>, and both
+<code class="docutils literal notranslate"><span class="pre">output_label</span></code> and the CSV’s <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">labels=</span></code> line are read from it. The array’s
+order is the enum’s order, and nothing enforces that. What does enforce
+something is the count: <code class="docutils literal notranslate"><span class="pre">kFabricCount</span></code> and <code class="docutils literal notranslate"><span class="pre">kLoadCount</span></code> have to match the
+enumerators the table enumerates, or the last case reads a value that was never
+declared. This is the coupling the domain examples guard with a
+<code class="docutils literal notranslate"><span class="pre">check_unknown_last()</span></code> probe.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">Unknown</span></code> enumerator is last in both dimensions for the same reason: the
+program’s <code class="docutils literal notranslate"><span class="pre">read_enum</span></code> uses it as the exclusive upper bound on the raw integer,
+so it is the value that says “the caller did not classify this”, and moving it
+would make every observation out of range instead of unknown.</p>
+<p>Thresholds belong in named constants, as <code class="docutils literal notranslate"><span class="pre">namespace</span> <span class="pre">limits</span></code> does in the
+washing pack — <code class="docutils literal notranslate"><span class="pre">kDryWeightLimitG</span></code> rather than <code class="docutils literal notranslate"><span class="pre">9000</span></code>. A number repeated
+inside <code class="docutils literal notranslate"><span class="pre">evaluate</span></code> and again inside a <code class="docutils literal notranslate"><span class="pre">ThresholdDecl</span></code> is two sources of
+truth, and the manifest’s declaration is not compared with the code: nothing
+reads <code class="docutils literal notranslate"><span class="pre">ThresholdDecl::learnable</span></code> and nothing checks the role against
+<code class="docutils literal notranslate"><span class="pre">ThresholdRole</span></code>. Writing the value once is the only thing keeping them equal.</p>
+</section>
+<section id="how-it-goes-wrong">
+<h2><span class="section-number">3.5. </span>How it goes wrong<a class="headerlink" href="#how-it-goes-wrong" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 36.0%" />
+<col style="width: 38.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Symptom</p></th>
+<th class="head"><p>Cause</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">static_assert(is_rule_pack_v&lt;Pack&gt;)</span></code> passes and
+<code class="docutils literal notranslate"><span class="pre">RuleEngine&lt;Pack&gt;</span></code> does not compile</p></td>
+<td><p>the trait is a <code class="docutils literal notranslate"><span class="pre">std::void_t</span></code> over five member type names. It answers
+what your pack declares, and nothing about what it can be called with</p></td>
+<td><p>instantiate the engine, not the trait. The first row of this page’s
+probe output prints exactly that: a shell of five <code class="docutils literal notranslate"><span class="pre">int</span></code> aliases is
+true for <code class="docutils literal notranslate"><span class="pre">is_rule_pack_v</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>a field set to Unknown is decided as if it had a value</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Observation::get</span></code> returns <code class="docutils literal notranslate"><span class="pre">nullptr</span></code> only for a name that was never
+set; a field that <em>was</em> set to <code class="docutils literal notranslate"><span class="pre">Unknown</span></code> returns a non-null modal in
+state <code class="docutils literal notranslate"><span class="pre">Unknown</span></code></p></td>
+<td><p>test <code class="docutils literal notranslate"><span class="pre">!m-&gt;is_observed()</span></code>, not <code class="docutils literal notranslate"><span class="pre">m</span> <span class="pre">==</span> <span class="pre">nullptr</span></code>. The probe prints both
+shapes: unset is null, set-unknown is not null and not observed. Neither
+carries a value</p></td>
+</tr>
+<tr class="row-even"><td><p>the decision holds fewer fields than the domain, with no error</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">write_decision</span></code> wrote fewer fields than it needed, or reported a
+count it did not write. The engine refuses only a <em>reported</em> count past
+the buffer; it cannot see what you actually wrote</p></td>
+<td><p>check <code class="docutils literal notranslate"><span class="pre">out.size()</span></code> against the number you need, and fail with
+<code class="docutils literal notranslate"><span class="pre">XPERT_ERR_RANGE</span></code> before writing anything. Refusal is visible to the
+caller; a short answer is not</p></td>
+</tr>
+<tr class="row-odd"><td><p>the conformance report says the table is not exhaustive</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">input_case_count()</span></code> is a literal that disagrees with the product of
+<code class="docutils literal notranslate"><span class="pre">input_dim_sizes()</span></code>, or a declared output label is never produced by
+any case</p></td>
+<td><p>read the report. The broken siblings on this page print both messages
+verbatim: the count product, and the label no case reaches</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="evidence">
+<h2><span class="section-number">3.6. </span>Evidence<a class="headerlink" href="#evidence" title="Link to this heading"></a></h2>
+<p>Three claim ids cover part of this page. <code class="docutils literal notranslate"><span class="pre">interface-split-is-declared</span></code> covers
+the trait’s role: the engine implements the expert-system interface on a pack’s
+behalf, and the Bayesian side does not share that implementation.
+<code class="docutils literal notranslate"><span class="pre">bounded-containers-refuse</span></code> covers the refusal instead of truncation that
+<code class="docutils literal notranslate"><span class="pre">write_decision</span></code> relies on. <code class="docutils literal notranslate"><span class="pre">rule-engine-zero-heap</span></code> covers the engine’s
+allocation behaviour and its determinism.</p>
+<p>No claim in the ledger covers the conformance thresholds or
+<code class="docutils literal notranslate"><span class="pre">input_dim_sizes</span></code>; those are read from <code class="docutils literal notranslate"><span class="pre">conformance.hpp</span></code>. This page does
+not claim that a pack which passes every check decides correctly, and it does
+not claim that the minimal pack here is registered: it is not in
+<code class="docutils literal notranslate"><span class="pre">domain_list.hpp</span></code> and appears in no manifest, so it is also not covered by
+the domain-count claim.</p>
+</section>
+<section id="figure">
+<h2><span class="section-number">3.7. </span>Figure<a class="headerlink" href="#figure" title="Link to this heading"></a></h2>
+<figure class="align-center" id="id6">
+<a class="reference internal image-reference" href="../_images/OUT_rule_pack_decision.png"><img alt="the nine cases of the minimal pack, coloured by the programme returned" src="../_images/OUT_rule_pack_decision.png" width="900" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 3.2 </span><span class="caption-text">Nine cells, one call each, coloured by label only. Six return <code class="docutils literal notranslate"><span class="pre">quick30</span></code>
+— the whole <code class="docutils literal notranslate"><span class="pre">unknown</span></code> column, the whole <code class="docutils literal notranslate"><span class="pre">unknown</span></code> row, and
+<code class="docutils literal notranslate"><span class="pre">cotton</span> <span class="pre">+</span> <span class="pre">light</span></code> — which is what a conservative fallback looks like when
+the gentlest programme is also the answer to one determinate cell. <strong>It
+does not show a confidence or a temperature: two cells of one colour are
+the same instruction, not the same certainty, and this pack is not a
+delivered domain.</strong></span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-number">Code 3.8 </span><span class="caption-text">docs/sphinx/examples/rule_pack.csv — the nine rows behind the figure</span><a class="headerlink" href="#id7" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># xpert decision table v1
+# domain=rule_pack
+# dims=fabric:3,load:3
+# values=fabric:cotton|wool|unknown
+# values=load:light|heavy|unknown
+# labels=quick30|normal40|wool30
+case,d0,d1,label
+0,0,0,quick30
+1,1,0,wool30
+2,2,0,quick30
+3,0,1,normal40
+4,1,1,wool30
+5,2,1,quick30
+6,0,2,quick30
+7,1,2,quick30
+8,2,2,quick30
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="choose-engine.html" class="btn btn-neutral float-left" title="2. Choosing an engine for this task" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="load-a-bayes-model.html" class="btn btn-neutral float-right" title="4. Loading a Bayes model" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, HeT-FTI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

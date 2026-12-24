@@ -1,0 +1,364 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1. The Bayesian engine &mdash; xpert 0.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=db4ced98" />
+
+  
+    <link rel="shortcut icon" href="../_static/ALL_xpert_logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a58bc63e"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sidebar.js?v=cd59f2f2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="2. What a Bayesian model is here" href="the-model.html" />
+    <link rel="prev" title="9. Glossary" href="../framework/glossary.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            xpert
+              <img src="../_static/ALL_xpert_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">1. Getting started: a first decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">2. Installing and consuming xpert</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">3. Architecture: observation, decision, feedback</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../framework/index.html">1. Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/core-abstractions.html">2. Core abstractions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/engines.html">3. Two engines: rule vs Bayesian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/vocabulary.html">4. Domain vocabulary and name bridging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/symbols.html">5. Symbols, units and frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/conventions.html">6. Conventions and error codes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/cost-model.html">7. What the zero-heap design costs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/fidelity.html">8. How much an example proves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/glossary.html">9. Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bayesian adaptation</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">1. The Bayesian engine</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#why-a-second-engine-exists">1.1. Why a second engine exists</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-method-in-this-library-s-vocabulary">1.2. The method in this library’s vocabulary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#one-decision-step-by-step">1.3. One decision, step by step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#when-this-engine-is-the-right-choice">1.4. When this engine is the right choice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-the-next-two-pages-cover">1.5. What the next two pages cover</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-this-page-does-not-claim">1.6. What this page does not claim</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="the-model.html">2. What a Bayesian model is here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mathematics.html">3. The mathematics of a counted posterior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="learning-from-feedback.html">4. Learning from feedback: what one call changes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adaptation-curves.html">5. What adaptation looks like over time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulated-behaviour.html">6. What the simulations show, and what they do not</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Domain examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/washing_machine.html">1. Washing machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dryer.html">2. Dryer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dishwasher.html">3. Dishwasher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/refrigerator.html">4. Refrigerator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/hvac_mode.html">5. Air conditioner</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/water_heater.html">6. Water heater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/irrigation.html">7. Irrigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ev_charging.html">8. EV charging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/maintenance.html">9. Maintenance decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/triage.html">10. Work-item triage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides by task</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/index.html">1. Guides by task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/choose-engine.html">2. Choosing an engine for this task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/write-a-rule-pack.html">3. Writing a rule pack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/load-a-bayes-model.html">4. Loading a Bayes model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/apply-feedback.html">5. Applying feedback</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/thresholds-and-safety.html">6. Thresholds and safety roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/c-and-cpp-callers.html">7. Calling the same kernel from C and from C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/python-and-sil.html">8. What Python can do, and what it cannot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/mcu-and-zero-heap.html">9. What must hold to run on an MCU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/verify-a-pack.html">10. Proving a pack is correct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/add-a-domain.html">11. Adding a domain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/walkthrough.html">12. One load, step by step</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/core.html">Core types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/rule.html">Rule engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bayes.html">Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/pack.html">Domain packs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/platform.html">Platform primitives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api.html">C and Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/examples.html">Domain examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Evidence and limits</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/capabilities.html">1. What each capability owes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/boundaries.html">2. What the library does not do</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/usage.html">3. The claim ledger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/verification.html">4. What has run, and what has not</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/mcu-soc.html">5. MCU and SoC benchmark status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compliance/index.html">6. Compliance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development and provenance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development/index.html">1. Development and provenance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/reproducing.html">2. Reproducing the numbers on this site</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/sop.html">3. Changing a page safely</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xpert</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">1. </span>The Bayesian engine</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/bayesian/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="the-bayesian-engine">
+<h1><span class="section-number">1. </span>The Bayesian engine<a class="headerlink" href="#the-bayesian-engine" title="Link to this heading"></a></h1>
+<p>This chapter answers what the Bayesian engine computes, what a model file must
+contain before it can answer, and what one feedback call changes. It does not
+answer which engine suits a decision — that is <a class="reference internal" href="../guides/choose-engine.html"><span class="doc">Choosing an engine for this task</span></a> —
+and it does not claim that any model delivered with this library has been
+trained.</p>
+<section id="why-a-second-engine-exists">
+<h2><span class="section-number">1.1. </span>Why a second engine exists<a class="headerlink" href="#why-a-second-engine-exists" title="Link to this heading"></a></h2>
+<p>A rule pack is a table somebody wrote down: the same observation follows the same
+branch, and the rule engine’s adaptation step is an empty body (<code class="docutils literal notranslate"><span class="pre">rule.hpp:96</span></code>),
+so feedback changes nothing and reports nothing. That is right for a policy that
+can be stated; “glass and thin plastic never go above fifty degrees” is a
+sentence, and a table can hold it.</p>
+<p>Some decisions are not sentences. Which programme a household picks, and at
+which temperature, is a preference: nobody can declare the number, but the
+corrections can be counted. A table cannot hold a preference nobody has expressed
+yet. The Bayesian engine keeps a table of counts per target attribute and adds
+one to the count for the chosen value when somebody corrects an answer
+(<code class="docutils literal notranslate"><span class="pre">update.hpp:188</span></code>). It does not reason; it counts, and the counts are the whole
+learned state (<code class="docutils literal notranslate"><span class="pre">model.hpp:13</span></code>).</p>
+</section>
+<section id="the-method-in-this-library-s-vocabulary">
+<h2><span class="section-number">1.2. </span>The method in this library’s vocabulary<a class="headerlink" href="#the-method-in-this-library-s-vocabulary" title="Link to this heading"></a></h2>
+<p>For one target attribute the model holds a distribution over that attribute’s own
+output values, conditional on the dimensions its schema names. These are the
+names the code uses; <a class="reference internal" href="../framework/glossary.html"><span class="doc">Glossary</span></a> defines each in one sentence.</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-number">Table 1.1 </span><span class="caption-text">The method, in the code’s terms</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 48.0%" />
+<col style="width: 32.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Term</p></th>
+<th class="head"><p>What it is here</p></th>
+<th class="head"><p>Where it is written</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>target attribute</p></td>
+<td><p>one predicted field, with its own output vocabulary</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">model.hpp:63</span></code>, <code class="docutils literal notranslate"><span class="pre">model.hpp:67</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>dimension</p></td>
+<td><p>one conditioning field: a name, a source, a value type and a domain</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">model.hpp:66</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>cell</p></td>
+<td><p>one combination of dimension values, flattened into a row index</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">infer.hpp:33</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">alpha</span></code></p></td>
+<td><p>the dense table: one row per cell, one entry per output value</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">infer.hpp:116</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">m0_alpha</span></code></p></td>
+<td><p>the row used when a cell is empty or a dimension may fall back</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">infer.hpp:128</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mask</span></code></p></td>
+<td><p>a 0/1 legality table, multiplied into the row and renormalised</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">infer.hpp:152</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>feedback</p></td>
+<td><p>one increment per selected attribute, in one row</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">update.hpp:234</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>The row is a prior in the technical sense: a vector of positive concentrations,
+one per output value (<code class="docutils literal notranslate"><span class="pre">model.hpp:67</span></code>, <code class="docutils literal notranslate"><span class="pre">infer.hpp:116</span></code>). In a freshly built
+model every entry is one (<code class="docutils literal notranslate"><span class="pre">uniform_model.hpp:182</span></code>). Inference normalises the
+row — or the fallback row, when the row is empty — multiplies by the legality
+mask, and normalises again (<code class="docutils literal notranslate"><span class="pre">infer.hpp:152</span></code>). A feedback adds one to one entry
+when the cell can be located (<code class="docutils literal notranslate"><span class="pre">update.hpp:234</span></code>): the conjugate update for a
+categorical likelihood, where the concentration vector is the parameter. The
+decision is the largest entry (<code class="docutils literal notranslate"><span class="pre">infer.hpp:174</span></code>), compared strictly, so a tie
+keeps the lower index (<code class="docutils literal notranslate"><span class="pre">infer.hpp:177</span></code>).</p>
+</section>
+<section id="one-decision-step-by-step">
+<h2><span class="section-number">1.3. </span>One decision, step by step<a class="headerlink" href="#one-decision-step-by-step" title="Link to this heading"></a></h2>
+<p>The pipeline is the same for every target. <a class="reference internal" href="../reference/bayes.html"><span class="doc">Bayesian engine</span></a> lists the
+entry points and their failure codes; this is the order of the work.</p>
+<ol class="arabic simple">
+<li><p>The request is validated against each attribute’s schema, not a domain name
+(<code class="docutils literal notranslate"><span class="pre">infer.hpp:1011</span></code>); only sources beginning <code class="docutils literal notranslate"><span class="pre">observed</span></code> are checked
+(<code class="docutils literal notranslate"><span class="pre">infer.hpp:1022</span></code>), and a <code class="docutils literal notranslate"><span class="pre">m0_fallback</span></code> dimension may be absent or out of
+vocabulary (<code class="docutils literal notranslate"><span class="pre">infer.hpp:1030</span></code>).</p></li>
+<li><p>Targets run in <code class="docutils literal notranslate"><span class="pre">topology_order</span></code>, so one may condition on an earlier one
+(<code class="docutils literal notranslate"><span class="pre">infer.hpp:1100</span></code>).</p></li>
+<li><p>The gate is evaluated <strong>before</strong> any distribution is built
+(<code class="docutils literal notranslate"><span class="pre">infer.hpp:865</span></code>). A closed deterministic gate returns only its sentinel
+value, with probability one, and a gate whose observation is missing marks
+the field invalid — both without modelling the attribute at all
+(<code class="docutils literal notranslate"><span class="pre">infer.hpp:871</span></code>). A probabilistic gate reads the upstream attribute’s
+distribution instead, and an upstream that abstained makes this one abstain
+(<code class="docutils literal notranslate"><span class="pre">infer.hpp:825</span></code>).</p></li>
+<li><p>Only a field that applies is modelled. Each observed dimension is located
+(<code class="docutils literal notranslate"><span class="pre">infer.hpp:675</span></code>); one that cannot be located either continues on its
+stored fallback prior or aborts, per its declared rule (<code class="docutils literal notranslate"><span class="pre">infer.hpp:701</span></code>).</p></li>
+<li><p>With no upstream dimension the single row is read (<code class="docutils literal notranslate"><span class="pre">infer.hpp:733</span></code>); with
+upstream dimensions the answer is mixed over their distributions
+(<code class="docutils literal notranslate"><span class="pre">infer.hpp:735</span></code>).</p></li>
+<li><p>The distribution is normalised and the mask removes the values the physics
+forbids (<code class="docutils literal notranslate"><span class="pre">infer.hpp:148</span></code>, <code class="docutils literal notranslate"><span class="pre">infer.hpp:152</span></code>).</p></li>
+<li><p>The value is the largest entry of the final distribution (<code class="docutils literal notranslate"><span class="pre">infer.hpp:1120</span></code>);
+an abstaining attribute is returned as null, not as an error
+(<code class="docutils literal notranslate"><span class="pre">infer.hpp:1114</span></code>).</p></li>
+</ol>
+</section>
+<section id="when-this-engine-is-the-right-choice">
+<h2><span class="section-number">1.4. </span>When this engine is the right choice<a class="headerlink" href="#when-this-engine-is-the-right-choice" title="Link to this heading"></a></h2>
+<p>Choose it when the decision is a preference you can observe and correct, and an
+empty model is an acceptable start; <a class="reference internal" href="../guides/choose-engine.html"><span class="doc">Choosing an engine for this task</span></a> counts where
+the two engines disagree.</p>
+<p>The sentence to keep is this: a uniform prior is not a trained model. Every cell
+of a freshly built model holds the same count (<code class="docutils literal notranslate"><span class="pre">uniform_model.hpp:182</span></code>), so
+every prediction comes from the fallback row (<code class="docutils literal notranslate"><span class="pre">infer.hpp:128</span></code>) and the mode
+cannot leave the first declared value (<code class="docutils literal notranslate"><span class="pre">infer.hpp:177</span></code>). The model is valid,
+loadable and answerable; it has learned nothing.
+<a class="reference internal" href="../guides/load-a-bayes-model.html"><span class="doc">Loading a Bayes model</span></a> shows how to load one, and
+<a class="reference internal" href="../guides/apply-feedback.html"><span class="doc">Applying feedback</span></a> the first call that changes it.</p>
+</section>
+<section id="what-the-next-two-pages-cover">
+<h2><span class="section-number">1.5. </span>What the next two pages cover<a class="headerlink" href="#what-the-next-two-pages-cover" title="Link to this heading"></a></h2>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 1.2 </span><span class="caption-text">The chapter</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Page</p></th>
+<th class="head"><p>Question it answers</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="the-model.html"><span class="doc">What a Bayesian model is here</span></a></p></td>
+<td><p>what the artefact is: the schema, the two count arrays, what the loader
+checks, the uniform builder, and the identity of the pinned file</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="learning-from-feedback.html"><span class="doc">Learning from feedback: what one call changes</span></a></p></td>
+<td><p>what one feedback changes, how the increment is computed, where the call
+fails without saying so, and what a single call does not prove</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../reference/bayes.html"><span class="doc">Bayesian engine</span></a></p></td>
+<td><p>the entry points, their inputs and their error codes</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../evidence/boundaries.html"><span class="doc">What the library does not do</span></a></p></td>
+<td><p>every limit this method carries, with the assertion or the absence that
+pins it</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="what-this-page-does-not-claim">
+<h2><span class="section-number">1.6. </span>What this page does not claim<a class="headerlink" href="#what-this-page-does-not-claim" title="Link to this heading"></a></h2>
+<p>It does not claim that the Bayesian engine is more accurate than the rule engine,
+or that answers improve as counts accumulate: no page of this site reports an
+accuracy for either. It does not claim an answer is stable across feedback — the
+arrays are rewritten in place (<code class="docutils literal notranslate"><span class="pre">model.hpp:13</span></code>). It does not claim the inference
+path is allocation-free: every function in that header is inline and builds its
+distributions and candidate lists in <code class="docutils literal notranslate"><span class="pre">std::vector</span></code> and <code class="docutils literal notranslate"><span class="pre">std::map</span></code>
+(<code class="docutils literal notranslate"><span class="pre">infer.hpp:13</span></code>), and no allocation reading exists for that path. It does not
+repeat the limits that <a class="reference internal" href="../evidence/boundaries.html"><span class="doc">What the library does not do</span></a> lists with their pins.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../framework/glossary.html" class="btn btn-neutral float-left" title="9. Glossary" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="the-model.html" class="btn btn-neutral float-right" title="2. What a Bayesian model is here" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, HeT-FTI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

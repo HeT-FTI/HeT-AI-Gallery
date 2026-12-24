@@ -1,0 +1,548 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11. Adding a domain &mdash; xpert 0.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=db4ced98" />
+
+  
+    <link rel="shortcut icon" href="../_static/ALL_xpert_logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a58bc63e"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sidebar.js?v=cd59f2f2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="12. One load, step by step" href="walkthrough.html" />
+    <link rel="prev" title="10. Proving a pack is correct" href="verify-a-pack.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            xpert
+              <img src="../_static/ALL_xpert_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">1. Getting started: a first decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">2. Installing and consuming xpert</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">3. Architecture: observation, decision, feedback</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../framework/index.html">1. Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/core-abstractions.html">2. Core abstractions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/engines.html">3. Two engines: rule vs Bayesian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/vocabulary.html">4. Domain vocabulary and name bridging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/symbols.html">5. Symbols, units and frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/conventions.html">6. Conventions and error codes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/cost-model.html">7. What the zero-heap design costs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/fidelity.html">8. How much an example proves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/glossary.html">9. Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bayesian adaptation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/index.html">1. The Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/the-model.html">2. What a Bayesian model is here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/mathematics.html">3. The mathematics of a counted posterior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/learning-from-feedback.html">4. Learning from feedback: what one call changes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/adaptation-curves.html">5. What adaptation looks like over time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/simulated-behaviour.html">6. What the simulations show, and what they do not</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Domain examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/washing_machine.html">1. Washing machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dryer.html">2. Dryer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dishwasher.html">3. Dishwasher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/refrigerator.html">4. Refrigerator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/hvac_mode.html">5. Air conditioner</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/water_heater.html">6. Water heater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/irrigation.html">7. Irrigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ev_charging.html">8. EV charging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/maintenance.html">9. Maintenance decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/triage.html">10. Work-item triage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides by task</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">1. Guides by task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="choose-engine.html">2. Choosing an engine for this task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="write-a-rule-pack.html">3. Writing a rule pack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="load-a-bayes-model.html">4. Loading a Bayes model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="apply-feedback.html">5. Applying feedback</a></li>
+<li class="toctree-l1"><a class="reference internal" href="thresholds-and-safety.html">6. Thresholds and safety roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="c-and-cpp-callers.html">7. Calling the same kernel from C and from C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python-and-sil.html">8. What Python can do, and what it cannot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mcu-and-zero-heap.html">9. What must hold to run on an MCU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verify-a-pack.html">10. Proving a pack is correct</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">11. Adding a domain</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#the-task">11.1. The task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-you-need">11.2. What you need</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#a-minimal-program">11.3. A minimal program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#where-the-numbers-come-from">11.4. Where the numbers come from</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-it-goes-wrong">11.5. How it goes wrong</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#evidence">11.6. Evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#figure">11.7. Figure</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="walkthrough.html">12. One load, step by step</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/core.html">Core types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/rule.html">Rule engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bayes.html">Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/pack.html">Domain packs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/platform.html">Platform primitives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api.html">C and Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/examples.html">Domain examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Evidence and limits</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/capabilities.html">1. What each capability owes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/boundaries.html">2. What the library does not do</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/usage.html">3. The claim ledger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/verification.html">4. What has run, and what has not</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/mcu-soc.html">5. MCU and SoC benchmark status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compliance/index.html">6. Compliance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development and provenance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development/index.html">1. Development and provenance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/reproducing.html">2. Reproducing the numbers on this site</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/sop.html">3. Changing a page safely</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xpert</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">11. </span>Adding a domain</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guides/add-a-domain.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="adding-a-domain">
+<h1><span class="section-number">11. </span>Adding a domain<a class="headerlink" href="#adding-a-domain" title="Link to this heading"></a></h1>
+<p>A new domain is a header, two lines in one list, and eight files that already
+have a slot for it. The header is the easy half: the gates will tell you
+what you forgot, but only after you run them, and three items are invisible until
+something compiles them. This page is the checklist in the order that fails
+first. It does not answer how to write the decision table itself (that is
+<a class="reference internal" href="write-a-rule-pack.html"><span class="doc">Writing a rule pack</span></a>), and it does not claim that a domain which passes every
+gate decides correctly.</p>
+<table class="page-card docutils align-default" id="id1">
+<caption><span class="caption-number">Table 11.1 </span><span class="caption-text">Page card</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><strong>Audience</strong></p></td>
+<td><p>a contributor with a policy table and two dimensions to declare</p></td>
+<td><p><strong>Question</strong></p></td>
+<td><p>which files must I touch, and which of them does a gate notice?</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Before you start</strong></p></td>
+<td><p>one delivered example header to copy, a C++17 compiler, the ETL headers and
+the repository’s gates runnable locally</p></td>
+<td><p><strong>After this page</strong></p></td>
+<td><p>a declared domain that conforms, and a list of the six surfaces the
+registry turns on</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Evidence</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">domain-list-derived</span></code>, <code class="docutils literal notranslate"><span class="pre">f2-rule-decidable-from-c</span></code>,
+<code class="docutils literal notranslate"><span class="pre">interface-split-is-declared</span></code></p></td>
+<td><p><strong>Out of range</strong></p></td>
+<td><p>calibration and thresholds; no accuracy claim; see
+<a class="reference internal" href="../framework/fidelity.html"><span class="doc">How much an example proves</span></a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="the-task">
+<h2><span class="section-number">11.1. </span>The task<a class="headerlink" href="#the-task" title="Link to this heading"></a></h2>
+<p>Thirteen edits, in five groups. Three of them are in the same file and one of
+them is a JSON ledger that a contributor reliably forgets, because nothing about a
+header suggests it exists.</p>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 11.2 </span><span class="caption-text">The complete list</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 6.0%" />
+<col style="width: 46.0%" />
+<col style="width: 48.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>#</p></th>
+<th class="head"><p>What you write</p></th>
+<th class="head"><p>What notices it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">include/xpert/examples/&lt;domain&gt;.hpp</span></code> — enumerators, <code class="docutils literal notranslate"><span class="pre">evaluate</span></code>, the
+seven decision-table members, <code class="docutils literal notranslate"><span class="pre">manifest()</span></code>, <code class="docutils literal notranslate"><span class="pre">make_uniform_model()</span></code></p></td>
+<td><p>your compiler, then <code class="docutils literal notranslate"><span class="pre">check_rule_pack</span></code> / <code class="docutils literal notranslate"><span class="pre">check_bayes_pack</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">include/xpert/pack/domain_list.hpp</span></code> — the <code class="docutils literal notranslate"><span class="pre">#include</span></code> block</p></td>
+<td><p>the build, at the first use of the type name</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>the same file — one line appended to <code class="docutils literal notranslate"><span class="pre">RulePackList</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">domain_gate.py</span></code>, the rule that counts a registered rule pack once, and
+<code class="docutils literal notranslate"><span class="pre">xpert_rule_shape</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>the same file — one line appended to <code class="docutils literal notranslate"><span class="pre">BayesPackList</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">domain_gate.py</span></code>, the rule that requires one mirror file per registered
+pack, and <code class="docutils literal notranslate"><span class="pre">xpert_bayes_uniform_export</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_package/test/unit/f2_batchN_test.cpp</span></code> — the per-domain block</p></td>
+<td><p>the tests job</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_package/test/unit/f2_abi_test.cpp</span></code> — two hand-written id arrays</p></td>
+<td><p>the tests job, and only there: these arrays are not derived</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.github/project/claim-basis.json</span></code> — three entries per pack: the
+<code class="docutils literal notranslate"><span class="pre">safety_class</span></code> subject, the <code class="docutils literal notranslate"><span class="pre">fidelity</span></code> subject, and one per
+<code class="docutils literal notranslate"><span class="pre">claims[]</span></code> value</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">claim_gate.py</span></code>, the rule that reds a manifest declaration with no
+ledger row</p></td>
+</tr>
+<tr class="row-odd"><td><p>8–10</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">docs/sphinx/examples/&lt;domain&gt;.cxx</span></code> and its <code class="docutils literal notranslate"><span class="pre">.expected</span></code> and <code class="docutils literal notranslate"><span class="pre">.csv</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">docsexamples_gate.py</span></code>, the rules that require a transcript per program
+and compile each program</p></td>
+</tr>
+<tr class="row-even"><td><p>11</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">docs/sphinx/source/examples/&lt;domain&gt;.rst</span></code> — the ten canonical sections</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">domain_page_gate.py</span></code>, the rules that hold the page to its canonical
+sections, banner, table and figure</p></td>
+</tr>
+<tr class="row-odd"><td><p>12</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">docs/sphinx/source/index.rst</span></code> — one toctree line</p></td>
+<td><p>Sphinx, as a warning rather than an error</p></td>
+</tr>
+<tr class="row-even"><td><p>13</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">README.md</span></code> and <code class="docutils literal notranslate"><span class="pre">docs/sphinx/source/compliance/packs.rst</span></code> — the counts
+and the fidelity row</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">domain_gate.py</span></code>, the rule that substitutes the counts from the registry</p></td>
+</tr>
+</tbody>
+</table>
+<p>Four more artefacts are generated, never hand-edited:
+<code class="docutils literal notranslate"><span class="pre">docs/sphinx/source/_data/compliance/</span></code> (from <code class="docutils literal notranslate"><span class="pre">.github/project/docs/compliance.py</span></code>),
+the figure plus <code class="docutils literal notranslate"><span class="pre">figures.json</span></code> (from <code class="docutils literal notranslate"><span class="pre">docs/sphinx/examples/make_figures.py</span></code>),
+and the <code class="docutils literal notranslate"><span class="pre">.po</span></code> catalog (from <code class="docutils literal notranslate"><span class="pre">sphinx-intl</span> <span class="pre">update</span></code>).</p>
+<p>Item 7 is the one to budget time for. Three entries per pack: the safety class,
+the fidelity, and one per <code class="docutils literal notranslate"><span class="pre">claims[]</span></code> value. Omit them and the ledger rule reds with the
+exact manifest string it found no row for — a good error message arriving at the worst
+moment, after everything else is green.</p>
+</section>
+<section id="what-you-need">
+<h2><span class="section-number">11.2. </span>What you need<a class="headerlink" href="#what-you-need" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 66.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Header</p></th>
+<th class="head"><p>What it is responsible for</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/pack/domain_list.hpp</span></code></p></td>
+<td><p>the two registers. Appending a type here is what makes the domain exist for
+every by-id lookup in the library</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/pack/manifest.hpp</span></code></p></td>
+<td><p>id, version, safety class, fidelity, validity, and four declaration spans.
+<code class="docutils literal notranslate"><span class="pre">check_manifest_fields</span></code> reads all of them</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/pack/conformance.hpp</span></code></p></td>
+<td><p>exhaustiveness, label reachability, and the conservative-answer rule. It
+runs only for <code class="docutils literal notranslate"><span class="pre">Fidelity::Skeleton</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/pack/uniform_model.hpp</span></code></p></td>
+<td><p>the builder behind <code class="docutils literal notranslate"><span class="pre">make_uniform_model</span></code>. Every attribute it emits starts
+at <code class="docutils literal notranslate"><span class="pre">1.0f</span></code> per cell, frozen at <code class="docutils literal notranslate"><span class="pre">m0</span></code>, conservative index 0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/examples/dryer.hpp</span></code></p></td>
+<td><p>the delivered pair this page measures beside the new one: a rule pack and a
+Bayesian pack in one header, three lines of registry away from addressable</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="a-minimal-program">
+<h2><span class="section-number">11.3. </span>A minimal program<a class="headerlink" href="#a-minimal-program" title="Link to this heading"></a></h2>
+<p>The pack below is complete and unregistered on purpose — a domain added to the
+registry to teach would be counted as a delivered domain by
+<code class="docutils literal notranslate"><span class="pre">domain-list-derived</span></code>. The six questions are asked of it, and of a delivered
+pack, through library entry points only:</p>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-number">Code 11.1 </span><span class="caption-text">docs/sphinx/examples/add_domain.cxx — six surfaces, two packs</span><a class="headerlink" href="#id3" title="Link to this code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">kSurfaces</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;conform&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;infer&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;registry&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;rule-abi&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;bayes-registry&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;bayes-abi&quot;</span><span class="p">};</span>
+<span class="linenos"> 2</span><span class="k">constexpr</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">kSurfaceCount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="k">struct</span><span class="w"> </span><span class="nc">Answers</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 5</span><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">surface</span><span class="p">[</span><span class="n">kSurfaceCount</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">};</span>
+<span class="linenos"> 6</span><span class="p">};</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="c1">/// `&lt;domain&gt;_bayes` is the naming `domain.json` declares and `domain_gate.py` derives the</span>
+<span class="linenos"> 9</span><span class="c1">/// domain from.  Stripping the engine suffix is how the page talks about a domain rather</span>
+<span class="linenos">10</span><span class="c1">/// than about a pack.</span>
+<span class="linenos">11</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="nf">base_of</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">pack_id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">12</span><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">suffix</span><span class="p">(</span><span class="s">&quot;_rule&quot;</span><span class="p">);</span>
+<span class="linenos">13</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pack_id</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">suffix</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">pack_id</span><span class="p">.</span><span class="n">compare</span><span class="p">(</span><span class="n">pack_id</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">suffix</span><span class="p">.</span><span class="n">size</span><span class="p">(),</span><span class="w"> </span><span class="n">suffix</span><span class="p">.</span><span class="n">size</span><span class="p">(),</span><span class="w"> </span><span class="n">suffix</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">14</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">pack_id</span><span class="p">.</span><span class="n">substr</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">pack_id</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">suffix</span><span class="p">.</span><span class="n">size</span><span class="p">());</span>
+<span class="linenos">15</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos">16</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">pack_id</span><span class="p">;</span>
+<span class="linenos">17</span><span class="p">}</span>
+<span class="linenos">18</span>
+<span class="linenos">19</span><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">RulePack</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">BayesPack</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Answers</span><span class="w"> </span><span class="n">ask</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">20</span><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="nf">id</span><span class="p">(</span><span class="n">RulePack</span><span class="o">::</span><span class="n">manifest</span><span class="p">().</span><span class="n">id</span><span class="p">);</span>
+<span class="linenos">21</span><span class="w">    </span><span class="n">Answers</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+<span class="linenos">22</span><span class="w">    </span><span class="n">a</span><span class="p">.</span><span class="n">surface</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xpert</span><span class="o">::</span><span class="n">check_rule_pack</span><span class="o">&lt;</span><span class="n">RulePack</span><span class="o">&gt;</span><span class="p">().</span><span class="n">failures</span><span class="p">.</span><span class="n">empty</span><span class="p">();</span>
+<span class="linenos">23</span><span class="w">    </span><span class="n">a</span><span class="p">.</span><span class="n">surface</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xpert</span><span class="o">::</span><span class="n">bayes</span><span class="o">::</span><span class="n">infer</span><span class="p">(</span><span class="n">BayesPack</span><span class="o">::</span><span class="n">make_uniform_model</span><span class="p">(),</span><span class="w"> </span><span class="n">xpert</span><span class="o">::</span><span class="n">bayes</span><span class="o">::</span><span class="n">Json</span><span class="p">{}).</span><span class="n">has_value</span><span class="p">();</span>
+<span class="linenos">24</span><span class="w">    </span><span class="n">a</span><span class="p">.</span><span class="n">surface</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xpert</span><span class="o">::</span><span class="n">find_rule_manifest</span><span class="p">(</span><span class="n">id</span><span class="p">).</span><span class="n">has_value</span><span class="p">();</span>
+<span class="linenos">25</span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">shape</span><span class="p">[</span><span class="mi">8</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span>
+<span class="linenos">26</span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">dims</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">27</span><span class="w">    </span><span class="n">a</span><span class="p">.</span><span class="n">surface</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xpert_rule_shape</span><span class="p">(</span><span class="n">id</span><span class="p">.</span><span class="n">c_str</span><span class="p">(),</span><span class="w"> </span><span class="n">shape</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">dims</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">XPERT_OK</span><span class="p">;</span>
+<span class="linenos">28</span><span class="w">    </span><span class="n">a</span><span class="p">.</span><span class="n">surface</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xpert</span><span class="o">::</span><span class="n">find_bayes_manifest</span><span class="p">(</span><span class="n">base_of</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;_bayes&quot;</span><span class="p">).</span><span class="n">has_value</span><span class="p">();</span>
+<span class="linenos">29</span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">needed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">30</span><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">bayes_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">base_of</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;_bayes&quot;</span><span class="p">;</span>
+<span class="linenos">31</span><span class="w">    </span><span class="n">a</span><span class="p">.</span><span class="n">surface</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xpert_bayes_uniform_export</span><span class="p">(</span><span class="n">bayes_id</span><span class="p">.</span><span class="n">c_str</span><span class="p">(),</span><span class="w"> </span><span class="k">nullptr</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">needed</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">XPERT_OK</span><span class="p">;</span>
+<span class="linenos">32</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+<span class="linenos">33</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>It prints:</p>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-number">Code 11.2 </span><span class="caption-text">docs/sphinx/examples/add_domain.expected — the same six questions, two packs</span><a class="headerlink" href="#id4" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>add_domain: kettle_rule is declared in this program and in no list
+            dryer_rule is declared in a header and registered in domain_list.hpp
+        declared: conform=yes infer=yes registry=no rule-abi=no bayes-registry=no bayes-abi=no
+        registered: conform=yes infer=yes registry=yes rule-abi=yes bayes-registry=yes bayes-abi=yes
+lookup  find_rule_manifest(&quot;kettle_rule&quot;)=absent find_bayes_manifest(&quot;kettle_bayes&quot;)=absent
+lookup  find_rule_manifest(&quot;dryer_rule&quot;)=found find_bayes_manifest(&quot;dryer_bayes&quot;)=found
+model   kettle-uniform-v1 builds with 1 attribute(s); infer({}) -&gt; answered
+export  xpert_bayes_uniform_export(&quot;kettle_bayes&quot;) -&gt; XPERT_ERR_RANGE
+</pre></div>
+</div>
+</div>
+<p>Read the <code class="docutils literal notranslate"><span class="pre">declared</span></code> row against the <code class="docutils literal notranslate"><span class="pre">registered</span></code> one. Two surfaces are true
+before any registry edit; four are false, for one reason — the id is in no list.
+That is the difference between a header that compiles and a domain the library can
+address.</p>
+</section>
+<section id="where-the-numbers-come-from">
+<h2><span class="section-number">11.4. </span>Where the numbers come from<a class="headerlink" href="#where-the-numbers-come-from" title="Link to this heading"></a></h2>
+<p>Six is the number of surfaces because there are two dispatch paths and two
+lookups over two registers. <code class="docutils literal notranslate"><span class="pre">conform</span></code> and <code class="docutils literal notranslate"><span class="pre">infer</span></code> are the compile-time side;
+<code class="docutils literal notranslate"><span class="pre">registry</span></code> and <code class="docutils literal notranslate"><span class="pre">rule-abi</span></code> both mean “the id resolves”, once as a
+<code class="docutils literal notranslate"><span class="pre">std::optional&lt;PackManifest&gt;</span></code> and once as a <code class="docutils literal notranslate"><span class="pre">uint32_t</span></code> shape; and the last two
+do the same for the <code class="docutils literal notranslate"><span class="pre">&lt;domain&gt;_bayes</span></code> id. Splitting them is not padding: item 4
+of the checklist turns on the last two and nothing else, and a contributor who
+appends to <code class="docutils literal notranslate"><span class="pre">RulePackList</span></code> alone sees exactly half a green row.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">_bayes</span></code> suffix is load-bearing. <code class="docutils literal notranslate"><span class="pre">domain_gate.py</span></code> derives a domain by
+stripping <code class="docutils literal notranslate"><span class="pre">_rule</span></code> or <code class="docutils literal notranslate"><span class="pre">_bayes</span></code>, the ledger rule in <code class="docutils literal notranslate"><span class="pre">claim_gate.py</span></code> groups
+claims by the pack id, and <code class="docutils literal notranslate"><span class="pre">docs/compliance.py</span></code> writes one mirror file per id — so an id
+without the suffix becomes a domain of its own in the count, and the README’s
+number of delivered domains moves by one with no pack added.</p>
+<p>Three values are not numbers and are read from the manifest rather than
+restated: the safety class, the fidelity and the validity. All nine uncalibrated
+domains declare <code class="docutils literal notranslate"><span class="pre">ClassA</span></code> / <code class="docutils literal notranslate"><span class="pre">Skeleton</span></code> / <code class="docutils literal notranslate"><span class="pre">Unverified</span></code>, and the rendering
+rule in <code class="docutils literal notranslate"><span class="pre">claim_gate.py</span></code>
+renders the class as <code class="docutils literal notranslate"><span class="pre">Declared</span></code> because no board has measured one — so a new
+pack’s ledger entry is level 1, not a copy of a neighbour’s level 2.</p>
+</section>
+<section id="how-it-goes-wrong">
+<h2><span class="section-number">11.5. </span>How it goes wrong<a class="headerlink" href="#how-it-goes-wrong" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 36.0%" />
+<col style="width: 38.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Symptom</p></th>
+<th class="head"><p>Cause</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the header compiles, the tests pass, and <code class="docutils literal notranslate"><span class="pre">domain_gate.py</span></code> reds on a
+count</p></td>
+<td><p>the compliance mirror is generated from <code class="docutils literal notranslate"><span class="pre">PackManifest</span></code> and was not
+re-run, so <code class="docutils literal notranslate"><span class="pre">_data/compliance/packs/</span></code> describes fewer packs than
+<code class="docutils literal notranslate"><span class="pre">domain_list.hpp</span></code> registers. The mirror rule checks that direction
+precisely because
+<code class="docutils literal notranslate"><span class="pre">domain_list.hpp</span></code> is not a pinned source, so the mirror rule cannot see
+it</p></td>
+<td><p>run <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">.github/project/docs/compliance.py</span></code>, then
+<code class="docutils literal notranslate"><span class="pre">domain_gate.py</span></code>. That rule names the pack type with no mirror file</p></td>
+</tr>
+<tr class="row-odd"><td><p>every gate is green and the new page’s build raises</p></td>
+<td><p>the page carries <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">domain-prior::</span></code> for a Bayesian pack whose entry is
+absent from <code class="docutils literal notranslate"><span class="pre">priors.json</span></code>; the extension raises rather than degrading</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">&lt;domain&gt;_bayes</span> <span class="pre">docs/sphinx/source/_data/compliance/priors.json</span></code>.
+The entry is written by the same generator, so a missing one means the
+generator ran before the pack existed</p></td>
+</tr>
+<tr class="row-even"><td><p>the tests pass in your branch and <code class="docutils literal notranslate"><span class="pre">claim_gate.py</span></code> reds in CI</p></td>
+<td><p>a manifest <code class="docutils literal notranslate"><span class="pre">claims[]</span></code> value, or the <code class="docutils literal notranslate"><span class="pre">safety_class</span></code> / <code class="docutils literal notranslate"><span class="pre">fidelity</span></code>
+field, with no row in <code class="docutils literal notranslate"><span class="pre">claim-basis.json</span></code>. It is the only rule that reads
+the two files together</p></td>
+<td><p>run <code class="docutils literal notranslate"><span class="pre">claim_gate.py</span> <span class="pre">--check</span></code>. It prints the pack id and the exact
+declaration string it could not find a subject for</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert_rule_decide(&quot;&lt;domain&gt;_rule&quot;,</span> <span class="pre">…)</span></code> answers <code class="docutils literal notranslate"><span class="pre">XPERT_ERR_RANGE</span></code></p></td>
+<td><p>the pack declares <code class="docutils literal notranslate"><span class="pre">evaluate</span></code> but not the four members the dispatch
+probes — <code class="docutils literal notranslate"><span class="pre">input_dim_sizes</span></code>, <code class="docutils literal notranslate"><span class="pre">input_case</span></code>, <code class="docutils literal notranslate"><span class="pre">output_label</span></code>,
+<code class="docutils literal notranslate"><span class="pre">input_case_count</span></code>. Note that <code class="docutils literal notranslate"><span class="pre">is_rule_pack_v</span></code> is true either way: it
+asks about five member <em>type names</em> and nothing about behaviour</p></td>
+<td><p>call <code class="docutils literal notranslate"><span class="pre">xpert_rule_shape</span></code> first. If it refuses, the probe did not find the
+four members, and no index you pass will be interpreted</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="evidence">
+<h2><span class="section-number">11.6. </span>Evidence<a class="headerlink" href="#evidence" title="Link to this heading"></a></h2>
+<p>Three claim ids cover part of this page. <code class="docutils literal notranslate"><span class="pre">domain-list-derived</span></code> covers the
+statement that the counts come from the registry and that every prose surface is
+reconciled with it — that is what the three counting rules do, and it is why
+items 3, 4 and 13 are one mechanical chain rather than three manual edits. <code class="docutils literal notranslate"><span class="pre">f2-rule-decidable-from-c</span></code>
+covers the by-id dispatch this program calls for the delivered pack.
+<code class="docutils literal notranslate"><span class="pre">interface-split-is-declared</span></code> covers the split the page relies on: a rule pack
+is driven by an engine and a Bayesian pack is a schema read by free functions, so
+“both halves” is two artefacts in one header, not one object with two modes.</p>
+<p>No claim id covers the checklist itself, the six-surface count, or the requirement
+that each pack carry a ledger row — that last one is a rule in
+<code class="docutils literal notranslate"><span class="pre">claim_gate.py</span></code> and a paragraph here, and the rule is the enforceable half.
+This page does not claim that a domain which passes all thirteen items decides
+correctly: every generated artefact proves agreement with a declaration, and the
+declaration is what a human signed. It also does not claim that the unregistered
+pack above is a domain — it appears in no list, no manifest mirror and no count.</p>
+</section>
+<section id="figure">
+<h2><span class="section-number">11.7. </span>Figure<a class="headerlink" href="#figure" title="Link to this heading"></a></h2>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="../_images/OUT_add_domain_decision.png"><img alt="six surfaces against two packs, coloured by whether the surface is satisfied" src="../_images/OUT_add_domain_decision.png" width="900" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 11.1 </span><span class="caption-text">The same twelve cells the program prints. The bottom row is the pack this page
+declares and never registers; the top row is a delivered one. The four yellow
+cells are exactly items 3, 4 and the two <code class="docutils literal notranslate"><span class="pre">.hpp</span></code>-adjacent ones — appending two
+lines to <code class="docutils literal notranslate"><span class="pre">domain_list.hpp</span></code> turns all four, and nothing else does. It does not
+show a decision, a probability or a test result. A <code class="docutils literal notranslate"><span class="pre">yes</span></code> in the <code class="docutils literal notranslate"><span class="pre">conform</span></code>
+column means the declaration is self-consistent, which is what
+<code class="docutils literal notranslate"><span class="pre">check_rule_pack</span></code> measures and all that it measures.</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-number">Code 11.3 </span><span class="caption-text">docs/sphinx/examples/add_domain.csv — six surfaces, two packs, one answer each</span><a class="headerlink" href="#id6" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># xpert decision table v1
+# domain=add_domain
+# dims=surface:6,pack:2
+# values=surface:conform|infer|registry|rule-abi|bayes-registry|bayes-abi
+# values=pack:declared|registered
+# labels=yes|no
+case,d0,d1,label
+0,0,0,yes
+1,0,1,yes
+2,1,0,yes
+3,1,1,yes
+4,2,0,no
+5,2,1,yes
+6,3,0,no
+7,3,1,yes
+8,4,0,no
+9,4,1,yes
+10,5,0,no
+11,5,1,yes
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="verify-a-pack.html" class="btn btn-neutral float-left" title="10. Proving a pack is correct" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="walkthrough.html" class="btn btn-neutral float-right" title="12. One load, step by step" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, HeT-FTI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

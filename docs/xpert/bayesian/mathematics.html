@@ -1,0 +1,451 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3. The mathematics of a counted posterior &mdash; xpert 0.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=db4ced98" />
+
+  
+    <link rel="shortcut icon" href="../_static/ALL_xpert_logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a58bc63e"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      <script src="../_static/sidebar.js?v=cd59f2f2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="4. Learning from feedback: what one call changes" href="learning-from-feedback.html" />
+    <link rel="prev" title="2. What a Bayesian model is here" href="the-model.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            xpert
+              <img src="../_static/ALL_xpert_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">1. Getting started: a first decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">2. Installing and consuming xpert</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">3. Architecture: observation, decision, feedback</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../framework/index.html">1. Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/core-abstractions.html">2. Core abstractions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/engines.html">3. Two engines: rule vs Bayesian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/vocabulary.html">4. Domain vocabulary and name bridging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/symbols.html">5. Symbols, units and frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/conventions.html">6. Conventions and error codes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/cost-model.html">7. What the zero-heap design costs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/fidelity.html">8. How much an example proves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/glossary.html">9. Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bayesian adaptation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">1. The Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="the-model.html">2. What a Bayesian model is here</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">3. The mathematics of a counted posterior</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#the-model-as-a-probability-statement">3.1. The model, as a probability statement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-update">3.2. The update</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-m0-alpha-is-and-why-freezing-it-matters">3.3. What <code class="docutils literal notranslate"><span class="pre">m0_alpha</span></code> is, and why freezing it matters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#from-a-cell-to-a-distribution">3.4. From a cell to a distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-decision">3.5. The decision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-gate-is-not-part-of-the-posterior">3.6. The gate is not part of the posterior</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#missing-observations">3.7. Missing observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-many-observations-move-the-argmax">3.8. How many observations move the argmax</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-one-call-costs">3.9. What one call costs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-this-page-does-not-claim">3.10. What this page does not claim</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="learning-from-feedback.html">4. Learning from feedback: what one call changes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adaptation-curves.html">5. What adaptation looks like over time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulated-behaviour.html">6. What the simulations show, and what they do not</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Domain examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/washing_machine.html">1. Washing machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dryer.html">2. Dryer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dishwasher.html">3. Dishwasher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/refrigerator.html">4. Refrigerator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/hvac_mode.html">5. Air conditioner</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/water_heater.html">6. Water heater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/irrigation.html">7. Irrigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ev_charging.html">8. EV charging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/maintenance.html">9. Maintenance decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/triage.html">10. Work-item triage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides by task</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/index.html">1. Guides by task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/choose-engine.html">2. Choosing an engine for this task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/write-a-rule-pack.html">3. Writing a rule pack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/load-a-bayes-model.html">4. Loading a Bayes model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/apply-feedback.html">5. Applying feedback</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/thresholds-and-safety.html">6. Thresholds and safety roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/c-and-cpp-callers.html">7. Calling the same kernel from C and from C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/python-and-sil.html">8. What Python can do, and what it cannot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/mcu-and-zero-heap.html">9. What must hold to run on an MCU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/verify-a-pack.html">10. Proving a pack is correct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/add-a-domain.html">11. Adding a domain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/walkthrough.html">12. One load, step by step</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/core.html">Core types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/rule.html">Rule engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bayes.html">Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/pack.html">Domain packs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/platform.html">Platform primitives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api.html">C and Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/examples.html">Domain examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Evidence and limits</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/capabilities.html">1. What each capability owes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/boundaries.html">2. What the library does not do</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/usage.html">3. The claim ledger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/verification.html">4. What has run, and what has not</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/mcu-soc.html">5. MCU and SoC benchmark status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compliance/index.html">6. Compliance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development and provenance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development/index.html">1. Development and provenance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/reproducing.html">2. Reproducing the numbers on this site</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/sop.html">3. Changing a page safely</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xpert</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">3. </span>The mathematics of a counted posterior</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/bayesian/mathematics.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="the-mathematics-of-a-counted-posterior">
+<h1><span class="section-number">3. </span>The mathematics of a counted posterior<a class="headerlink" href="#the-mathematics-of-a-counted-posterior" title="Link to this heading"></a></h1>
+<p>This page states the method the Bayesian engine implements: what the model is as
+a probability object, what one feedback adds to it, how a distribution is built
+from it, how the distribution becomes one value, where the gate sits, and what
+the whole thing costs. Every displayed equation names the file and line that
+computes it, so a reader can check the claim instead of trusting it. The names
+are defined in <a class="reference internal" href="../framework/glossary.html"><span class="doc">Glossary</span></a>; the artefact is described in
+<a class="reference internal" href="the-model.html"><span class="doc">What a Bayesian model is here</span></a>; the consequences of a single call are in
+<a class="reference internal" href="learning-from-feedback.html"><span class="doc">Learning from feedback: what one call changes</span></a>.</p>
+<section id="the-model-as-a-probability-statement">
+<h2><span class="section-number">3.1. </span>The model, as a probability statement<a class="headerlink" href="#the-model-as-a-probability-statement" title="Link to this heading"></a></h2>
+<p>One target attribute answers one question: given the values of its conditioning
+dimensions, which of its output values is right? The engine treats the answer as
+a categorical draw, and the thing it learns is the parameter vector of that
+draw:</p>
+<div class="math notranslate nohighlight" id="equation-eq-likelihood">
+<span class="eqno">(3.1)<a class="headerlink" href="#equation-eq-likelihood" title="Link to this equation"></a></span>\[y \mid c \;\sim\; \mathrm{Categorical}(\theta_c),
+\qquad
+\theta_c \;\sim\; \mathrm{Dirichlet}\!\left(\alpha_{c,1}, \dots, \alpha_{c,K}\right),
+\qquad
+\alpha_{c,k} &gt; 0 .\]</div>
+<p>The likelihood is not written as a formula in the code; it is what the two
+operations add up to. Normalisation turns the concentration row into a
+categorical parameter vector (<code class="docutils literal notranslate"><span class="pre">infer.hpp:148</span></code>), and an update adds one
+realised value to it (<code class="docutils literal notranslate"><span class="pre">update.hpp:234</span></code>), which is the count a categorical
+observation contributes.</p>
+<p>The choice of a Dirichlet prior over a categorical likelihood is what makes the
+counts sufficient: the posterior is again Dirichlet, with the observation counts
+added to the prior counts one at a time. That is the whole learning rule, and it
+is why the entire learned state of a model is the array itself
+(<code class="docutils literal notranslate"><span class="pre">model.hpp:13</span></code>). The prior is conjugate, not merely convenient. The uniform
+builder starts every entry at one (<code class="docutils literal notranslate"><span class="pre">uniform_model.hpp:182</span></code>) and the update
+only ever adds one, so positivity holds for anything this library builds; the
+only runtime check on it is the total, which must be positive before it is
+divided by (<code class="docutils literal notranslate"><span class="pre">infer.hpp:144</span></code>).</p>
+<p>The entries of <code class="docutils literal notranslate"><span class="pre">alpha</span></code> are counts — concentrations, pseudo-counts — and not
+probabilities. A row <code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">5,</span> <span class="pre">1,</span> <span class="pre">1]</span></code> and a row <code class="docutils literal notranslate"><span class="pre">[2,</span> <span class="pre">10,</span> <span class="pre">2,</span> <span class="pre">2]</span></code> describe the
+same distribution; only the ratios matter, and the ratios are produced by
+division at inference time (<code class="docutils literal notranslate"><span class="pre">infer.hpp:148</span></code>). The array is two-dimensional,
+<code class="docutils literal notranslate"><span class="pre">[cells,</span> <span class="pre">K]</span></code>, exactly when conditioning dimensions exist: the update writes
+<code class="docutils literal notranslate"><span class="pre">cell</span> <span class="pre">*</span> <span class="pre">k</span> <span class="pre">+</span> <span class="pre">bin</span></code> (<code class="docutils literal notranslate"><span class="pre">update.hpp:234</span></code>), which is row-major indexing into such a
+table, and falls back to a flat <code class="docutils literal notranslate"><span class="pre">[K]</span></code> row when there are none
+(<code class="docutils literal notranslate"><span class="pre">update.hpp:236</span></code>).</p>
+<p>One “cell” is one assignment of the conditioning dimensions, flattened into a
+row index. The flattening is the usual row-major one:</p>
+<div class="math notranslate nohighlight" id="equation-eq-cell">
+<span class="eqno">(3.2)<a class="headerlink" href="#equation-eq-cell" title="Link to this equation"></a></span>\[c \;=\; \sum_{d=1}^{n} i_d \prod_{e&gt;d} D_e ,\]</div>
+<p>where <span class="math notranslate nohighlight">\(i_d \in [0, D_d)\)</span> is the located index of dimension <span class="math notranslate nohighlight">\(d\)</span> and
+<span class="math notranslate nohighlight">\(D_d\)</span> its size. <code class="docutils literal notranslate"><span class="pre">ravel</span></code> computes exactly this product-accumulate form
+(<code class="docutils literal notranslate"><span class="pre">infer.hpp:36</span></code>).</p>
+</section>
+<section id="the-update">
+<h2><span class="section-number">3.2. </span>The update<a class="headerlink" href="#the-update" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">apply_feedback</span></code> walks the selection set, maps each selected value to a support
+index <span class="math notranslate nohighlight">\(b\)</span> (<code class="docutils literal notranslate"><span class="pre">update.hpp:174</span></code>), and refuses the whole attribute when the
+value is not in the support (<code class="docutils literal notranslate"><span class="pre">update.hpp:175</span></code>). A selection equal to the gate’s
+sentinel value is dropped before either write (<code class="docutils literal notranslate"><span class="pre">update.hpp:169</span></code>), so the
+sentinel never accumulates count. For every selection that survives, two writes
+may happen.</p>
+<p>The first write moves the cell the observation locates:</p>
+<div class="math notranslate nohighlight" id="equation-eq-update-alpha">
+<span class="eqno">(3.3)<a class="headerlink" href="#equation-eq-update-alpha" title="Link to this equation"></a></span>\[\alpha_{c,b} \;\leftarrow\; \alpha_{c,b} + 1 ,
+\qquad c = \mathrm{ravel}(i),\]</div>
+<p>and it happens only when every observed and upstream dimension could be located
+(<code class="docutils literal notranslate"><span class="pre">update.hpp:222</span></code>); the increment itself is a literal <code class="docutils literal notranslate"><span class="pre">1.0f</span></code> at
+<code class="docutils literal notranslate"><span class="pre">update.hpp:234</span></code> for the two-dimensional table and <code class="docutils literal notranslate"><span class="pre">update.hpp:236</span></code> for the
+flat row.</p>
+<p>The second write moves the fallback row:</p>
+<div class="math notranslate nohighlight" id="equation-eq-update-m0">
+<span class="eqno">(3.4)<a class="headerlink" href="#equation-eq-update-m0" title="Link to this equation"></a></span>\[m_b \;\leftarrow\; m_b + 1
+\qquad\text{unless } \mathtt{m0\_frozen} \text{ is declared.}\]</div>
+<p>The guard is <code class="docutils literal notranslate"><span class="pre">update.hpp:185</span></code> and the write is <code class="docutils literal notranslate"><span class="pre">update.hpp:188</span></code>. Two
+properties of that write are easy to miss and both are load-bearing. It runs
+before the cell is located, so a feedback whose observation is missing still
+increments the fallback row; and it is guarded by a flag rather than by the
+presence of a cell, so the two arrays are not updated together.</p>
+</section>
+<section id="what-m0-alpha-is-and-why-freezing-it-matters">
+<h2><span class="section-number">3.3. </span>What <code class="docutils literal notranslate"><span class="pre">m0_alpha</span></code> is, and why freezing it matters<a class="headerlink" href="#what-m0-alpha-is-and-why-freezing-it-matters" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">m0_alpha</span></code> is the distribution the attribute falls back to when the
+observation cannot be located: the answer for “I do not know the conditions”.
+The safety argument of the whole engine is that this row is the declared
+conservative distribution, so unknown input yields the safest output. If that
+row learned from feedback, the argument would quietly invert: after enough
+corrections the “unknown input” answer would be whatever the corrections
+preferred, and the invariant would hold only until the first user disagreed with
+it. Declaring <code class="docutils literal notranslate"><span class="pre">m0_frozen</span></code> is what separates the two: the observed cell
+continues to learn (<code class="docutils literal notranslate"><span class="pre">alpha</span></code> is untouched by the flag), while the
+missing-observation answer stops moving. The claim ids
+<code class="docutils literal notranslate"><span class="pre">f2-bayes-frozen-fallback</span></code> and <code class="docutils literal notranslate"><span class="pre">dishwasher_bayes-uniform-prior-fallback</span></code>
+cover the two halves of that statement, and
+<code class="docutils literal notranslate"><span class="pre">docs/sphinx/examples/apply_feedback.expected</span></code> shows both: the frozen lane
+answers <code class="docutils literal notranslate"><span class="pre">glass40</span></code> at every step, the unfrozen lane answers <code class="docutils literal notranslate"><span class="pre">intensive70</span></code>
+after a single call.</p>
+</section>
+<section id="from-a-cell-to-a-distribution">
+<h2><span class="section-number">3.4. </span>From a cell to a distribution<a class="headerlink" href="#from-a-cell-to-a-distribution" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">cell_dist</span></code> turns a row of counts into a probability vector. First it
+normalises:</p>
+<div class="math notranslate nohighlight" id="equation-eq-posterior">
+<span class="eqno">(3.5)<a class="headerlink" href="#equation-eq-posterior" title="Link to this equation"></a></span>\[q_k \;=\; \frac{\alpha_{c,k}}{\sum_{j=1}^{K} \alpha_{c,j}} .\]</div>
+<p>The denominator is accumulated at <code class="docutils literal notranslate"><span class="pre">infer.hpp:141</span></code> and the division is
+<code class="docutils literal notranslate"><span class="pre">infer.hpp:148</span></code>; a non-positive total is refused as
+<code class="docutils literal notranslate"><span class="pre">XPERT_ERR_STATE_CORRUPT</span></code> (<code class="docutils literal notranslate"><span class="pre">infer.hpp:144</span></code>), because the normalisation
+that must follow would divide by zero.</p>
+<p>A cell may hold no evidence, in which case the fallback row is used instead:</p>
+<div class="math notranslate nohighlight" id="equation-eq-cell-dist">
+<span class="eqno">(3.6)<a class="headerlink" href="#equation-eq-cell-dist" title="Link to this equation"></a></span>\[\begin{split}q^{(0)}_k \;=\;
+\begin{cases}
+  \dfrac{m_k}{\sum_{j} m_j}, &amp; \text{if } \mathrm{empty}(c) \text{ and } m \text{ exists},\\[2ex]
+  \dfrac{\alpha_{c,k}}{\sum_{j} \alpha_{c,j}}, &amp; \text{otherwise}.
+\end{cases}\end{split}\]</div>
+<p>The branch is taken at <code class="docutils literal notranslate"><span class="pre">infer.hpp:132</span></code>, the fallback copy is
+<code class="docutils literal notranslate"><span class="pre">infer.hpp:135</span></code>, and the ordinary branch is <code class="docutils literal notranslate"><span class="pre">infer.hpp:140</span></code>.</p>
+<p>“Empty” has a precise meaning here that is not “all counts are zero”: a cell is
+empty when all of its entries are equal (<code class="docutils literal notranslate"><span class="pre">infer.hpp:97</span></code>, comparison at
+<code class="docutils literal notranslate"><span class="pre">infer.hpp:105</span></code>). A row of <code class="docutils literal notranslate"><span class="pre">[3,</span> <span class="pre">3,</span> <span class="pre">3]</span></code> is as empty as a row of <code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">1,</span> <span class="pre">1]</span></code>,
+because in both the evidence is uniform. A single feedback to any bin makes the
+row non-uniform, and from that call onward the cell stops falling back.</p>
+<p>Finally the legality mask is applied and the result renormalised:</p>
+<div class="math notranslate nohighlight" id="equation-eq-mask">
+<span class="eqno">(3.7)<a class="headerlink" href="#equation-eq-mask" title="Link to this equation"></a></span>\[r_k \;=\; \frac{q^{(0)}_k \, M_{c,k}}{\sum_{j} q^{(0)}_j \, M_{c,j}},
+\qquad M_{c,k} \in \{0, 1\},\]</div>
+<p>with the multiplication at <code class="docutils literal notranslate"><span class="pre">infer.hpp:157</span></code>, the zero-total refusal
+<code class="docutils literal notranslate"><span class="pre">XPERT_ERR_STATE_CORRUPT</span></code> at <code class="docutils literal notranslate"><span class="pre">infer.hpp:160</span></code>, and the second division at
+<code class="docutils literal notranslate"><span class="pre">infer.hpp:164</span></code>. The mask is applied after the posterior, not folded into it:
+a count can be added to a masked bin and the mask still removes it here.</p>
+</section>
+<section id="the-decision">
+<h2><span class="section-number">3.5. </span>The decision<a class="headerlink" href="#the-decision" title="Link to this heading"></a></h2>
+<p>Inference returns the largest entry of the masked, normalised vector:</p>
+<div class="math notranslate nohighlight" id="equation-eq-decision">
+<span class="eqno">(3.8)<a class="headerlink" href="#equation-eq-decision" title="Link to this equation"></a></span>\[\hat{y} \;=\; \mathrm{support}\!\left[\,\min\left\{k : r_k = \max_{j} r_j\right\}\,\right] .\]</div>
+<p>The call is <code class="docutils literal notranslate"><span class="pre">infer.hpp:1120</span></code>; the comparison lives in <code class="docutils literal notranslate"><span class="pre">argmax_index</span></code> and is
+strict, so the scan keeps the first index of a tie (<code class="docutils literal notranslate"><span class="pre">infer.hpp:177</span></code>). The
+order of the values is therefore part of the decision, and
+<code class="docutils literal notranslate"><span class="pre">support.conservative_index</span></code> is the declaration that says so: the uniform
+builder writes it as zero (<code class="docutils literal notranslate"><span class="pre">uniform_model.hpp:168</span></code>), and the pack conformance
+check refuses a model that declares any other index, because the uniform
+fallback’s argmax is <code class="docutils literal notranslate"><span class="pre">support[0]</span></code> and that value must be the conservative one
+(<code class="docutils literal notranslate"><span class="pre">conformance.hpp:321</span></code>). Inference never reads the field — the tie rule
+decides — but the declaration is what stops the ordering from being an accident
+that a reordered category list could quietly reverse.</p>
+</section>
+<section id="the-gate-is-not-part-of-the-posterior">
+<h2><span class="section-number">3.6. </span>The gate is not part of the posterior<a class="headerlink" href="#the-gate-is-not-part-of-the-posterior" title="Link to this heading"></a></h2>
+<p>A gated attribute answers a different question, and the gate runs before any
+distribution exists. <code class="docutils literal notranslate"><span class="pre">eval_deterministic_gate</span></code> is called at <code class="docutils literal notranslate"><span class="pre">infer.hpp:865</span></code>;
+<code class="docutils literal notranslate"><span class="pre">conditional_dist</span></code> is called at <code class="docutils literal notranslate"><span class="pre">infer.hpp:876</span></code>, after it. The composition
+is piecewise, not a probability:</p>
+<div class="math notranslate nohighlight" id="equation-eq-gate">
+<span class="eqno">(3.9)<a class="headerlink" href="#equation-eq-gate" title="Link to this equation"></a></span>\[\begin{split}\hat{y} \;=\;
+\begin{cases}
+  \text{abstain}, &amp; \text{the gate's field is missing or unavailable},\\
+  \mathtt{else\_value}, &amp; \text{the predicate is false},\\
+  \arg\max_k r_k, &amp; \text{the predicate is true},
+\end{cases}\end{split}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\arg\max_k r_k\)</span> is the rule of <a class="reference internal" href="#equation-eq-decision">(3.8)</a>, the predicate is
+the <code class="docutils literal notranslate"><span class="pre">positive_when</span></code> triple evaluated by <code class="docutils literal notranslate"><span class="pre">infer.hpp:742</span></code>, a missing field and
+an unavailable wrapper both refuse at <code class="docutils literal notranslate"><span class="pre">infer.hpp:752</span></code> and <code class="docutils literal notranslate"><span class="pre">infer.hpp:756</span></code>,
+and a closed gate returns the sentinel with probability one at <code class="docutils literal notranslate"><span class="pre">infer.hpp:872</span></code>
+without consulting <code class="docutils literal notranslate"><span class="pre">alpha</span></code> at all. An open gate prepends the same sentinel
+with probability zero (<code class="docutils literal notranslate"><span class="pre">infer.hpp:885</span></code>), so it cannot win. The uniform
+fallback cannot leak into a closed gate, and the predicate is schema rather than
+a count, so learning cannot open one.</p>
+</section>
+<section id="missing-observations">
+<h2><span class="section-number">3.7. </span>Missing observations<a class="headerlink" href="#missing-observations" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">conditional_dist</span></code> decides three cases, and the third is not a distribution at
+all:</p>
+<div class="math notranslate nohighlight" id="equation-eq-missing">
+<span class="eqno">(3.10)<a class="headerlink" href="#equation-eq-missing" title="Link to this equation"></a></span>\[\begin{split}D(\mathrm{obs}) \;=\;
+\begin{cases}
+  \mathrm{cell\_dist}\!\left(\mathrm{ravel}(i)\right),
+    &amp; \text{no dimension missing},\\[1ex]
+  \mathrm{m0\_fallback}(\mathrm{obs}),
+    &amp; \text{missing} \neq \emptyset \text{ and every rule is } \mathtt{m0\_fallback},\\[1ex]
+  \text{abstain } (\mathtt{XPERT\_ERR\_FEEDBACK\_RANGE}),
+    &amp; \text{some rule is } \mathtt{safe\_abstain} \text{ or empty}.
+\end{cases}\end{split}\]</div>
+<p>The single-cell branch is <code class="docutils literal notranslate"><span class="pre">infer.hpp:733</span></code>, taken when there is no upstream
+dimension (<code class="docutils literal notranslate"><span class="pre">infer.hpp:721</span></code>); the fallback branch is <code class="docutils literal notranslate"><span class="pre">infer.hpp:709</span></code>; the two
+refusals are <code class="docutils literal notranslate"><span class="pre">infer.hpp:701</span></code> and <code class="docutils literal notranslate"><span class="pre">infer.hpp:704</span></code>. The fallback branch does
+not merely copy <code class="docutils literal notranslate"><span class="pre">m0_alpha</span></code>: it takes the minimum of the mask over every value
+of the missing dimensions, so only bins legal under all of them survive
+(<code class="docutils literal notranslate"><span class="pre">infer.hpp:417</span></code>). A dimension declared without a rule is
+not “probably fine”; it is an abstention, and the caller sees a null answer.</p>
+<p>Two qualifications keep the case analysis honest. A gated or conditioned
+attribute may hold an upstream dimension, in which case the present-observation
+branch is not one cell but an average of cells weighted by the upstream
+distribution (<code class="docutils literal notranslate"><span class="pre">infer.hpp:735</span></code>). And the request validator refuses a missing
+hard dimension before <code class="docutils literal notranslate"><span class="pre">conditional_dist</span></code> is reached at all
+(<code class="docutils literal notranslate"><span class="pre">infer.hpp:1042</span></code>), so the three cases above are the cases that survive
+validation.</p>
+</section>
+<section id="how-many-observations-move-the-argmax">
+<h2><span class="section-number">3.8. </span>How many observations move the argmax<a class="headerlink" href="#how-many-observations-move-the-argmax" title="Link to this heading"></a></h2>
+<p>The update and the decision together give a crossover that can be computed
+exactly. Take a cell whose row is uniform at one, inject an expert prior of
+strength <span class="math notranslate nohighlight">\(s\)</span> on bin <span class="math notranslate nohighlight">\(k^\star\)</span> — <code class="docutils literal notranslate"><span class="pre">inject_direct_prior</span></code> writes
+<code class="docutils literal notranslate"><span class="pre">base_prior</span> <span class="pre">+</span> <span class="pre">prior_strength</span></code> at the preferred index and <code class="docutils literal notranslate"><span class="pre">base_prior</span></code>
+everywhere else (<code class="docutils literal notranslate"><span class="pre">prior.hpp:30</span></code>) — and then feed the rival bin <span class="math notranslate nohighlight">\(b\)</span>
+repeatedly. After <span class="math notranslate nohighlight">\(n\)</span> calls the rival holds <span class="math notranslate nohighlight">\(1 + n\)</span> and the
+preferred bin holds <span class="math notranslate nohighlight">\(1 + s\)</span>. Because the comparison of <a class="reference internal" href="#equation-eq-decision">(3.8)</a>
+is strict, the rival wins only when</p>
+<div class="math notranslate nohighlight" id="equation-eq-crossover">
+<span class="eqno">(3.11)<a class="headerlink" href="#equation-eq-crossover" title="Link to this equation"></a></span>\[1 + n \;&gt;\; 1 + s
+\quad\Longleftrightarrow\quad
+n \;&gt;\; s
+\quad\Longrightarrow\quad
+n_{\min} \;=\; \lfloor s \rfloor + 1 .\]</div>
+<p>The inequality is the increment of <a class="reference internal" href="#equation-eq-update-alpha">(3.3)</a> (<code class="docutils literal notranslate"><span class="pre">update.hpp:234</span></code>)
+read against the strict comparison of <a class="reference internal" href="#equation-eq-decision">(3.8)</a> (<code class="docutils literal notranslate"><span class="pre">infer.hpp:177</span></code>).
+Equality is a tie, and a tie goes to the lower index, so <span class="math notranslate nohighlight">\(n = s\)</span> still
+answers the preferred value. The fixture in
+<code class="docutils literal notranslate"><span class="pre">docs/sphinx/examples/apply_feedback.expected</span></code> is the check: with
+<code class="docutils literal notranslate"><span class="pre">prior_strength</span> <span class="pre">=</span> <span class="pre">4</span></code> the row starts at <code class="docutils literal notranslate"><span class="pre">[1</span> <span class="pre">5</span> <span class="pre">1</span> <span class="pre">1]</span></code>, and the rival
+<code class="docutils literal notranslate"><span class="pre">intensive70</span></code> at index 3 needs <span class="math notranslate nohighlight">\(4 + 1 = 5\)</span> calls. At <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">4</span></code> the row is
+<code class="docutils literal notranslate"><span class="pre">[1</span> <span class="pre">5</span> <span class="pre">1</span> <span class="pre">5]</span></code>, a tie between index 1 and index 3, and the answer is still
+<code class="docutils literal notranslate"><span class="pre">eco50</span></code>; at <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">5</span></code> the row is <code class="docutils literal notranslate"><span class="pre">[1</span> <span class="pre">5</span> <span class="pre">1</span> <span class="pre">6]</span></code> and the answer is
+<code class="docutils literal notranslate"><span class="pre">intensive70</span></code>. Five calls, not one, and not six.</p>
+<p>The same inequality explains the other lanes of the fixture: with no expert
+prior, <span class="math notranslate nohighlight">\(s = 0\)</span>, so one call suffices; and with <code class="docutils literal notranslate"><span class="pre">m0_frozen</span></code> false the
+fallback row starts uniform, so a single call moves it as well.</p>
+</section>
+<section id="what-one-call-costs">
+<h2><span class="section-number">3.9. </span>What one call costs<a class="headerlink" href="#what-one-call-costs" title="Link to this heading"></a></h2>
+<p>The counts live in the model and are loaded once; a feedback rewrites them in
+place and copies nothing (<code class="docutils literal notranslate"><span class="pre">model.hpp:13</span></code>). Inference is where allocation
+happens: <code class="docutils literal notranslate"><span class="pre">infer</span></code> declares a <code class="docutils literal notranslate"><span class="pre">std::map&lt;std::string,</span> <span class="pre">AttrDist&gt;</span></code> for the
+per-attribute results (<code class="docutils literal notranslate"><span class="pre">infer.hpp:1099</span></code>), and each <code class="docutils literal notranslate"><span class="pre">cell_dist</span></code> call builds a
+<code class="docutils literal notranslate"><span class="pre">std::vector&lt;float&gt;</span></code> for the distribution (<code class="docutils literal notranslate"><span class="pre">infer.hpp:145</span></code>). The header’s
+own note says the same thing: no fixed-size array appears in it
+(<code class="docutils literal notranslate"><span class="pre">infer.hpp:13</span></code>). The Bayesian path is therefore not allocation-free, and this
+page does not claim it is; <a class="reference internal" href="../framework/cost-model.html"><span class="doc">What the zero-heap design costs</span></a> states which
+entry point allocates what, and nothing in the repository measures the total for
+one inference call.</p>
+</section>
+<section id="what-this-page-does-not-claim">
+<h2><span class="section-number">3.10. </span>What this page does not claim<a class="headerlink" href="#what-this-page-does-not-claim" title="Link to this heading"></a></h2>
+<p>It does not claim that the posterior converges, that the counts are independent
+observations, or that the argmax is correct — a count records a correction, not
+a truth, and the fixture shows the arithmetic of the update rather than the
+quality of the answer. It does not claim the equations above are the only
+computation in the path: the gate, the mask, the upstream marginalisation and
+the request validator each add a branch, and each is cited where it appears. It
+does not restate the limits that <a class="reference internal" href="../evidence/boundaries.html"><span class="doc">What the library does not do</span></a> lists with their
+pins.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="the-model.html" class="btn btn-neutral float-left" title="2. What a Bayesian model is here" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="learning-from-feedback.html" class="btn btn-neutral float-right" title="4. Learning from feedback: what one call changes" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, HeT-FTI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

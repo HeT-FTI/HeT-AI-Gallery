@@ -1,0 +1,606 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5. What adaptation looks like over time &mdash; xpert 0.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=db4ced98" />
+
+  
+    <link rel="shortcut icon" href="../_static/ALL_xpert_logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a58bc63e"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sidebar.js?v=cd59f2f2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="6. What the simulations show, and what they do not" href="simulated-behaviour.html" />
+    <link rel="prev" title="4. Learning from feedback: what one call changes" href="learning-from-feedback.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            xpert
+              <img src="../_static/ALL_xpert_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">1. Getting started: a first decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">2. Installing and consuming xpert</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">3. Architecture: observation, decision, feedback</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../framework/index.html">1. Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/core-abstractions.html">2. Core abstractions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/engines.html">3. Two engines: rule vs Bayesian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/vocabulary.html">4. Domain vocabulary and name bridging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/symbols.html">5. Symbols, units and frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/conventions.html">6. Conventions and error codes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/cost-model.html">7. What the zero-heap design costs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/fidelity.html">8. How much an example proves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/glossary.html">9. Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bayesian adaptation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">1. The Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="the-model.html">2. What a Bayesian model is here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mathematics.html">3. The mathematics of a counted posterior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="learning-from-feedback.html">4. Learning from feedback: what one call changes</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">5. What adaptation looks like over time</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#three-lanes-in-one-domain">5.1. Three lanes in one domain</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#three-domains-in-one-panel">5.2. Three domains in one panel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#which-three-domains-and-why-these-inputs">5.3. Which three domains, and why these inputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-measurement-itself">5.4. The measurement itself</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-safety-case-where-adaptation-is-not-allowed">5.5. The safety case: where adaptation is not allowed</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-the-figures-do-not-show">5.6. What the figures do not show</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="simulated-behaviour.html">6. What the simulations show, and what they do not</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Domain examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/washing_machine.html">1. Washing machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dryer.html">2. Dryer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dishwasher.html">3. Dishwasher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/refrigerator.html">4. Refrigerator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/hvac_mode.html">5. Air conditioner</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/water_heater.html">6. Water heater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/irrigation.html">7. Irrigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ev_charging.html">8. EV charging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/maintenance.html">9. Maintenance decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/triage.html">10. Work-item triage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides by task</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/index.html">1. Guides by task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/choose-engine.html">2. Choosing an engine for this task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/write-a-rule-pack.html">3. Writing a rule pack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/load-a-bayes-model.html">4. Loading a Bayes model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/apply-feedback.html">5. Applying feedback</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/thresholds-and-safety.html">6. Thresholds and safety roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/c-and-cpp-callers.html">7. Calling the same kernel from C and from C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/python-and-sil.html">8. What Python can do, and what it cannot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/mcu-and-zero-heap.html">9. What must hold to run on an MCU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/verify-a-pack.html">10. Proving a pack is correct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/add-a-domain.html">11. Adding a domain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/walkthrough.html">12. One load, step by step</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/core.html">Core types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/rule.html">Rule engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bayes.html">Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/pack.html">Domain packs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/platform.html">Platform primitives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api.html">C and Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/examples.html">Domain examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Evidence and limits</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/capabilities.html">1. What each capability owes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/boundaries.html">2. What the library does not do</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/usage.html">3. The claim ledger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/verification.html">4. What has run, and what has not</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/mcu-soc.html">5. MCU and SoC benchmark status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compliance/index.html">6. Compliance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development and provenance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development/index.html">1. Development and provenance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/reproducing.html">2. Reproducing the numbers on this site</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/sop.html">3. Changing a page safely</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xpert</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">5. </span>What adaptation looks like over time</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/bayesian/adaptation-curves.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="what-adaptation-looks-like-over-time">
+<h1><span class="section-number">5. </span>What adaptation looks like over time<a class="headerlink" href="#what-adaptation-looks-like-over-time" title="Link to this heading"></a></h1>
+<p>A table can state that the rule engine never changes and the model does; it cannot show it.
+The difference between the two methods is a shape, and this page draws it: eight rounds of
+the same correction, applied to one fixed input, in three domains. The rule lane is a
+horizontal line because <code class="docutils literal notranslate"><span class="pre">evaluate()</span></code> is a pure function of its input — it is re-asked every
+round and returns the same value every time (<code class="docutils literal notranslate"><span class="pre">dishwasher.hpp:101</span></code>, <code class="docutils literal notranslate"><span class="pre">dryer.hpp:106</span></code>). The
+Bayesian lane climbs because each round adds one count to the cell the observation locates
+(<code class="docutils literal notranslate"><span class="pre">update.hpp:234</span></code>), and the mass on the value the human keeps asking for rises with it. One
+lane is flat for a different reason, and it is the most important line on the first figure:
+where the model declares <code class="docutils literal notranslate"><span class="pre">m0_frozen</span></code> and the observation is missing, the answer cannot move
+(<code class="docutils literal notranslate"><span class="pre">update.hpp:185</span></code>), however many corrections arrive.</p>
+<section id="three-lanes-in-one-domain">
+<h2><span class="section-number">5.1. </span>Three lanes in one domain<a class="headerlink" href="#three-lanes-in-one-domain" title="Link to this heading"></a></h2>
+<p>The first panel uses one cell of the dishwasher pack — ceramic ware, medium soil — and one
+question: the human wants <code class="docutils literal notranslate"><span class="pre">normal65</span></code> every round. Three series share that input.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/OUT_dishwasher_lanes_trend.png"><img alt="three curves over eight feedback rounds — a rule that never moves, a posterior that climbs, and a frozen fallback that cannot move" src="../_images/OUT_dishwasher_lanes_trend.png" width="900" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 5.1 </span><span class="caption-text">The dashed line is the rule engine: it answers <code class="docutils literal notranslate"><span class="pre">normal65</span></code> at all nine points because the
+input does not change and nothing in the call path can remember anything. The solid line is
+the Bayesian posterior on <code class="docutils literal notranslate"><span class="pre">normal65</span></code>: it starts at <code class="docutils literal notranslate"><span class="pre">0.2500</span></code> — one of four values under a
+uniform prior (<code class="docutils literal notranslate"><span class="pre">uniform_model.hpp:182</span></code>) — and reaches <code class="docutils literal notranslate"><span class="pre">0.7500</span></code> after eight corrections.
+The dotted line is the same engine with no observation, and it stays at <code class="docutils literal notranslate"><span class="pre">0.2500</span></code> while the
+corrections pile up behind it. The vertical dotted line marks round 1, where the argmax
+first equals the asked-for value. <strong>What the figure proves is the shape, not the height</strong>:
+a method with no memory draws a horizontal line, a method with a counted posterior draws a
+rising one, and a frozen fallback draws a horizontal line even though its table is being
+written beside it.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>The middle curve is the posterior mass, read from <code class="docutils literal notranslate"><span class="pre">infer</span></code>’s <code class="docutils literal notranslate"><span class="pre">dists</span></code> before that round’s
+feedback is applied, not from the answer the engine returned. That distinction is why the
+dashed and solid lines are not on the same scale: a rule has no distribution, so its value is
+a point mass — <code class="docutils literal notranslate"><span class="pre">1.0000</span></code> when its answer is the asked-for value and <code class="docutils literal notranslate"><span class="pre">0.0000</span></code> when it is not.</p>
+</section>
+<section id="three-domains-in-one-panel">
+<h2><span class="section-number">5.2. </span>Three domains in one panel<a class="headerlink" href="#three-domains-in-one-panel" title="Link to this heading"></a></h2>
+<p>The second panel repeats the comparison across the three packs at once, so the curves do not
+all start at the same height. Each pack declares a different number of output values — four
+for the dishwasher program, three for the dryer temperature, four for the charging plan — and
+a uniform prior therefore puts <code class="docutils literal notranslate"><span class="pre">1/4</span></code>, <code class="docutils literal notranslate"><span class="pre">1/3</span></code> and <code class="docutils literal notranslate"><span class="pre">1/4</span></code> on the asked-for value at round 0.</p>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../_images/OUT_domain_fan_trend.png"><img alt="six curves over eight feedback rounds, three rule lanes at one and three posteriors climbing from different starting heights" src="../_images/OUT_domain_fan_trend.png" width="900" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 5.2 </span><span class="caption-text">Three dashed rule lanes, all at <code class="docutils literal notranslate"><span class="pre">1.0000</span></code>: each domain’s rules already answer what the human
+asks, so their point mass is one and their line cannot leave it. Three solid posteriors,
+starting at <code class="docutils literal notranslate"><span class="pre">0.2500</span></code>, <code class="docutils literal notranslate"><span class="pre">0.3333</span></code> and <code class="docutils literal notranslate"><span class="pre">0.2500</span></code> and converging upwards at different rates:
+with four values the eighth correction leaves <code class="docutils literal notranslate"><span class="pre">9/12</span></code> on the asked-for value, with three it
+leaves <code class="docutils literal notranslate"><span class="pre">9/11</span></code>. That difference is arithmetic, not a property of the domain — it is the
+count divided by the count plus the prior’s weight, and nothing else.</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="which-three-domains-and-why-these-inputs">
+<h2><span class="section-number">5.3. </span>Which three domains, and why these inputs<a class="headerlink" href="#which-three-domains-and-why-these-inputs" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Domain</p></th>
+<th class="head"><p>Input</p></th>
+<th class="head"><p>Rule engine, round 0</p></th>
+<th class="head"><p>Bayesian engine, round 0</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Dishwasher</p></td>
+<td><p>ceramic, medium</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">normal65</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">glass40</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Dryer</p></td>
+<td><p>cotton, small load</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">high</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">low</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>EV charging</p></td>
+<td><p>low charge, short</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fast</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">trickle</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>The three were chosen because their output vocabularies differ in length and because each pair
+genuinely disagrees at round 0. A uniform prior’s argmax is the first declared value — the
+conservative one (<code class="docutils literal notranslate"><span class="pre">infer.hpp:177</span></code>, compared with <code class="docutils literal notranslate"><span class="pre">&gt;</span></code> so a tie keeps the lower index) — and
+no rule here returns that value for this input. That is not a defect in either method: the rule
+was written by somebody who knows the domain, and the model has counted nothing yet.</p>
+</section>
+<section id="the-measurement-itself">
+<h2><span class="section-number">5.4. </span>The measurement itself<a class="headerlink" href="#the-measurement-itself" title="Link to this heading"></a></h2>
+<p>The program is a page-sized version of the loop every domain page describes. It builds each
+model with the pack’s own <code class="docutils literal notranslate"><span class="pre">make_uniform_model()</span></code> (<code class="docutils literal notranslate"><span class="pre">dishwasher.hpp:200</span></code>, <code class="docutils literal notranslate"><span class="pre">dryer.hpp:209</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ev_charging.hpp:201</span></code>), re-asks the rule pack’s <code class="docutils literal notranslate"><span class="pre">evaluate()</span></code> once per round, and between
+rounds calls <code class="docutils literal notranslate"><span class="pre">apply_feedback</span></code> with the same observation and the same selection.</p>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-number">Code 5.1 </span><span class="caption-text">examples/adaptation.cxx — eight rounds, three domains, one frozen lane</span><a class="headerlink" href="#id3" title="Link to this code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">kRounds</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 2</span><span class="w">        </span><span class="n">Point</span><span class="w"> </span><span class="n">point</span><span class="p">;</span>
+<span class="linenos"> 3</span><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">lane</span><span class="p">.</span><span class="n">rule</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 4</span><span class="w">            </span><span class="c1">// The rule is a pure function of the input. Re-asking it each round is what the</span>
+<span class="linenos"> 5</span><span class="w">            </span><span class="c1">// flat line is drawn from: nothing between the rounds can reach it.</span>
+<span class="linenos"> 6</span><span class="w">            </span><span class="n">point</span><span class="p">.</span><span class="n">answer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lane</span><span class="p">.</span><span class="n">rule_answer</span><span class="p">();</span>
+<span class="linenos"> 7</span><span class="w">            </span><span class="n">point</span><span class="p">.</span><span class="n">mass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">point</span><span class="p">.</span><span class="n">answer</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">lane</span><span class="p">.</span><span class="n">ask</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mf">1.0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<span class="linenos"> 8</span><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 9</span><span class="w">            </span><span class="n">point</span><span class="p">.</span><span class="n">answer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bayes_answer</span><span class="p">(</span><span class="n">lane</span><span class="p">.</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">lane</span><span class="p">.</span><span class="n">obs</span><span class="p">,</span><span class="w"> </span><span class="n">lane</span><span class="p">.</span><span class="n">target</span><span class="p">);</span>
+<span class="linenos">10</span><span class="w">            </span><span class="n">point</span><span class="p">.</span><span class="n">mass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mass_on</span><span class="p">(</span><span class="n">lane</span><span class="p">.</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">lane</span><span class="p">.</span><span class="n">obs</span><span class="p">,</span><span class="w"> </span><span class="n">lane</span><span class="p">.</span><span class="n">target</span><span class="p">,</span><span class="w"> </span><span class="n">lane</span><span class="p">.</span><span class="n">ask</span><span class="p">);</span>
+<span class="linenos">11</span><span class="w">        </span><span class="p">}</span>
+<span class="linenos">12</span><span class="w">        </span><span class="n">points</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">point</span><span class="p">);</span>
+<span class="linenos">13</span><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">kRounds</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">lane</span><span class="p">.</span><span class="n">rule</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">14</span><span class="w">            </span><span class="c1">// The human corrects the engine towards `ask`; the observation is unchanged, so</span>
+<span class="linenos">15</span><span class="w">            </span><span class="c1">// the same cell is incremented once per round.</span>
+<span class="linenos">16</span><span class="w">            </span><span class="n">feed</span><span class="p">(</span><span class="n">lane</span><span class="p">.</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">lane</span><span class="p">.</span><span class="n">obs</span><span class="p">,</span><span class="w"> </span><span class="n">lane</span><span class="p">.</span><span class="n">target</span><span class="p">,</span><span class="w"> </span><span class="n">jstr</span><span class="p">(</span><span class="n">lane</span><span class="p">.</span><span class="n">ask</span><span class="p">));</span>
+<span class="linenos">17</span><span class="w">        </span><span class="p">}</span>
+<span class="linenos">18</span><span class="w">    </span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>The loop is the whole measurement, and it is deliberately dull: read the distribution, record
+the point, correct the model. Nothing caches the rule’s answer — it is computed again each
+round, which is how the flat line is <em>shown</em> rather than asserted. The <code class="docutils literal notranslate"><span class="pre">.expected</span></code> file below
+is that loop’s transcript, and the <code class="docutils literal notranslate"><span class="pre">.csv</span></code> is the same numbers in the shape the figure is
+drawn from.</p>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-number">Code 5.2 </span><span class="caption-text">examples/adaptation.expected — the transcript, one row per round per lane</span><a class="headerlink" href="#id4" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>xpert adaptation v1: 8 feedback rounds per lane, uniform priors, uncalibrated packs
+P(answer=ask) is the posterior mass on the value the human keeps asking for, before that round
+
+panel dishwasher_lanes
+
+  lane dishwasher/rule  domain dishwasher (4 values: glass40 eco50 normal65 intensive70)
+    input ware=ceramic soil=medium; the human asks for normal65 every round
+    round  answer     P(answer=normal65)
+        0  normal65   1.0000
+        1  normal65   1.0000
+        2  normal65   1.0000
+        3  normal65   1.0000
+        4  normal65   1.0000
+        5  normal65   1.0000
+        6  normal65   1.0000
+        7  normal65   1.0000
+        8  normal65   1.0000
+    the answer is normal65 at all 9 rounds: evaluate() reads the input and nothing else
+
+  lane dishwasher/bayes  domain dishwasher (4 values: glass40 eco50 normal65 intensive70)
+    input ware=ceramic soil=medium; the human asks for normal65 every round
+    round  answer     P(answer=normal65)
+        0  glass40    0.2500
+        1  normal65   0.4000
+        2  normal65   0.5000
+        3  normal65   0.5714
+        4  normal65   0.6250
+        5  normal65   0.6667
+        6  normal65   0.7000
+        7  normal65   0.7273
+        8  normal65   0.7500
+    the answer becomes normal65 at round 1 and stays there
+
+  lane dishwasher/bayes-frozen  domain dishwasher (4 values: glass40 eco50 normal65 intensive70)
+    input no observation (both dimensions absent); the human asks for intensive70 every round
+    round  answer     P(answer=intensive70)
+        0  glass40    0.2500
+        1  glass40    0.2500
+        2  glass40    0.2500
+        3  glass40    0.2500
+        4  glass40    0.2500
+        5  glass40    0.2500
+        6  glass40    0.2500
+        7  glass40    0.2500
+        8  glass40    0.2500
+    the answer never becomes intensive70: the frozen fallback is not learnable
+
+panel domain_fan
+
+  lane dishwasher/rule  domain dishwasher (4 values: glass40 eco50 normal65 intensive70)
+    input ware=ceramic soil=medium; the human asks for normal65 every round
+    round  answer     P(answer=normal65)
+        0  normal65   1.0000
+        1  normal65   1.0000
+        2  normal65   1.0000
+        3  normal65   1.0000
+        4  normal65   1.0000
+        5  normal65   1.0000
+        6  normal65   1.0000
+        7  normal65   1.0000
+        8  normal65   1.0000
+    the answer is normal65 at all 9 rounds: evaluate() reads the input and nothing else
+
+  lane dishwasher/bayes  domain dishwasher (4 values: glass40 eco50 normal65 intensive70)
+    input ware=ceramic soil=medium; the human asks for normal65 every round
+    round  answer     P(answer=normal65)
+        0  glass40    0.2500
+        1  normal65   0.4000
+        2  normal65   0.5000
+        3  normal65   0.5714
+        4  normal65   0.6250
+        5  normal65   0.6667
+        6  normal65   0.7000
+        7  normal65   0.7273
+        8  normal65   0.7500
+    the answer becomes normal65 at round 1 and stays there
+
+  lane dryer/rule  domain dryer (3 values: low medium high)
+    input fabric=cotton load_size=small; the human asks for high every round
+    round  answer     P(answer=high)
+        0  high       1.0000
+        1  high       1.0000
+        2  high       1.0000
+        3  high       1.0000
+        4  high       1.0000
+        5  high       1.0000
+        6  high       1.0000
+        7  high       1.0000
+        8  high       1.0000
+    the answer is high at all 9 rounds: evaluate() reads the input and nothing else
+
+  lane dryer/bayes  domain dryer (3 values: low medium high)
+    input fabric=cotton load_size=small; the human asks for high every round
+    round  answer     P(answer=high)
+        0  low        0.3333
+        1  high       0.5000
+        2  high       0.6000
+        3  high       0.6667
+        4  high       0.7143
+        5  high       0.7500
+        6  high       0.7778
+        7  high       0.8000
+        8  high       0.8182
+    the answer becomes high at round 1 and stays there
+
+  lane ev_charging/rule  domain ev_charging (4 values: trickle standard fast defer)
+    input soc=low window=short; the human asks for fast every round
+    round  answer     P(answer=fast)
+        0  fast       1.0000
+        1  fast       1.0000
+        2  fast       1.0000
+        3  fast       1.0000
+        4  fast       1.0000
+        5  fast       1.0000
+        6  fast       1.0000
+        7  fast       1.0000
+        8  fast       1.0000
+    the answer is fast at all 9 rounds: evaluate() reads the input and nothing else
+
+  lane ev_charging/bayes  domain ev_charging (4 values: trickle standard fast defer)
+    input soc=low window=short; the human asks for fast every round
+    round  answer     P(answer=fast)
+        0  trickle    0.2500
+        1  fast       0.4000
+        2  fast       0.5000
+        3  fast       0.5714
+        4  fast       0.6250
+        5  fast       0.6667
+        6  fast       0.7000
+        7  fast       0.7273
+        8  fast       0.7500
+    the answer becomes fast at round 1 and stays there
+
+flips:
+  dishwasher/rule          never
+  dishwasher/bayes         round 1
+  dishwasher/bayes-frozen  never
+  dryer/rule               never
+  dryer/bayes              round 1
+  ev_charging/rule         never
+  ev_charging/bayes        round 1
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-number">Code 5.3 </span><span class="caption-text">examples/adaptation.csv — the rows behind both figures</span><a class="headerlink" href="#id5" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># xpert adaptation v1
+# kind=curves
+# panel=dishwasher_lanes|domain_fan
+# series=dishwasher/rule
+# series=dishwasher/bayes
+# series=dishwasher/bayes-frozen
+# series=dryer/rule
+# series=dryer/bayes
+# series=ev_charging/rule
+# series=ev_charging/bayes
+# flip=dishwasher/rule:never
+# flip=dishwasher/bayes:1
+# flip=dishwasher/bayes-frozen:never
+# flip=dryer/rule:never
+# flip=dryer/bayes:1
+# flip=ev_charging/rule:never
+# flip=ev_charging/bayes:1
+round,panel,series,value
+0,dishwasher_lanes,dishwasher/rule,1.0000
+1,dishwasher_lanes,dishwasher/rule,1.0000
+2,dishwasher_lanes,dishwasher/rule,1.0000
+3,dishwasher_lanes,dishwasher/rule,1.0000
+4,dishwasher_lanes,dishwasher/rule,1.0000
+5,dishwasher_lanes,dishwasher/rule,1.0000
+6,dishwasher_lanes,dishwasher/rule,1.0000
+7,dishwasher_lanes,dishwasher/rule,1.0000
+8,dishwasher_lanes,dishwasher/rule,1.0000
+0,dishwasher_lanes,dishwasher/bayes,0.2500
+1,dishwasher_lanes,dishwasher/bayes,0.4000
+2,dishwasher_lanes,dishwasher/bayes,0.5000
+3,dishwasher_lanes,dishwasher/bayes,0.5714
+4,dishwasher_lanes,dishwasher/bayes,0.6250
+5,dishwasher_lanes,dishwasher/bayes,0.6667
+6,dishwasher_lanes,dishwasher/bayes,0.7000
+7,dishwasher_lanes,dishwasher/bayes,0.7273
+8,dishwasher_lanes,dishwasher/bayes,0.7500
+0,dishwasher_lanes,dishwasher/bayes-frozen,0.2500
+1,dishwasher_lanes,dishwasher/bayes-frozen,0.2500
+2,dishwasher_lanes,dishwasher/bayes-frozen,0.2500
+3,dishwasher_lanes,dishwasher/bayes-frozen,0.2500
+4,dishwasher_lanes,dishwasher/bayes-frozen,0.2500
+5,dishwasher_lanes,dishwasher/bayes-frozen,0.2500
+6,dishwasher_lanes,dishwasher/bayes-frozen,0.2500
+7,dishwasher_lanes,dishwasher/bayes-frozen,0.2500
+8,dishwasher_lanes,dishwasher/bayes-frozen,0.2500
+0,domain_fan,dishwasher/rule,1.0000
+1,domain_fan,dishwasher/rule,1.0000
+2,domain_fan,dishwasher/rule,1.0000
+3,domain_fan,dishwasher/rule,1.0000
+4,domain_fan,dishwasher/rule,1.0000
+5,domain_fan,dishwasher/rule,1.0000
+6,domain_fan,dishwasher/rule,1.0000
+7,domain_fan,dishwasher/rule,1.0000
+8,domain_fan,dishwasher/rule,1.0000
+0,domain_fan,dishwasher/bayes,0.2500
+1,domain_fan,dishwasher/bayes,0.4000
+2,domain_fan,dishwasher/bayes,0.5000
+3,domain_fan,dishwasher/bayes,0.5714
+4,domain_fan,dishwasher/bayes,0.6250
+5,domain_fan,dishwasher/bayes,0.6667
+6,domain_fan,dishwasher/bayes,0.7000
+7,domain_fan,dishwasher/bayes,0.7273
+8,domain_fan,dishwasher/bayes,0.7500
+0,domain_fan,dryer/rule,1.0000
+1,domain_fan,dryer/rule,1.0000
+2,domain_fan,dryer/rule,1.0000
+3,domain_fan,dryer/rule,1.0000
+4,domain_fan,dryer/rule,1.0000
+5,domain_fan,dryer/rule,1.0000
+6,domain_fan,dryer/rule,1.0000
+7,domain_fan,dryer/rule,1.0000
+8,domain_fan,dryer/rule,1.0000
+0,domain_fan,dryer/bayes,0.3333
+1,domain_fan,dryer/bayes,0.5000
+2,domain_fan,dryer/bayes,0.6000
+3,domain_fan,dryer/bayes,0.6667
+4,domain_fan,dryer/bayes,0.7143
+5,domain_fan,dryer/bayes,0.7500
+6,domain_fan,dryer/bayes,0.7778
+7,domain_fan,dryer/bayes,0.8000
+8,domain_fan,dryer/bayes,0.8182
+0,domain_fan,ev_charging/rule,1.0000
+1,domain_fan,ev_charging/rule,1.0000
+2,domain_fan,ev_charging/rule,1.0000
+3,domain_fan,ev_charging/rule,1.0000
+4,domain_fan,ev_charging/rule,1.0000
+5,domain_fan,ev_charging/rule,1.0000
+6,domain_fan,ev_charging/rule,1.0000
+7,domain_fan,ev_charging/rule,1.0000
+8,domain_fan,ev_charging/rule,1.0000
+0,domain_fan,ev_charging/bayes,0.2500
+1,domain_fan,ev_charging/bayes,0.4000
+2,domain_fan,ev_charging/bayes,0.5000
+3,domain_fan,ev_charging/bayes,0.5714
+4,domain_fan,ev_charging/bayes,0.6250
+5,domain_fan,ev_charging/bayes,0.6667
+6,domain_fan,ev_charging/bayes,0.7000
+7,domain_fan,ev_charging/bayes,0.7273
+8,domain_fan,ev_charging/bayes,0.7500
+</pre></div>
+</div>
+</div>
+</section>
+<section id="the-safety-case-where-adaptation-is-not-allowed">
+<h2><span class="section-number">5.5. </span>The safety case: where adaptation is not allowed<a class="headerlink" href="#the-safety-case-where-adaptation-is-not-allowed" title="Link to this heading"></a></h2>
+<p>The third lane of the first panel sends no observation at all and asks for <code class="docutils literal notranslate"><span class="pre">intensive70</span></code>
+eight times. The answer never becomes <code class="docutils literal notranslate"><span class="pre">intensive70</span></code>: it stays <code class="docutils literal notranslate"><span class="pre">glass40</span></code> at every round, and
+the mass stays at <code class="docutils literal notranslate"><span class="pre">0.2500</span></code>.</p>
+<p>The mechanism is one branch. <code class="docutils literal notranslate"><span class="pre">apply_feedback</span></code> increments the fallback row <code class="docutils literal notranslate"><span class="pre">m0_alpha</span></code> only
+when the attribute does not declare <code class="docutils literal notranslate"><span class="pre">m0_frozen</span></code> (<code class="docutils literal notranslate"><span class="pre">update.hpp:185</span></code>), and the uniform builder
+sets that flag on every attribute it emits (<code class="docutils literal notranslate"><span class="pre">uniform_model.hpp:195</span></code>). With no observation the
+cell cannot be located, so the located-cell increment is skipped too (<code class="docutils literal notranslate"><span class="pre">update.hpp:206</span></code>). Both
+writes are therefore suppressed, the stored distribution is untouched, and <code class="docutils literal notranslate"><span class="pre">infer</span></code> returns
+the same value it returned before the first correction. The freeze is not an accident of this
+program: it is the design that keeps “unknown input → safest output” true after learning, and
+it is why the rule “a machine that has learned what this household likes still answers the
+safest value for a load it cannot classify” holds.</p>
+<p><strong>A flat line here is the feature, not a failure.</strong> It says the feedback channel cannot reach
+that row. If this lane climbed, the model would be learning to answer an unsafe value for an
+input it cannot see.</p>
+</section>
+<section id="what-the-figures-do-not-show">
+<h2><span class="section-number">5.6. </span>What the figures do not show<a class="headerlink" href="#what-the-figures-do-not-show" title="Link to this heading"></a></h2>
+<p>These are uncalibrated packs. The prior is uniform because no data was used: every cell starts
+at the same count (<code class="docutils literal notranslate"><span class="pre">uniform_model.hpp:182</span></code>), so the starting heights are <code class="docutils literal notranslate"><span class="pre">1/k</span></code> and not a
+frequency measured from anything. A rising curve is a posterior mass under that prior, not
+evidence of accuracy — it says the model has been told the same answer more times, and nothing
+about whether that answer is right. The three “rule engine” curves are at <code class="docutils literal notranslate"><span class="pre">1.0000</span></code> because
+they agree with the ask, not because a rule is correct: another input would put them at zero.</p>
+<p>Nor does a curve say when the answer became <em>good</em>. The argmax flip is arithmetic: with four
+values at <code class="docutils literal notranslate"><span class="pre">1.0</span></code> each, one correction makes the asked-for value <code class="docutils literal notranslate"><span class="pre">2/5</span></code> and the argmax moves at
+once; with an expert prior of weight four on a rival (<code class="docutils literal notranslate"><span class="pre">prior.hpp:26</span></code>) that rival holds until
+the fifth correction. The vertical line marks that round, not a moment of understanding.</p>
+<p>Finally, the flat rule lane is a property of a pure function and nothing more. <code class="docutils literal notranslate"><span class="pre">evaluate()</span></code>
+reads its <code class="docutils literal notranslate"><span class="pre">Input</span></code> and returns a value (<code class="docutils literal notranslate"><span class="pre">dryer.hpp:106</span></code>); it has no state and no parameter. A
+method that cannot be corrected is not thereby safe, and one that can be is not thereby right —
+which is why the safety lane is drawn separately from the rule lane.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="learning-from-feedback.html" class="btn btn-neutral float-left" title="4. Learning from feedback: what one call changes" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="simulated-behaviour.html" class="btn btn-neutral float-right" title="6. What the simulations show, and what they do not" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, HeT-FTI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

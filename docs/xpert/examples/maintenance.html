@@ -1,0 +1,591 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9. Maintenance decision &mdash; xpert 0.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=db4ced98" />
+
+  
+    <link rel="shortcut icon" href="../_static/ALL_xpert_logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a58bc63e"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sidebar.js?v=cd59f2f2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="10. Work-item triage" href="triage.html" />
+    <link rel="prev" title="8. EV charging" href="ev_charging.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            xpert
+              <img src="../_static/ALL_xpert_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">1. Getting started: a first decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">2. Installing and consuming xpert</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">3. Architecture: observation, decision, feedback</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../framework/index.html">1. Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/core-abstractions.html">2. Core abstractions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/engines.html">3. Two engines: rule vs Bayesian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/vocabulary.html">4. Domain vocabulary and name bridging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/symbols.html">5. Symbols, units and frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/conventions.html">6. Conventions and error codes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/cost-model.html">7. What the zero-heap design costs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/fidelity.html">8. How much an example proves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/glossary.html">9. Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bayesian adaptation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/index.html">1. The Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/the-model.html">2. What a Bayesian model is here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/mathematics.html">3. The mathematics of a counted posterior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/learning-from-feedback.html">4. Learning from feedback: what one call changes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/adaptation-curves.html">5. What adaptation looks like over time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/simulated-behaviour.html">6. What the simulations show, and what they do not</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Domain examples</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="washing_machine.html">1. Washing machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dryer.html">2. Dryer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dishwasher.html">3. Dishwasher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="refrigerator.html">4. Refrigerator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hvac_mode.html">5. Air conditioner</a></li>
+<li class="toctree-l1"><a class="reference internal" href="water_heater.html">6. Water heater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="irrigation.html">7. Irrigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ev_charging.html">8. EV charging</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">9. Maintenance decision</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#dual-engine-coexistence">9.1. Dual-engine coexistence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#input-vocabulary">9.2. Input vocabulary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#derived-facts-and-conditions">9.3. Derived facts and conditions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#decision-cascade-rule-engine">9.4. Decision cascade (rule engine)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#inference-topology-bayesian-engine">9.5. Inference topology (Bayesian engine)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#output-vocabulary">9.6. Output vocabulary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#thresholds-and-constraint-roles">9.7. Thresholds and constraint roles</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#failure-modes">Failure modes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#learning-demonstration">9.8. Learning demonstration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#behaviour-comparison">9.9. Behaviour comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#provenance-and-assumptions">9.10. Provenance and assumptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#disclaimer-and-may-not-say">9.11. Disclaimer and “may not say”</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="triage.html">10. Work-item triage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides by task</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/index.html">1. Guides by task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/choose-engine.html">2. Choosing an engine for this task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/write-a-rule-pack.html">3. Writing a rule pack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/load-a-bayes-model.html">4. Loading a Bayes model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/apply-feedback.html">5. Applying feedback</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/thresholds-and-safety.html">6. Thresholds and safety roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/c-and-cpp-callers.html">7. Calling the same kernel from C and from C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/python-and-sil.html">8. What Python can do, and what it cannot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/mcu-and-zero-heap.html">9. What must hold to run on an MCU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/verify-a-pack.html">10. Proving a pack is correct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/add-a-domain.html">11. Adding a domain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/walkthrough.html">12. One load, step by step</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/core.html">Core types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/rule.html">Rule engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bayes.html">Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/pack.html">Domain packs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/platform.html">Platform primitives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api.html">C and Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/examples.html">Domain examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Evidence and limits</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/capabilities.html">1. What each capability owes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/boundaries.html">2. What the library does not do</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/usage.html">3. The claim ledger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/verification.html">4. What has run, and what has not</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/mcu-soc.html">5. MCU and SoC benchmark status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compliance/index.html">6. Compliance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development and provenance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development/index.html">1. Development and provenance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/reproducing.html">2. Reproducing the numbers on this site</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/sop.html">3. Changing a page safely</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xpert</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">9. </span>Maintenance decision</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/examples/maintenance.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="maintenance-decision">
+<h1><span class="section-number">9. </span>Maintenance decision<a class="headerlink" href="#maintenance-decision" title="Link to this heading"></a></h1>
+<div class="admonition">
+<p class="admonition-title">Status of this example</p>
+<p><strong>Example level: uncalibrated · Real-world validity: not verified in the field · Safety class: A (declared, not measured)</strong></p>
+<p>This example runs and can be extended. It claims no accuracy: its thresholds and its probability tables are placeholders written for the example, not values measured on a machine, and nobody has compared its advice with what a real device should have done.</p>
+</div>
+<p>Condition-based maintenance exists because two identical readings can demand
+different responses: the reading says how sick the machine is, and the
+machine’s role says what being sick costs.</p>
+<p>The reader brings a monitoring result and the consequence of that machine
+stopping. The decision is one of three actions: immediate, scheduled, or
+monitor.</p>
+<p>This page is the washing-machine loop with a different vocabulary and a
+different conservative answer: not the gentlest action but the most expensive
+one, because an unread machine is an unknown risk rather than a small one.</p>
+<section id="dual-engine-coexistence">
+<h2><span class="section-number">9.1. </span>Dual-engine coexistence<a class="headerlink" href="#dual-engine-coexistence" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><strong>Aspect</strong></th>
+<th class="head"><strong>Rule engine</strong></th>
+<th class="head"><strong>Bayesian engine</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Decision</p></td>
+<td><p>deterministic rule cascade</p></td>
+<td><p>observed dimensions select a cell, argmax reads that cell</p></td>
+</tr>
+<tr class="row-odd"><td><p>Certainty</p></td>
+<td><p>Deterministic / Fallback</p></td>
+<td><p>Fallback when the observation is missing or the cell is empty; Confident once one category leads by the declared margin</p></td>
+</tr>
+<tr class="row-even"><td><p>Learning</p></td>
+<td><p>none (fixed rules)</p></td>
+<td><p>the selected cell learns; the empty-cell fallback stays frozen, so unreadable input still gets the conservative answer</p></td>
+</tr>
+</tbody>
+</table>
+<p>This example is <strong>uncalibrated</strong>. It shows how a condition-based maintenance decision is
+wired into both engines; it does not establish equipment reliability, availability, or
+compliance with any inspection regime.</p>
+</section>
+<section id="input-vocabulary">
+<h2><span class="section-number">9.2. </span>Input vocabulary<a class="headerlink" href="#input-vocabulary" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 42.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Dimension</p></th>
+<th class="head"><p>Values</p></th>
+<th class="head"><p>Unknown means</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Condition</p></td>
+<td><p>critical, degraded, nominal</p></td>
+<td><p>no condition monitoring result was available</p></td>
+</tr>
+<tr class="row-odd"><td><p>Criticality</p></td>
+<td><p>line_stopping, supporting, non_essential</p></td>
+<td><p>the consequence of this machine failing was not classified</p></td>
+</tr>
+</tbody>
+</table>
+<p>Criticality is a property of the machine, not of the reading: the same reading on two
+identical fans can call for different action, which is the point of the domain. The
+Bayesian pack declares one categorical target, <code class="docutils literal notranslate"><span class="pre">action</span></code>, over the three actions the rule
+engine can return.</p>
+<p>Two dimensions, four conditions by four criticalities. The header a reader
+would open is <code class="docutils literal notranslate"><span class="pre">include/xpert/examples/maintenance.hpp</span></code>; the <code class="docutils literal notranslate"><span class="pre">Values</span></code>
+column below is the <code class="docutils literal notranslate"><span class="pre">Condition</span></code> and <code class="docutils literal notranslate"><span class="pre">Criticality</span></code> enumerators verbatim —
+<code class="docutils literal notranslate"><span class="pre">line_stopping</span></code> and <code class="docutils literal notranslate"><span class="pre">non_essential</span></code> are identifiers, not prose, because
+the same strings become the figure’s axis labels.</p>
+</section>
+<section id="derived-facts-and-conditions">
+<h2><span class="section-number">9.3. </span>Derived facts and conditions<a class="headerlink" href="#derived-facts-and-conditions" title="Link to this heading"></a></h2>
+<p>No derived facts. The action is a function of condition and criticality, so it is the only
+thing the decision produces.</p>
+</section>
+<section id="decision-cascade-rule-engine">
+<h2><span class="section-number">9.4. </span>Decision cascade (rule engine)<a class="headerlink" href="#decision-cascade-rule-engine" title="Link to this heading"></a></h2>
+<p>Four condition values by four criticality values is 16 cases, and the conformance suite
+asserts the declared product equals the declared case count. A nominal machine is only
+monitored whatever it supports. A critical machine is attended immediately unless it is
+non-essential, where the work is scheduled instead. A degraded machine is scheduled unless
+it is non-essential, where monitoring continues.</p>
+<p>The sweep test asserts the property the citation makes: for a fixed condition, a
+line-stopping machine never gets a weaker action than a non-essential one. That is the
+reliability-centred idea that maintenance is chosen by the consequence of failure, not by
+the reading alone.</p>
+<p>Either unknown value returns <code class="docutils literal notranslate"><span class="pre">immediate</span></code>. The conservative choice is to send someone now:
+an unnecessary visit can be absorbed, while a machine that should have stopped and did not
+cannot.</p>
+<p>Sixteen cases. The program walks <code class="docutils literal notranslate"><span class="pre">input_case()</span></code> from 0 to 15, counts the
+actions and names cases 0 and 15; the enumeration writes <code class="docutils literal notranslate"><span class="pre">maintenance.csv</span></code>.
+Dimension 0 varies fastest, so case <code class="docutils literal notranslate"><span class="pre">i</span></code> is column <code class="docutils literal notranslate"><span class="pre">i</span> <span class="pre">%</span> <span class="pre">4</span></code> and row
+<code class="docutils literal notranslate"><span class="pre">i</span> <span class="pre">/</span> <span class="pre">4</span></code>.</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-number">Code 9.1 </span><span class="caption-text">examples/maintenance.cxx — the decision table</span><a class="headerlink" href="#id1" title="Link to this code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="n">std</span><span class="o">::</span><span class="n">map</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">hist</span><span class="p">;</span>
+<span class="linenos"> 2</span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Pack</span><span class="o">::</span><span class="n">input_case_count</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 3</span><span class="w">    </span><span class="n">hist</span><span class="p">[</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">(</span><span class="n">Pack</span><span class="o">::</span><span class="n">output_label</span><span class="p">(</span><span class="n">Pack</span><span class="o">::</span><span class="n">evaluate</span><span class="p">(</span><span class="n">Pack</span><span class="o">::</span><span class="n">input_case</span><span class="p">(</span><span class="n">i</span><span class="p">))))]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="linenos"> 4</span><span class="p">}</span>
+<span class="linenos"> 5</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">dims</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Pack</span><span class="o">::</span><span class="n">input_dim_sizes</span><span class="p">();</span>
+<span class="linenos"> 6</span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;maintenance_rule: %zu cases over %zu x %zu</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Pack</span><span class="o">::</span><span class="n">input_case_count</span><span class="p">(),</span><span class="w"> </span><span class="n">dims</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">dims</span><span class="p">[</span><span class="mi">1</span><span class="p">]);</span>
+<span class="linenos"> 7</span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Pack</span><span class="o">::</span><span class="n">output_labels</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 8</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  %-12.*s %2d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="n">label</span><span class="p">.</span><span class="n">size</span><span class="p">()),</span><span class="w"> </span><span class="n">label</span><span class="p">.</span><span class="n">data</span><span class="p">(),</span><span class="w"> </span><span class="n">hist</span><span class="p">[</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">(</span><span class="n">label</span><span class="p">)]);</span>
+<span class="linenos"> 9</span><span class="p">}</span>
+<span class="linenos">10</span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="n">Pack</span><span class="o">::</span><span class="n">input_case_count</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">})</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">11</span><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Pack</span><span class="o">::</span><span class="n">output_label</span><span class="p">(</span><span class="n">Pack</span><span class="o">::</span><span class="n">evaluate</span><span class="p">(</span><span class="n">Pack</span><span class="o">::</span><span class="n">input_case</span><span class="p">(</span><span class="n">i</span><span class="p">)));</span>
+<span class="linenos">12</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;case %zu -&gt; %.*s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="n">label</span><span class="p">.</span><span class="n">size</span><span class="p">()),</span><span class="w"> </span><span class="n">label</span><span class="p">.</span><span class="n">data</span><span class="p">());</span>
+<span class="linenos">13</span><span class="p">}</span>
+<span class="linenos">14</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">check_unknown_last</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">15</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="linenos">16</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../_images/OUT_maintenance_decision.png"><img alt="the sixteen maintenance cases, coloured by the action the rule engine returns" src="../_images/OUT_maintenance_decision.png" width="900" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 9.1 </span><span class="caption-text">Every cell is one call to <code class="docutils literal notranslate"><span class="pre">evaluate()</span></code>. Nine of the sixteen return
+<code class="docutils literal notranslate"><span class="pre">immediate</span></code>: the seven cells where one of the two fields is <code class="docutils literal notranslate"><span class="pre">unknown</span></code>,
+plus the two where a critical machine is line-stopping or supporting. <strong>It
+does not show a cost, a downtime or a confidence</strong> — the colour is an
+action, and two <code class="docutils literal notranslate"><span class="pre">immediate</span></code> cells are the same instruction for different
+reasons.</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-number">Code 9.2 </span><span class="caption-text">examples/maintenance.csv — the sixteen rows behind the figure</span><a class="headerlink" href="#id3" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># xpert decision table v1
+# domain=maintenance
+# dims=condition:4,criticality:4
+# values=condition:critical|degraded|nominal|unknown
+# values=criticality:line_stopping|supporting|non_essential|unknown
+# labels=immediate|scheduled|monitor
+case,d0,d1,label
+0,0,0,immediate
+1,1,0,scheduled
+2,2,0,monitor
+3,3,0,immediate
+4,0,1,immediate
+5,1,1,scheduled
+6,2,1,monitor
+7,3,1,immediate
+8,0,2,scheduled
+9,1,2,monitor
+10,2,2,monitor
+11,3,2,immediate
+12,0,3,immediate
+13,1,3,immediate
+14,2,3,immediate
+15,3,3,immediate
+</pre></div>
+</div>
+</div>
+</section>
+<section id="inference-topology-bayesian-engine">
+<h2><span class="section-number">9.5. </span>Inference topology (Bayesian engine)<a class="headerlink" href="#inference-topology-bayesian-engine" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">MaintenanceBayesPack</span></code> declares two conditioning dimensions — condition and
+criticality — and one categorical target, so the model holds sixteen cells
+rather than one. The prior is uniform because no data was used: every cell
+starts at <code class="docutils literal notranslate"><span class="pre">1.0</span></code> and <code class="docutils literal notranslate"><span class="pre">argmax</span></code> therefore returns index 0. The schema lists
+<code class="docutils literal notranslate"><span class="pre">immediate</span></code> first and declares <code class="docutils literal notranslate"><span class="pre">support.conservative_index:</span> <span class="pre">0</span></code> beside that
+order, so the fallback is the conservative value rather than whichever value
+happened to be written down first.</p>
+<p>The bars below are that distribution, not an illustration of one:</p>
+<div class="domain-prior docutils container">
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="88" viewBox="0 0 420 88" role="img" aria-label="uniform prior distribution"><text x="0" y="12" font-size="11" fill="#444">probability</text><text x="0" y="32" font-size="12">immediate</text><rect x="96" y="21" width="86.67" height="14" fill="#276749"/><text x="188.67" y="32" font-size="11" fill="#333">0.333</text><text x="0" y="54" font-size="12">scheduled</text><rect x="96" y="43" width="86.67" height="14" fill="#2b6cb0"/><text x="188.67" y="54" font-size="11" fill="#333">0.333</text><text x="0" y="76" font-size="12">monitor</text><rect x="96" y="65" width="86.67" height="14" fill="#2b6cb0"/><text x="188.67" y="76" font-size="11" fill="#333">0.333</text></svg><table class="prior-table docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><strong>Value</strong></th>
+<th class="head"><strong>Probability</strong></th>
+<th class="head"><strong>Role</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>immediate</p></td>
+<td><p>0.333</p></td>
+<td><p>fallback (conservative)</p></td>
+</tr>
+<tr class="row-odd"><td><p>scheduled</p></td>
+<td><p>0.333</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>monitor</p></td>
+<td><p>0.333</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">make_uniform_model()</span></code> returns that model in memory, so the transcript below
+runs against the pack itself rather than against a file.</p>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-number">Code 9.3 </span><span class="caption-text">examples/maintenance.cxx — the inference loop</span><a class="headerlink" href="#id4" title="Link to this code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">auto</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ex</span><span class="o">::</span><span class="n">MaintenanceBayesPack</span><span class="o">::</span><span class="n">make_uniform_model</span><span class="p">();</span>
+<span class="linenos"> 2</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">target</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">topology_order</span><span class="p">.</span><span class="n">front</span><span class="p">().</span><span class="n">c_str</span><span class="p">();</span>
+<span class="linenos"> 3</span><span class="n">Json</span><span class="w"> </span><span class="n">observed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">jobj</span><span class="p">();</span>
+<span class="linenos"> 4</span><span class="n">observed</span><span class="p">.</span><span class="n">obj</span><span class="p">[</span><span class="s">&quot;condition&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wrapped</span><span class="p">(</span><span class="s">&quot;degraded&quot;</span><span class="p">);</span>
+<span class="linenos"> 5</span><span class="n">observed</span><span class="p">.</span><span class="n">obj</span><span class="p">[</span><span class="s">&quot;criticality&quot;</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wrapped</span><span class="p">(</span><span class="s">&quot;supporting&quot;</span><span class="p">);</span>
+<span class="linenos"> 6</span><span class="k">const</span><span class="w"> </span><span class="n">Json</span><span class="w"> </span><span class="n">none</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">jobj</span><span class="p">();</span>
+<span class="linenos"> 7</span><span class="n">print_dist</span><span class="p">(</span><span class="k">nullptr</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="o">::</span><span class="n">infer</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">observed</span><span class="p">).</span><span class="n">value</span><span class="p">(),</span><span class="w"> </span><span class="n">target</span><span class="p">);</span>
+<span class="linenos"> 8</span><span class="n">print_dist</span><span class="p">(</span><span class="s">&quot;prior&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="o">::</span><span class="n">infer</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">observed</span><span class="p">).</span><span class="n">value</span><span class="p">(),</span><span class="w"> </span><span class="n">target</span><span class="p">);</span>
+<span class="linenos"> 9</span><span class="n">b</span><span class="o">::</span><span class="n">BayesFeedback</span><span class="w"> </span><span class="n">feedback</span><span class="p">;</span>
+<span class="linenos">10</span><span class="n">feedback</span><span class="p">.</span><span class="n">observed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">observed</span><span class="p">;</span>
+<span class="linenos">11</span><span class="n">feedback</span><span class="p">.</span><span class="n">selections</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">jobj</span><span class="p">();</span>
+<span class="linenos">12</span><span class="n">feedback</span><span class="p">.</span><span class="n">selections</span><span class="p">.</span><span class="n">obj</span><span class="p">[</span><span class="n">target</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">jstr</span><span class="p">(</span><span class="s">&quot;scheduled&quot;</span><span class="p">);</span>
+<span class="linenos">13</span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;apply_feedback -&gt; %d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="n">b</span><span class="o">::</span><span class="n">apply_feedback</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">feedback</span><span class="p">)));</span>
+<span class="linenos">14</span><span class="n">print_dist</span><span class="p">(</span><span class="s">&quot;post&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="o">::</span><span class="n">infer</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">observed</span><span class="p">).</span><span class="n">value</span><span class="p">(),</span><span class="w"> </span><span class="n">target</span><span class="p">);</span>
+<span class="linenos">15</span><span class="n">print_dist</span><span class="p">(</span><span class="s">&quot;no observation&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="o">::</span><span class="n">infer</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">none</span><span class="p">).</span><span class="n">value</span><span class="p">(),</span><span class="w"> </span><span class="n">target</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="output-vocabulary">
+<h2><span class="section-number">9.6. </span>Output vocabulary<a class="headerlink" href="#output-vocabulary" title="Link to this heading"></a></h2>
+<p>The rule engine returns an action and a certainty. The Bayesian engine returns
+the action as JSON, with <code class="docutils literal notranslate"><span class="pre">values</span></code> for the argmax and <code class="docutils literal notranslate"><span class="pre">dists</span></code> for the
+three-way distribution. No per-field <code class="docutils literal notranslate"><span class="pre">origin</span></code> is returned; unknown input is
+reported as <code class="docutils literal notranslate"><span class="pre">Fallback</span></code> certainty, and in this domain that label accompanies
+the expensive answer rather than a cautious one.</p>
+</section>
+<section id="thresholds-and-constraint-roles">
+<h2><span class="section-number">9.7. </span>Thresholds and constraint roles<a class="headerlink" href="#thresholds-and-constraint-roles" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 20.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Threshold</p></th>
+<th class="head"><p>Role</p></th>
+<th class="head"><p>Note</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>a critical reading on a line-stopping machine</p></td>
+<td><p>Safety</p></td>
+<td><p>never learnable: no preference may keep a failing essential machine
+running</p></td>
+</tr>
+<tr class="row-odd"><td><p>three condition bands</p></td>
+<td><p>Engineering</p></td>
+<td><p>example bands, not a vibration or thermography threshold from any
+standard</p></td>
+</tr>
+<tr class="row-even"><td><p>unknown input returns immediate</p></td>
+<td><p>Safety</p></td>
+<td><p>never learnable: a preference cannot turn a missing reading into “carry
+on”</p></td>
+</tr>
+</tbody>
+</table>
+<section id="failure-modes">
+<h3>Failure modes<a class="headerlink" href="#failure-modes" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 78.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Mode</p></th>
+<th class="head"><p>What happens here</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Unknown input</p></td>
+<td><p>either dimension at its last value returns the default
+<code class="docutils literal notranslate"><span class="pre">MaintenanceOut</span></code>: <code class="docutils literal notranslate"><span class="pre">immediate</span></code>, <code class="docutils literal notranslate"><span class="pre">Fallback</span></code>
+(<code class="docutils literal notranslate"><span class="pre">maintenance.hpp:109</span></code>). Cases 3, 7 and 11 to 15 are that answer.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Conflicting input</p></td>
+<td><p>a nominal machine whose failure would stop a line. The
+<code class="docutils literal notranslate"><span class="pre">Condition::Nominal</span></code> return happens before criticality is read at all,
+so case <code class="docutils literal notranslate"><span class="pre">2,0</span></code> is <code class="docutils literal notranslate"><span class="pre">monitor</span></code>: the reading wins over the consequence,
+and that ordering is the one thing on this page most likely to surprise
+a reader.</p></td>
+</tr>
+<tr class="row-even"><td><p>Out-of-range input</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">input_case(16)</span></code> wraps to case 0 and answers <code class="docutils literal notranslate"><span class="pre">immediate</span></code>;
+<code class="docutils literal notranslate"><span class="pre">xpert_rule_decide</span></code> refuses the index with <code class="docutils literal notranslate"><span class="pre">XPERT_ERR_RANGE</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="learning-demonstration">
+<h2><span class="section-number">9.8. </span>Learning demonstration<a class="headerlink" href="#learning-demonstration" title="Link to this heading"></a></h2>
+<p>The rule pack does not learn. The Bayesian pack is a two-dimensional
+conditional model (condition band x criticality) with a uniform prior, so
+<code class="docutils literal notranslate"><span class="pre">adapt()</span></code> does move the cell the last observation picked while the
+empty-cell fallback stays frozen. That split matters more here than elsewhere:
+a deployment whose <em>fallback</em> learned “we usually keep running” from past
+deferrals would learn exactly the wrong thing, so the fallback is the one part
+that is not allowed to move.</p>
+<p><code class="docutils literal notranslate"><span class="pre">immediate</span></code>, <code class="docutils literal notranslate"><span class="pre">scheduled</span></code> and <code class="docutils literal notranslate"><span class="pre">monitor</span></code> start at <code class="docutils literal notranslate"><span class="pre">0.3333</span></code>. A feedback
+selecting <code class="docutils literal notranslate"><span class="pre">scheduled</span></code> for a degraded machine that only supports a line lifts
+that cell to <code class="docutils literal notranslate"><span class="pre">0.5000</span></code> and leaves the other two at <code class="docutils literal notranslate"><span class="pre">0.2500</span></code>. With no
+observation the three are <code class="docutils literal notranslate"><span class="pre">0.3333</span></code> again, and the argmax is <code class="docutils literal notranslate"><span class="pre">immediate</span></code>.
+The learned preference cannot reach the unread case, which is exactly what a
+maintenance policy needs: nobody’s habit may downgrade a machine nobody has
+inspected.</p>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-number">Code 9.4 </span><span class="caption-text">examples/maintenance.expected — this page’s numbers</span><a class="headerlink" href="#id5" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>maintenance_rule: 16 cases over 4 x 4
+  immediate     9
+  scheduled     3
+  monitor       4
+case 0 -&gt; immediate
+case 15 -&gt; immediate
+unknown-last: condition=Fallback criticality=Fallback
+action         immediate   scheduled   monitor
+prior          0.3333      0.3333      0.3333      -&gt; immediate
+apply_feedback -&gt; 0
+post           0.2500      0.5000      0.2500      -&gt; scheduled
+no observation 0.3333      0.3333      0.3333      -&gt; immediate
+</pre></div>
+</div>
+</div>
+</section>
+<section id="behaviour-comparison">
+<h2><span class="section-number">9.9. </span>Behaviour comparison<a class="headerlink" href="#behaviour-comparison" title="Link to this heading"></a></h2>
+<p>Both engines were asked the same question: <code class="docutils literal notranslate"><span class="pre">degraded</span></code> and <code class="docutils literal notranslate"><span class="pre">supporting</span></code>.
+The rule engine reads that cell of the decision table and returns
+<code class="docutils literal notranslate"><span class="pre">scheduled</span></code> — case 5 of <code class="docutils literal notranslate"><span class="pre">maintenance.csv</span></code>. The Bayesian engine is handed
+the same two values as observations:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 20.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Call</p></th>
+<th class="head"><p>Answer</p></th>
+<th class="head"><p>What produced it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Rule engine, <code class="docutils literal notranslate"><span class="pre">degraded</span></code>/<code class="docutils literal notranslate"><span class="pre">supporting</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scheduled</span></code></p></td>
+<td><p>a degraded machine that only supports a line is scheduled, not attended</p></td>
+</tr>
+<tr class="row-odd"><td><p>Bayesian, prior</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">immediate</span></code></p></td>
+<td><p>uniform, so the argmax is index 0 and says nothing yet about this input</p></td>
+</tr>
+<tr class="row-even"><td><p>Bayesian, after one feedback</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scheduled</span></code></p></td>
+<td><p>the feedback named <code class="docutils literal notranslate"><span class="pre">scheduled</span></code>, which is the rule engine’s own answer</p></td>
+</tr>
+<tr class="row-odd"><td><p>Bayesian, no observation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">immediate</span></code></p></td>
+<td><p>the frozen fallback, unchanged by that feedback</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">degraded</span></code> and <code class="docutils literal notranslate"><span class="pre">supporting</span></code> is one of the three cells the cascade
+schedules, while a uniform prior returns <code class="docutils literal notranslate"><span class="pre">immediate</span></code> — also the unknown-input
+answer. After one feedback the two agree at <code class="docutils literal notranslate"><span class="pre">0.5000</span></code>. The last line is the
+policy statement: a machine nobody inspected still gets <code class="docutils literal notranslate"><span class="pre">immediate</span></code>, however
+often this site has chosen to defer.</p>
+</section>
+<section id="provenance-and-assumptions">
+<h2><span class="section-number">9.10. </span>Provenance and assumptions<a class="headerlink" href="#provenance-and-assumptions" title="Link to this heading"></a></h2>
+<p>The four-way maintenance taxonomy (reactive, preventive, predictive,
+reliability-centred) comes from the US DOE FEMP operations-and-maintenance
+guide, and the consequence-based choice of strategy — an identical fan
+supporting a restroom versus a smoke-purge system — comes from the NASA
+reliability-centred maintenance guide, both linked in the manifest with an
+access date. The three condition bands, the three criticality classes and the
+mapping between them are assumptions and are marked as such.</p>
+</section>
+<section id="disclaimer-and-may-not-say">
+<h2><span class="section-number">9.11. </span>Disclaimer and “may not say”<a class="headerlink" href="#disclaimer-and-may-not-say" title="Link to this heading"></a></h2>
+<p>This example does not establish equipment reliability, availability, failure
+probability, or compliance with ISO 13374-1 or IEC 60079-17. No certification,
+no failure-rate claim, and no measured accuracy may be stated for it.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ev_charging.html" class="btn btn-neutral float-left" title="8. EV charging" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="triage.html" class="btn btn-neutral float-right" title="10. Work-item triage" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, HeT-FTI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

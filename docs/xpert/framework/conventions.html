@@ -1,0 +1,363 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6. Conventions and error codes &mdash; xpert 0.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=db4ced98" />
+
+  
+    <link rel="shortcut icon" href="../_static/ALL_xpert_logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a58bc63e"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sidebar.js?v=cd59f2f2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="7. What the zero-heap design costs" href="cost-model.html" />
+    <link rel="prev" title="5. Symbols, units and frames" href="symbols.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            xpert
+              <img src="../_static/ALL_xpert_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">1. Getting started: a first decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">2. Installing and consuming xpert</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">3. Architecture: observation, decision, feedback</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">1. Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="core-abstractions.html">2. Core abstractions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="engines.html">3. Two engines: rule vs Bayesian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vocabulary.html">4. Domain vocabulary and name bridging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="symbols.html">5. Symbols, units and frames</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">6. Conventions and error codes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#align-first-then-compare">6.1. Align first, then compare</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#names-this-library-fixes">6.2. Names this library fixes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-error-code-family">6.3. The error-code family</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#comparing-against-an-external-reference">6.4. Comparing against an external reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-this-page-does-not-claim">6.5. What this page does not claim</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cost-model.html">7. What the zero-heap design costs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fidelity.html">8. How much an example proves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">9. Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bayesian adaptation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/index.html">1. The Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/the-model.html">2. What a Bayesian model is here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/mathematics.html">3. The mathematics of a counted posterior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/learning-from-feedback.html">4. Learning from feedback: what one call changes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/adaptation-curves.html">5. What adaptation looks like over time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/simulated-behaviour.html">6. What the simulations show, and what they do not</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Domain examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/washing_machine.html">1. Washing machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dryer.html">2. Dryer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dishwasher.html">3. Dishwasher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/refrigerator.html">4. Refrigerator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/hvac_mode.html">5. Air conditioner</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/water_heater.html">6. Water heater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/irrigation.html">7. Irrigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ev_charging.html">8. EV charging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/maintenance.html">9. Maintenance decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/triage.html">10. Work-item triage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides by task</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/index.html">1. Guides by task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/choose-engine.html">2. Choosing an engine for this task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/write-a-rule-pack.html">3. Writing a rule pack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/load-a-bayes-model.html">4. Loading a Bayes model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/apply-feedback.html">5. Applying feedback</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/thresholds-and-safety.html">6. Thresholds and safety roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/c-and-cpp-callers.html">7. Calling the same kernel from C and from C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/python-and-sil.html">8. What Python can do, and what it cannot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/mcu-and-zero-heap.html">9. What must hold to run on an MCU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/verify-a-pack.html">10. Proving a pack is correct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/add-a-domain.html">11. Adding a domain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/walkthrough.html">12. One load, step by step</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/core.html">Core types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/rule.html">Rule engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bayes.html">Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/pack.html">Domain packs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/platform.html">Platform primitives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api.html">C and Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/examples.html">Domain examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Evidence and limits</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/capabilities.html">1. What each capability owes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/boundaries.html">2. What the library does not do</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/usage.html">3. The claim ledger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/verification.html">4. What has run, and what has not</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/mcu-soc.html">5. MCU and SoC benchmark status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compliance/index.html">6. Compliance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development and provenance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development/index.html">1. Development and provenance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/reproducing.html">2. Reproducing the numbers on this site</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/sop.html">3. Changing a page safely</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xpert</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">6. </span>Conventions and error codes</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/framework/conventions.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="conventions-and-error-codes">
+<h1><span class="section-number">6. </span>Conventions and error codes<a class="headerlink" href="#conventions-and-error-codes" title="Link to this heading"></a></h1>
+<p>This page answers what this library expects of a name and an error code, and
+which of those expectations a check actually holds. It does not answer what a
+role means — that is <a class="reference internal" href="../guides/thresholds-and-safety.html"><span class="doc">Thresholds and safety roles</span></a>.</p>
+<section id="align-first-then-compare">
+<h2><span class="section-number">6.1. </span>Align first, then compare<a class="headerlink" href="#align-first-then-compare" title="Link to this heading"></a></h2>
+<p>Nothing in this library can be compared against an outside implementation until
+the two agree on names, on the direction of “no answer”, and on units. A
+comparison run before that measure the conventions, not the behaviour; the
+units half of the problem is on <a class="reference internal" href="symbols.html"><span class="doc">Symbols, units and frames</span></a>.</p>
+<p>The conventions below are not a preference: they are what the tree already does.
+The code is the specification, and where a header and this page disagree, the
+header is correct and the page is the defect.</p>
+</section>
+<section id="names-this-library-fixes">
+<h2><span class="section-number">6.2. </span>Names this library fixes<a class="headerlink" href="#names-this-library-fixes" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 40.0%" />
+<col style="width: 38.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Convention</p></th>
+<th class="head"><p>Enforced by</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>type names</p></td>
+<td><p>UpperCamel, and the name states the role rather than the storage:
+<code class="docutils literal notranslate"><span class="pre">ThresholdDecl</span></code>, <code class="docutils literal notranslate"><span class="pre">PackManifest</span></code>, <code class="docutils literal notranslate"><span class="pre">FieldSpec</span></code> (<code class="docutils literal notranslate"><span class="pre">manifest.hpp:46</span></code>,
+<code class="docutils literal notranslate"><span class="pre">manifest.hpp:90</span></code>, <code class="docutils literal notranslate"><span class="pre">vocabulary.hpp:35</span></code>)</p></td>
+<td><p>none – <code class="docutils literal notranslate"><span class="pre">.github/misc/.clang-tidy</span></code> enables no identifier check</p></td>
+</tr>
+<tr class="row-odd"><td><p>functions and free calls</p></td>
+<td><p>lower_snake: <code class="docutils literal notranslate"><span class="pre">guard_learnable</span></code> (<code class="docutils literal notranslate"><span class="pre">thresholds.hpp:34</span></code>),
+<code class="docutils literal notranslate"><span class="pre">apply_feedback</span></code> (<code class="docutils literal notranslate"><span class="pre">update.hpp:148</span></code>)</p></td>
+<td><p>none – same reason</p></td>
+</tr>
+<tr class="row-even"><td><p>constants</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">k</span></code> then UpperCamel: <code class="docutils literal notranslate"><span class="pre">kMaxObservationFields</span></code>
+(<code class="docutils literal notranslate"><span class="pre">observation.hpp:33</span></code>), <code class="docutils literal notranslate"><span class="pre">kDryWeightLimitG</span></code></p></td>
+<td><p>none – same reason</p></td>
+</tr>
+<tr class="row-odd"><td><p>data members</p></td>
+<td><p>lower_snake; a private member adds a trailing underscore: <code class="docutils literal notranslate"><span class="pre">buffer_</span></code>
+(<code class="docutils literal notranslate"><span class="pre">rule.hpp:119</span></code>)</p></td>
+<td><p>none – same reason</p></td>
+</tr>
+<tr class="row-even"><td><p>macros</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XPERT_</span></code> then upper snake: <code class="docutils literal notranslate"><span class="pre">XPERT_ABI_VERSION</span></code>,
+<code class="docutils literal notranslate"><span class="pre">XPERT_ERR_ROLE</span></code> (<code class="docutils literal notranslate"><span class="pre">xpert_types.h:29</span></code>)</p></td>
+<td><p>none – same reason</p></td>
+</tr>
+<tr class="row-odd"><td><p>exported C functions</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">xpert_</span></code> then the family: <code class="docutils literal notranslate"><span class="pre">xpert_rule_decide</span></code> for the rule side,
+<code class="docutils literal notranslate"><span class="pre">xpert_bayes_adapt</span></code> for the Bayesian side (<code class="docutils literal notranslate"><span class="pre">bridge.cpp:403</span></code>,
+<code class="docutils literal notranslate"><span class="pre">bridge.cpp:330</span></code>)</p></td>
+<td><p>none – the prefix is a convention, not a rule</p></td>
+</tr>
+<tr class="row-even"><td><p>internal helpers</p></td>
+<td><p>the prefix is dropped inside the anonymous namespace: <code class="docutils literal notranslate"><span class="pre">rule_decide</span></code>
+beside the exported <code class="docutils literal notranslate"><span class="pre">xpert_rule_decide</span></code> (<code class="docutils literal notranslate"><span class="pre">bridge.cpp:111</span></code>)</p></td>
+<td><p>none – and this is the row where dropping it is correct</p></td>
+</tr>
+<tr class="row-odd"><td><p>header guard</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">#pragma</span> <span class="pre">once</span></code>, never a named guard macro (<code class="docutils literal notranslate"><span class="pre">rule.hpp:1</span></code>)</p></td>
+<td><p>none – every public header follows it and nothing checks the next one</p></td>
+</tr>
+<tr class="row-even"><td><p>file suffix</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.h</span></code> and <code class="docutils literal notranslate"><span class="pre">.c</span></code> for C, <code class="docutils literal notranslate"><span class="pre">.hpp</span></code> and <code class="docutils literal notranslate"><span class="pre">.cpp</span></code> for C++</p></td>
+<td><p>the build’s file patterns, which is why a file with another suffix is
+silently not built</p></td>
+</tr>
+</tbody>
+</table>
+<p>The last row has a mechanical consequence rather than a stylistic one: a header
+with the wrong suffix is not compiled, not reported, and not in the package.
+<code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> holds the four patterns and sits outside the citation gate’s
+file set (<code class="docutils literal notranslate"><span class="pre">citation_gate.py:74</span></code>).</p>
+</section>
+<section id="the-error-code-family">
+<h2><span class="section-number">6.3. </span>The error-code family<a class="headerlink" href="#the-error-code-family" title="Link to this heading"></a></h2>
+<p>One enum, five families, and the family is the decade.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.0%" />
+<col style="width: 42.0%" />
+<col style="width: 42.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Family</p></th>
+<th class="head"><p>Values and what they mean</p></th>
+<th class="head"><p>Enforced by</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>general</p></td>
+<td><p>0 OK, 1 null argument, 2 out of range, 3 wrong state
+(<code class="docutils literal notranslate"><span class="pre">xpert_types.h:44</span></code>)</p></td>
+<td><p>the indexed rule entry checks its pointers and returns 1 before
+dispatching (<code class="docutils literal notranslate"><span class="pre">bridge.cpp:405</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>model</p></td>
+<td><p>10 schema, 11 version, 12 shape (<code class="docutils literal notranslate"><span class="pre">xpert_types.h:44</span></code>)</p></td>
+<td><p>the loader, through its out-parameter (<code class="docutils literal notranslate"><span class="pre">bridge.cpp:263</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p>state</p></td>
+<td><p>20 version, 21 corrupt (<code class="docutils literal notranslate"><span class="pre">xpert_types.h:49</span></code>)</p></td>
+<td><p>inference, when a stored distribution will not form
+(<code class="docutils literal notranslate"><span class="pre">infer.hpp:145</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>feedback</p></td>
+<td><p>30 inconsistent, 31 out of range (<code class="docutils literal notranslate"><span class="pre">xpert_types.h:53</span></code>)</p></td>
+<td><p>the adapt edge, on text it cannot parse (<code class="docutils literal notranslate"><span class="pre">bridge.cpp:336</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p>role</p></td>
+<td><p>40, a frozen role reached the updatable channel
+(<code class="docutils literal notranslate"><span class="pre">xpert_types.h:57</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">guard_learnable</span></code> produces it, and nothing in the library calls it
+(<code class="docutils literal notranslate"><span class="pre">thresholds.hpp:9</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+<p>Each code has exactly one message, and an unrecognised number gets a fallback
+string instead of silence (<code class="docutils literal notranslate"><span class="pre">version.c:45</span></code>). That much is mechanical.</p>
+<p>The numbering is not. Three of the twelve values are produced by nothing in the
+library — the state code, the model-version code and the state-version code — so
+a branch on one of them can never fire (<code class="docutils literal notranslate"><span class="pre">error.hpp:13</span></code>). Of the twelve, exactly
+one value is pinned by a test; the others can be renumbered with every check
+green (<code class="docutils literal notranslate"><span class="pre">xpert_types.h:13</span></code>). Two consequences follow for a consumer: branch on
+the enumerator, never on the number, and do not treat a missing code as evidence
+that the condition cannot occur.</p>
+<p>The width is also not yours to assume. It is chosen by the compiler — four bytes
+by default, one under short enums — and a loader writes through a caller-owned
+pointer to it, so a caller built the other way hands over an object the library
+will overrun (<code class="docutils literal notranslate"><span class="pre">xpert_types.h:9</span></code>).</p>
+</section>
+<section id="comparing-against-an-external-reference">
+<h2><span class="section-number">6.4. </span>Comparing against an external reference<a class="headerlink" href="#comparing-against-an-external-reference" title="Link to this heading"></a></h2>
+<p>Three alignments turn a comparison into a measurement.</p>
+<p><strong>The error table.</strong> A vendor’s code set is usually flat and theirs; ours is
+five decades. Map each external condition to a family first, and record the ones
+that have none: a condition this library cannot express is a finding, not a gap
+to smooth over.</p>
+<p><strong>The direction of “no answer”.</strong> Our rule path refuses rather than truncates
+(<code class="docutils literal notranslate"><span class="pre">rule.hpp:89</span></code>), and our C++ result distinguishes “no value” with a separate
+flag (<code class="docutils literal notranslate"><span class="pre">types.hpp:344</span></code>) while our C surface encodes it in the value
+(<code class="docutils literal notranslate"><span class="pre">washing_api.h:65</span></code>). A reference that returns a default in either position
+will disagree with us on every missing input, and the disagreement is about the
+encoding, not the decision.</p>
+<p><strong>The units.</strong> Two numbers in different frames compare the frames;
+<a class="reference internal" href="symbols.html"><span class="doc">Symbols, units and frames</span></a> is where each is written down.</p>
+</section>
+<section id="what-this-page-does-not-claim">
+<h2><span class="section-number">6.5. </span>What this page does not claim<a class="headerlink" href="#what-this-page-does-not-claim" title="Link to this heading"></a></h2>
+<p>One claim id covers part of this page: <code class="docutils literal notranslate"><span class="pre">bounded-containers-refuse</span></code>, for the
+refusal rule cited above. No claim in the ledger covers naming, the decade
+layout, the width of the error type, or the <code class="docutils literal notranslate"><span class="pre">xpert_</span></code> / <code class="docutils literal notranslate"><span class="pre">xpert_bayes_</span></code> prefix
+split — those are read from the headers.</p>
+<p>This page does not claim to be a coding standard. It records what the tree
+already does and names the check that holds each row; where the last column says
+<code class="docutils literal notranslate"><span class="pre">none</span></code>, a new file can break the row and nothing turns red. A <code class="docutils literal notranslate"><span class="pre">none</span></code> row is an
+absence, and no citation can prove an absence — which is why those cells name the
+check that would have to exist instead of pointing at a line.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="symbols.html" class="btn btn-neutral float-left" title="5. Symbols, units and frames" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="cost-model.html" class="btn btn-neutral float-right" title="7. What the zero-heap design costs" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, HeT-FTI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

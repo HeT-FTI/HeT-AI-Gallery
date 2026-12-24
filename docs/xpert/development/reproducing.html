@@ -1,0 +1,408 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2. Reproducing the numbers on this site &mdash; xpert 0.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=db4ced98" />
+
+  
+    <link rel="shortcut icon" href="../_static/ALL_xpert_logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a58bc63e"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sidebar.js?v=cd59f2f2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="3. Changing a page safely" href="sop.html" />
+    <link rel="prev" title="1. Development and provenance" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            xpert
+              <img src="../_static/ALL_xpert_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">1. Getting started: a first decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">2. Installing and consuming xpert</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">3. Architecture: observation, decision, feedback</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../framework/index.html">1. Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/core-abstractions.html">2. Core abstractions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/engines.html">3. Two engines: rule vs Bayesian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/vocabulary.html">4. Domain vocabulary and name bridging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/symbols.html">5. Symbols, units and frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/conventions.html">6. Conventions and error codes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/cost-model.html">7. What the zero-heap design costs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/fidelity.html">8. How much an example proves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/glossary.html">9. Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bayesian adaptation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/index.html">1. The Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/the-model.html">2. What a Bayesian model is here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/mathematics.html">3. The mathematics of a counted posterior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/learning-from-feedback.html">4. Learning from feedback: what one call changes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/adaptation-curves.html">5. What adaptation looks like over time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/simulated-behaviour.html">6. What the simulations show, and what they do not</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Domain examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/washing_machine.html">1. Washing machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dryer.html">2. Dryer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dishwasher.html">3. Dishwasher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/refrigerator.html">4. Refrigerator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/hvac_mode.html">5. Air conditioner</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/water_heater.html">6. Water heater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/irrigation.html">7. Irrigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ev_charging.html">8. EV charging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/maintenance.html">9. Maintenance decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/triage.html">10. Work-item triage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides by task</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/index.html">1. Guides by task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/choose-engine.html">2. Choosing an engine for this task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/write-a-rule-pack.html">3. Writing a rule pack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/load-a-bayes-model.html">4. Loading a Bayes model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/apply-feedback.html">5. Applying feedback</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/thresholds-and-safety.html">6. Thresholds and safety roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/c-and-cpp-callers.html">7. Calling the same kernel from C and from C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/python-and-sil.html">8. What Python can do, and what it cannot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/mcu-and-zero-heap.html">9. What must hold to run on an MCU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/verify-a-pack.html">10. Proving a pack is correct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/add-a-domain.html">11. Adding a domain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/walkthrough.html">12. One load, step by step</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/core.html">Core types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/rule.html">Rule engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bayes.html">Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/pack.html">Domain packs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/platform.html">Platform primitives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api.html">C and Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/examples.html">Domain examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Evidence and limits</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/capabilities.html">1. What each capability owes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/boundaries.html">2. What the library does not do</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/usage.html">3. The claim ledger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/verification.html">4. What has run, and what has not</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/mcu-soc.html">5. MCU and SoC benchmark status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compliance/index.html">6. Compliance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development and provenance</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">1. Development and provenance</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">2. Reproducing the numbers on this site</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#before-you-run-anything">2.1. Before you run anything</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#one-command-that-runs-every-project-gate">2.2. One command that runs every project gate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-package-and-its-suite">2.3. The package and its suite</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-document-gates">2.4. The document gates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#figures-and-the-frozen-vector-pins">2.5. Figures and the frozen-vector pins</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-documentation-build">2.6. The documentation build</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-only-a-local-machine-can-check">2.7. What only a local machine can check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#one-machine-s-full-run-2026-12-09">2.8. One machine’s full run, 2026-12-09</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#numbers-with-no-re-check-command">2.9. Numbers with no re-check command</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-this-page-does-not-claim">2.10. What this page does not claim</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="sop.html">3. Changing a page safely</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xpert</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2. </span>Reproducing the numbers on this site</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/development/reproducing.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="reproducing-the-numbers-on-this-site">
+<h1><span class="section-number">2. </span>Reproducing the numbers on this site<a class="headerlink" href="#reproducing-the-numbers-on-this-site" title="Link to this heading"></a></h1>
+<p>This page answers one question: which command regenerates or re-checks each number this
+site prints, and what has to be installed first? It does not claim that a command which
+passes on one operating system, compiler or Conan cache passes on another.</p>
+<section id="before-you-run-anything">
+<h2><span class="section-number">2.1. </span>Before you run anything<a class="headerlink" href="#before-you-run-anything" title="Link to this heading"></a></h2>
+<p>The gates are Python scripts with no dependency beyond the standard library and git. The
+package suite needs Conan 2, a C++17 compiler and the ETL headers Conan fetches. The
+emulator sweeps need <code class="docutils literal notranslate"><span class="pre">qemu-system-arm</span></code>, Renode and the cross toolchains. The
+documentation build needs Doxygen, Graphviz and the pinned Sphinx stack the Docs job
+installs (<code class="docutils literal notranslate"><span class="pre">docs-build.yml:30</span></code>). Redrawing a figure additionally needs matplotlib at the
+version the pins record; nothing else does.</p>
+</section>
+<section id="one-command-that-runs-every-project-gate">
+<h2><span class="section-number">2.2. </span>One command that runs every project gate<a class="headerlink" href="#one-command-that-runs-every-project-gate" title="Link to this heading"></a></h2>
+<p>From the repository root:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bash<span class="w"> </span>.github/project/ci.sh
+</pre></div>
+</div>
+<p>The script discovers every <code class="docutils literal notranslate"><span class="pre">*_gate.py</span></code> rather than carrying a list, and the inventory
+refuses a gate that exists but is named by no covered entry (<code class="docutils literal notranslate"><span class="pre">p3_gate.py:10</span></code>). It runs
+every check first and every <code class="docutils literal notranslate"><span class="pre">--selftest</span></code> afterwards, because a gate that has never been
+shown to fail is a gate nobody should trust (<code class="docutils literal notranslate"><span class="pre">p3_gate.py:19</span></code>). CI reaches the same file
+through the project-gates job (<code class="docutils literal notranslate"><span class="pre">ci-orchestrator.yml:230</span></code>).</p>
+<p>The script does not run the emulator sweeps, and that is a rule, not an omission: a heavy
+check may only run in the caller declared for it (<code class="docutils literal notranslate"><span class="pre">ci_policy_gate.py:10</span></code>).</p>
+</section>
+<section id="the-package-and-its-suite">
+<h2><span class="section-number">2.3. </span>The package and its suite<a class="headerlink" href="#the-package-and-its-suite" title="Link to this heading"></a></h2>
+<p>The Tests job builds and runs the suite with the build type the controller injects:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conan<span class="w"> </span>create<span class="w"> </span>.<span class="w"> </span>-s<span class="w"> </span><span class="nv">build_type</span><span class="o">=</span>Debug<span class="w"> </span>--build<span class="o">=</span>missing
+</pre></div>
+</div>
+<p>Reproduce the shape rather than the number. Tests run on two OS legs
+(<code class="docutils literal notranslate"><span class="pre">full-test-automation.yml:39</span></code>). The build job covers three OS legs
+(<code class="docutils literal notranslate"><span class="pre">ci-build-test.yml:29</span></code>) but switches the suite off there (<code class="docutils literal notranslate"><span class="pre">ci-build-test.yml:77</span></code>),
+so a green Windows build is a compile result, not a test result. The suite’s transcript
+is uploaded as an artifact (<code class="docutils literal notranslate"><span class="pre">full-test-automation.yml:110</span></code>), and the coverage summary
+the job asserts is written under <code class="docutils literal notranslate"><span class="pre">test_package/test/export/coverage/</span></code>
+(<code class="docutils literal notranslate"><span class="pre">full-test-automation.yml:127</span></code>).</p>
+</section>
+<section id="the-document-gates">
+<h2><span class="section-number">2.4. </span>The document gates<a class="headerlink" href="#the-document-gates" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 40.0%" />
+<col style="width: 26.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Number or property it re-checks</p></th>
+<th class="head"><p>Owner</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">.github/project/claim_gate.py</span></code></p></td>
+<td><p>the claim count and the level spread; no claim above level three today</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">claim_gate.py:829</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">.github/project/domain_gate.py</span></code></p></td>
+<td><p>registered packs, delivered domains, planned domains</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">domain_gate.py:393</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">.github/project/kat_gate.py</span></code></p></td>
+<td><p>every vector appears in the corpus, and the model hash matches its pin</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">kat_gate.py:18</span></code>, <code class="docutils literal notranslate"><span class="pre">kat_gate.py:28</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">.github/project/docsexamples_gate.py</span></code></p></td>
+<td><p>both figure hashes, and every shown program compiles and matches its transcript</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">docsexamples_gate.py:43</span></code>, <code class="docutils literal notranslate"><span class="pre">docsexamples_gate.py:51</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">.github/project/citation_gate.py</span></code></p></td>
+<td><p>every <code class="docutils literal notranslate"><span class="pre">path:line</span></code> on the site, and in a comment under <code class="docutils literal notranslate"><span class="pre">include/</span></code> or <code class="docutils literal notranslate"><span class="pre">src/</span></code>,
+resolves to a statement whose text is what <code class="docutils literal notranslate"><span class="pre">citations.json</span></code> pins</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">citation_gate.py:336</span></code>, <code class="docutils literal notranslate"><span class="pre">citation_gate.py:290</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">.github/project/docsurface_gate.py</span></code></p></td>
+<td><p>the compliance mirror, and how much of each catalog is translated</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">docsurface_gate.py:1925</span></code>, <code class="docutils literal notranslate"><span class="pre">docsurface_gate.py:1934</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">.github/project/version_gate.py</span></code></p></td>
+<td><p>the release number, on every surface that states it: <code class="docutils literal notranslate"><span class="pre">doc_versions</span></code>, the string
+<code class="docutils literal notranslate"><span class="pre">xpert_version_string</span></code> returns, each <code class="docutils literal notranslate"><span class="pre">&#64;since</span></code> stamp, the install command a reader
+is told to run, and the baseline tag</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">version_gate.py:251</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">.github/misc/gates.py</span> <span class="pre">format</span></code></p></td>
+<td><p>the formatted file count</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">gates.py:173</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="figures-and-the-frozen-vector-pins">
+<h2><span class="section-number">2.5. </span>Figures and the frozen-vector pins<a class="headerlink" href="#figures-and-the-frozen-vector-pins" title="Link to this heading"></a></h2>
+<p>Two different checks are easy to confuse. The figure pins live in
+<code class="docutils literal notranslate"><span class="pre">docs/sphinx/examples/figures.json</span></code> and are recomputed by the examples gate, which
+compares both the CSV and the PNG hash and reports neither without a compiler or a
+plotting library (<code class="docutils literal notranslate"><span class="pre">docsexamples_gate.py:43</span></code>). The tool that draws figures also accepts
+<code class="docutils literal notranslate"><span class="pre">--check</span></code>, and that flag is not the pin check: it tests that each PNG exists and then
+reports success, so it can pass on a figure whose bytes no longer match their pin.
+Treat the gate as the check.</p>
+<p>To redraw, install matplotlib at the pinned version and run the tool without <code class="docutils literal notranslate"><span class="pre">--check</span></code>;
+it rewrites the pins as it draws. Commit the CSV, the PNG and the pins together, or the
+gate is red for a reason you already know.</p>
+<p>The frozen-vector pins work the same way from the other side. The vectors are derived from the
+corpus, and the gate re-derives the containment from the two committed files, so the
+generator is not trusted (<code class="docutils literal notranslate"><span class="pre">kat_gate.py:18</span></code>). The Bayesian model’s identity is a hash and
+a length, not a byte count alone (<code class="docutils literal notranslate"><span class="pre">kat_gate.py:28</span></code>).</p>
+</section>
+<section id="the-documentation-build">
+<h2><span class="section-number">2.6. </span>The documentation build<a class="headerlink" href="#the-documentation-build" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>docs/build.py
+</pre></div>
+</div>
+<p>This runs <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">gettext</span></code> and <code class="docutils literal notranslate"><span class="pre">sphinx-intl</span> <span class="pre">update</span></code> and then renders HTML
+(<code class="docutils literal notranslate"><span class="pre">docs/build.py:537</span></code>, <code class="docutils literal notranslate"><span class="pre">docs/build.py:538</span></code>, <code class="docutils literal notranslate"><span class="pre">docs/build.py:548</span></code>). It does not compile
+<code class="docutils literal notranslate"><span class="pre">.mo</span></code>; the tracked helper that does is <code class="docutils literal notranslate"><span class="pre">.github/project/docs/po2mo.py</span></code>
+(<code class="docutils literal notranslate"><span class="pre">po2mo.py:2</span></code>). A translated page with a stale catalog therefore still renders the old
+sentence until somebody compiles it.</p>
+</section>
+<section id="what-only-a-local-machine-can-check">
+<h2><span class="section-number">2.7. </span>What only a local machine can check<a class="headerlink" href="#what-only-a-local-machine-can-check" title="Link to this heading"></a></h2>
+<p>Two checks in the pipeline need something a hosted runner does not have, so a green
+cloud run says nothing about them and a red local one may be the machine rather than the
+tree.</p>
+<p><strong>MegaLinter.</strong> The SAST layer runs inside the pinned container image, so it needs a
+container engine. The native gates in the same workflow — format, tidy, the include guard,
+the secret scan — do not, and they are the ones a contributor can run without one.</p>
+<p><strong>The cross-compile check.</strong> Two environment traps, both of which report as a wrong
+architecture rather than as a wrong machine. The check asks Conan for a package and takes
+the first one it lists (<code class="docutils literal notranslate"><span class="pre">cross_compile_check.py:127</span></code>), so two targets sharing one cache
+can inspect the archive the <em>other</em> target built; give each target a cache of its own.
+And <code class="docutils literal notranslate"><span class="pre">readelf</span></code> prints in the machine’s locale (<code class="docutils literal notranslate"><span class="pre">cross_compile_check.py:206</span></code>) while the
+parse expects the English field names, so a localised machine needs <code class="docutils literal notranslate"><span class="pre">LC_ALL=C</span></code>.</p>
+<p>The example programs used to be a third entry in this list, on the argument that the
+project-gates job should keep installing nothing. It installs the ETL headers now, because
+that argument priced the wrong thing: the headers are 7.8 MB and one <code class="docutils literal notranslate"><span class="pre">conan</span> <span class="pre">install</span></code> that
+compiles nothing, while the checks it enables — 23 programs on the Sphinx side, 6 on the
+Doxygen side — add about two minutes to a job that finishes ahead of the slowest one anyway.
+Both gates still abstain per file with the paths they looked at, so a machine without Conan
+reports what it did not check instead of failing (<code class="docutils literal notranslate"><span class="pre">docsexamples_gate.py:51</span></code>,
+<code class="docutils literal notranslate"><span class="pre">doxexamples_gate.py:281</span></code>); the difference is that a cloud run no longer lands in that
+state.</p>
+</section>
+<section id="one-machine-s-full-run-2026-12-09">
+<h2><span class="section-number">2.8. </span>One machine’s full run, 2026-12-09<a class="headerlink" href="#one-machine-s-full-run-2026-12-09" title="Link to this heading"></a></h2>
+<p>A snapshot, not a pin: one laptop, one Conan cache, one locale. It is here so that a later
+reader can see what a complete run produces rather than what it is supposed to produce, and
+a stale snapshot is not a defect — the numbers above own themselves, and this table owns
+nothing.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>What it showed</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bash</span> <span class="pre">.github/project/ci.sh</span></code></p></td>
+<td><p>29 gates and 30 <code class="docutils literal notranslate"><span class="pre">--selftest</span></code> suites, nothing skipped</p></td>
+</tr>
+<tr class="row-odd"><td><p>the examples gate, with the cache populated</p></td>
+<td><p>23 of 23 programs compiled, and stdout and CSV matched byte for byte</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">conan</span> <span class="pre">create</span></code> with the suite</p></td>
+<td><p>234 cases passed, line coverage 93.6% of 3140 lines</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">docs/build.py</span></code></p></td>
+<td><p>both languages of the site and all four Doxygen trees, no <code class="docutils literal notranslate"><span class="pre">ERROR:</span></code> line</p></td>
+</tr>
+<tr class="row-even"><td><p>format, tidy, the include guard</p></td>
+<td><p>clean</p></td>
+</tr>
+<tr class="row-odd"><td><p>both cross targets, each against its own cache</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ELF32</span></code> ARM for the M-core leg, <code class="docutils literal notranslate"><span class="pre">ELF64</span></code> AArch64 for the A-core one</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="numbers-with-no-re-check-command">
+<h2><span class="section-number">2.9. </span>Numbers with no re-check command<a class="headerlink" href="#numbers-with-no-re-check-command" title="Link to this heading"></a></h2>
+<p>Three numbers on this site have an owner but no command of their own:</p>
+<ul class="simple">
+<li><p>the host test count. It exists only in the transcript the Tests job uploads
+(<code class="docutils literal notranslate"><span class="pre">full-test-automation.yml:110</span></code>); counting assertions in the source is not the same
+number and drifts the moment a parameterised case is added.</p></li>
+<li><p>the page count of the site. No registry enumerates pages. The only page counts with an
+owner are the guide count (<code class="docutils literal notranslate"><span class="pre">docsexamples_gate.py:488</span></code>) and the domain count
+(<code class="docutils literal notranslate"><span class="pre">domain_gate.py:393</span></code>).</p></li>
+<li><p>the figure “drift” report the drawing tool advertises. It reports presence, not drift;
+the pin check is the gate (<code class="docutils literal notranslate"><span class="pre">docsexamples_gate.py:43</span></code>).</p></li>
+</ul>
+<p>Where a number has no command, this page names the file that owns it instead of inventing
+one.</p>
+</section>
+<section id="what-this-page-does-not-claim">
+<h2><span class="section-number">2.10. </span>What this page does not claim<a class="headerlink" href="#what-this-page-does-not-claim" title="Link to this heading"></a></h2>
+<p>This page does not claim that these commands reproduce CI byte for byte, that a passing
+gate is evidence for a claim the gate does not name, or that a number without a command is
+wrong. It means that the number has an owner and no re-check, which is a smaller and
+different statement.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="1. Development and provenance" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="sop.html" class="btn btn-neutral float-right" title="3. Changing a page safely" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, HeT-FTI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

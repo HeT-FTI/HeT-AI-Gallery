@@ -1,0 +1,376 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4. Learning from feedback: what one call changes &mdash; xpert 0.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=db4ced98" />
+
+  
+    <link rel="shortcut icon" href="../_static/ALL_xpert_logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a58bc63e"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sidebar.js?v=cd59f2f2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="5. What adaptation looks like over time" href="adaptation-curves.html" />
+    <link rel="prev" title="3. The mathematics of a counted posterior" href="mathematics.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            xpert
+              <img src="../_static/ALL_xpert_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">1. Getting started: a first decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">2. Installing and consuming xpert</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">3. Architecture: observation, decision, feedback</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../framework/index.html">1. Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/core-abstractions.html">2. Core abstractions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/engines.html">3. Two engines: rule vs Bayesian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/vocabulary.html">4. Domain vocabulary and name bridging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/symbols.html">5. Symbols, units and frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/conventions.html">6. Conventions and error codes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/cost-model.html">7. What the zero-heap design costs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/fidelity.html">8. How much an example proves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/glossary.html">9. Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bayesian adaptation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">1. The Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="the-model.html">2. What a Bayesian model is here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mathematics.html">3. The mathematics of a counted posterior</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">4. Learning from feedback: what one call changes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#one-call-in-one-paragraph">4.1. One call, in one paragraph</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-arithmetic-of-one-increment">4.2. The arithmetic of one increment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-prior-strength-continuum">4.3. The prior-strength continuum</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#abstention-and-missing-observations">4.4. Abstention and missing observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#structural-conflicts-and-the-domain-they-were-written-for">4.5. Structural conflicts, and the domain they were written for</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#there-is-no-rollback">4.6. There is no rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-one-feedback-proves-and-what-it-does-not">4.7. What one feedback proves, and what it does not</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-this-page-does-not-claim">4.8. What this page does not claim</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="adaptation-curves.html">5. What adaptation looks like over time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulated-behaviour.html">6. What the simulations show, and what they do not</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Domain examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/washing_machine.html">1. Washing machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dryer.html">2. Dryer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dishwasher.html">3. Dishwasher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/refrigerator.html">4. Refrigerator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/hvac_mode.html">5. Air conditioner</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/water_heater.html">6. Water heater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/irrigation.html">7. Irrigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ev_charging.html">8. EV charging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/maintenance.html">9. Maintenance decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/triage.html">10. Work-item triage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides by task</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/index.html">1. Guides by task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/choose-engine.html">2. Choosing an engine for this task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/write-a-rule-pack.html">3. Writing a rule pack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/load-a-bayes-model.html">4. Loading a Bayes model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/apply-feedback.html">5. Applying feedback</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/thresholds-and-safety.html">6. Thresholds and safety roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/c-and-cpp-callers.html">7. Calling the same kernel from C and from C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/python-and-sil.html">8. What Python can do, and what it cannot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/mcu-and-zero-heap.html">9. What must hold to run on an MCU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/verify-a-pack.html">10. Proving a pack is correct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/add-a-domain.html">11. Adding a domain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/walkthrough.html">12. One load, step by step</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/core.html">Core types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/rule.html">Rule engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bayes.html">Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/pack.html">Domain packs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/platform.html">Platform primitives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api.html">C and Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/examples.html">Domain examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Evidence and limits</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/capabilities.html">1. What each capability owes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/boundaries.html">2. What the library does not do</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/usage.html">3. The claim ledger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/verification.html">4. What has run, and what has not</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/mcu-soc.html">5. MCU and SoC benchmark status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compliance/index.html">6. Compliance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development and provenance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development/index.html">1. Development and provenance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/reproducing.html">2. Reproducing the numbers on this site</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/sop.html">3. Changing a page safely</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xpert</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">4. </span>Learning from feedback: what one call changes</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/bayesian/learning-from-feedback.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="learning-from-feedback-what-one-call-changes">
+<h1><span class="section-number">4. </span>Learning from feedback: what one call changes<a class="headerlink" href="#learning-from-feedback-what-one-call-changes" title="Link to this heading"></a></h1>
+<p>This page answers what <code class="docutils literal notranslate"><span class="pre">apply_feedback</span></code> writes, in which units, and what its
+return code does not tell you. It does not answer how to choose a prior strength,
+and it does not claim that feedback makes a model better: “better” is not a
+quantity this engine stores. The entry points are <a class="reference internal" href="../reference/bayes.html"><span class="doc">Bayesian engine</span></a>.</p>
+<section id="one-call-in-one-paragraph">
+<h2><span class="section-number">4.1. </span>One call, in one paragraph<a class="headerlink" href="#one-call-in-one-paragraph" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">apply_feedback</span></code> takes the model by reference and a record of three fields:
+the observation, the chosen values, and the values that were recommended
+(<code class="docutils literal notranslate"><span class="pre">update.hpp:32</span></code>). It validates the observation against the model’s own
+condition schemas (<code class="docutils literal notranslate"><span class="pre">update.hpp:149</span></code>), refuses a selection set that contradicts
+itself (<code class="docutils literal notranslate"><span class="pre">update.hpp:154</span></code>), then walks the selections. For each selection it
+drops a gated sentinel (<code class="docutils literal notranslate"><span class="pre">update.hpp:171</span></code>), maps the value to an index in that
+target’s support (<code class="docutils literal notranslate"><span class="pre">update.hpp:174</span></code>), increments the fallback row unless the
+attribute is frozen (<code class="docutils literal notranslate"><span class="pre">update.hpp:185</span></code>), and increments one cell of the count
+table when every observed dimension can be located (<code class="docutils literal notranslate"><span class="pre">update.hpp:234</span></code>). It
+returns a code and nothing else; the arrays are the only record that a call
+happened (<code class="docutils literal notranslate"><span class="pre">update.hpp:148</span></code>, <code class="docutils literal notranslate"><span class="pre">model.hpp:13</span></code>).</p>
+</section>
+<section id="the-arithmetic-of-one-increment">
+<h2><span class="section-number">4.2. </span>The arithmetic of one increment<a class="headerlink" href="#the-arithmetic-of-one-increment" title="Link to this heading"></a></h2>
+<p>Two writes can happen per attribute, and they are not symmetric.</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-number">Table 4.1 </span><span class="caption-text">Which counter moves</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 44.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Write</p></th>
+<th class="head"><p>Condition</p></th>
+<th class="head"><p>How much</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">m0_alpha[bin]</span></code></p></td>
+<td><p>the attribute is not frozen</p></td>
+<td><p>one, even when the cell cannot be located (<code class="docutils literal notranslate"><span class="pre">update.hpp:188</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">alpha[cell,</span> <span class="pre">bin]</span></code></p></td>
+<td><p>every observed and upstream dimension was located</p></td>
+<td><p>one, and skipped entirely otherwise (<code class="docutils literal notranslate"><span class="pre">update.hpp:234</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+<p>The increment is a literal one. There is no weight, learning rate, decay or
+per-call multiplier in the function (<code class="docutils literal notranslate"><span class="pre">update.hpp:13</span></code>). A feedback is one
+imaginary observation, credited to the chosen value.</p>
+<p>The result is a probability because inference divides the row by its sum before
+it does anything else (<code class="docutils literal notranslate"><span class="pre">infer.hpp:148</span></code>). Only the ratios matter: a row of
+<code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">2,</span> <span class="pre">1,</span> <span class="pre">1]</span></code> and a row of <code class="docutils literal notranslate"><span class="pre">[2,</span> <span class="pre">4,</span> <span class="pre">2,</span> <span class="pre">2]</span></code> describe the same distribution,
+and <code class="docutils literal notranslate"><span class="pre">argmax</span></code> is taken on the normalised vector (<code class="docutils literal notranslate"><span class="pre">infer.hpp:1120</span></code>). A count is
+therefore not a score, a confidence or a margin. It is a concentration, and its
+meaning is relative to the other entries in the same row.</p>
+<p>The increment ignores the mask: a selection can add a count to a masked
+value, and inference applies the mask during normalisation
+(<code class="docutils literal notranslate"><span class="pre">infer.hpp:152</span></code>). Once the row is in use, that hidden count cancels out of the
+visible distribution. It can still change which row is used: the empty-cell test
+reads the raw row (<code class="docutils literal notranslate"><span class="pre">infer.hpp:97</span></code>), so a count on a hidden value can move the
+attribute from its fallback row to this one, and that can change the visible
+answer.</p>
+</section>
+<section id="the-prior-strength-continuum">
+<h2><span class="section-number">4.3. </span>The prior-strength continuum<a class="headerlink" href="#the-prior-strength-continuum" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">prior_strength</span></code> is not part of the update. It appears in one function,
+<code class="docutils literal notranslate"><span class="pre">inject_direct_prior</span></code> (<code class="docutils literal notranslate"><span class="pre">prior.hpp:26</span></code>), which writes a row from two numbers:
+<code class="docutils literal notranslate"><span class="pre">base_prior</span></code> in every entry, and <code class="docutils literal notranslate"><span class="pre">base_prior</span> <span class="pre">+</span> <span class="pre">prior_strength</span></code> in the entry
+at <code class="docutils literal notranslate"><span class="pre">k_star</span></code> (<code class="docutils literal notranslate"><span class="pre">prior.hpp:30</span></code>). The result is a concentration vector, so the
+strength is measured in the same unit as a count — a number of
+pseudo-observations on one value, not a percentage or a per-domain weight.
+The write is an assignment, not an accumulation (<code class="docutils literal notranslate"><span class="pre">prior.hpp:32</span></code>), so counts
+already in that row are replaced rather than kept.</p>
+<p>That is what makes it dimension-free: the same strength means the same number
+of real counts before a rival takes the lead. With the preferred entry at
+<code class="docutils literal notranslate"><span class="pre">base_prior</span> <span class="pre">+</span> <span class="pre">prior_strength</span></code>, a rival at a higher index needs
+<code class="docutils literal notranslate"><span class="pre">prior_strength</span> <span class="pre">+</span> <span class="pre">1</span></code> increments to pass it, because the comparison is strict
+(<code class="docutils literal notranslate"><span class="pre">infer.hpp:177</span></code>); a rival at a lower index needs only <code class="docutils literal notranslate"><span class="pre">prior_strength</span></code>,
+because at equal counts the tie already decides for the lower index. The
+strength is a dial on how many corrections the expert’s choice is worth.</p>
+<p>Two caveats belong to the function. It never validates <code class="docutils literal notranslate"><span class="pre">k_star</span></code>: an index
+outside the row writes <code class="docutils literal notranslate"><span class="pre">base_prior</span></code> everywhere and encodes no preference, and
+there is no return value in which to notice (<code class="docutils literal notranslate"><span class="pre">prior.hpp:9</span></code>). It also writes by
+computed address without checking that the array is long enough
+(<code class="docutils literal notranslate"><span class="pre">prior.hpp:11</span></code>). And because <code class="docutils literal notranslate"><span class="pre">apply_feedback</span></code> never reads the strength,
+changing it after a call has no retroactive effect on counts already written.</p>
+</section>
+<section id="abstention-and-missing-observations">
+<h2><span class="section-number">4.4. </span>Abstention and missing observations<a class="headerlink" href="#abstention-and-missing-observations" title="Link to this heading"></a></h2>
+<p>One function locates a dimension, and it answers the same <code class="docutils literal notranslate"><span class="pre">-1</span></code> for four
+different facts: the field is absent (<code class="docutils literal notranslate"><span class="pre">infer.hpp:299</span></code>), the wrapper says it is
+unavailable (<code class="docutils literal notranslate"><span class="pre">infer.hpp:336</span></code>), a binned value falls below the first edge
+(<code class="docutils literal notranslate"><span class="pre">infer.hpp:332</span></code>, which returns the <code class="docutils literal notranslate"><span class="pre">-1</span></code> of <code class="docutils literal notranslate"><span class="pre">infer.hpp:54</span></code>), or a category
+is not in the vocabulary (<code class="docutils literal notranslate"><span class="pre">infer.hpp:349</span></code>). Every caller folds the four
+together. Inference adds the dimension name to one <code class="docutils literal notranslate"><span class="pre">missing</span></code> list
+(<code class="docutils literal notranslate"><span class="pre">infer.hpp:678</span></code>); feedback sets <code class="docutils literal notranslate"><span class="pre">skip_cell</span></code> and stops locating
+(<code class="docutils literal notranslate"><span class="pre">update.hpp:206</span></code>). “Was not sent” and “was sent but cannot be
+placed” are one state, and neither the model nor the caller can tell which
+happened from the answer alone.</p>
+<p>The cost is paid at the answer, not at the call. When a dimension is missing and
+its declared rule permits a fallback, the attribute answers from <code class="docutils literal notranslate"><span class="pre">m0_alpha</span></code>
+(<code class="docutils literal notranslate"><span class="pre">infer.hpp:709</span></code>), intersected with a conservative mask taken over every value
+the missing dimension could have had (<code class="docutils literal notranslate"><span class="pre">infer.hpp:460</span></code>). That distribution does
+not depend on the value that was sent. If the attribute is frozen, feedback
+cannot move that fallback either (<code class="docutils literal notranslate"><span class="pre">update.hpp:185</span></code>), so an input the engine
+cannot read stays at the declared answer however often it is corrected.</p>
+<p>A binned value above the last edge is clamped into the last bin
+(<code class="docutils literal notranslate"><span class="pre">infer.hpp:51</span></code>), while one below the first edge is unplaceable
+(<code class="docutils literal notranslate"><span class="pre">infer.hpp:54</span></code>). And a dimension declared <code class="docutils literal notranslate"><span class="pre">m0_fallback</span></code> skips
+the vocabulary check in the request validator entirely (<code class="docutils literal notranslate"><span class="pre">infer.hpp:1044</span></code>), so a
+soft value the model cannot place is accepted rather than refused. The validator
+is strict for a dimension that declares neither a fallback nor a binarisation
+rule, and only for a source that begins with <code class="docutils literal notranslate"><span class="pre">observed</span></code> (<code class="docutils literal notranslate"><span class="pre">infer.hpp:1022</span></code>).</p>
+</section>
+<section id="structural-conflicts-and-the-domain-they-were-written-for">
+<h2><span class="section-number">4.5. </span>Structural conflicts, and the domain they were written for<a class="headerlink" href="#structural-conflicts-and-the-domain-they-were-written-for" title="Link to this heading"></a></h2>
+<p>Before any count moves, the selections are checked for a contradiction
+(<code class="docutils literal notranslate"><span class="pre">update.hpp:154</span></code>). The check knows five keys: <code class="docutils literal notranslate"><span class="pre">execution_plan.prewash</span></code>
+against <code class="docutils literal notranslate"><span class="pre">execution_plan.soak_minutes</span></code> (<code class="docutils literal notranslate"><span class="pre">update.hpp:119</span></code>), and
+<code class="docutils literal notranslate"><span class="pre">execution_plan.dry_enabled</span></code> against <code class="docutils literal notranslate"><span class="pre">execution_plan.dry_temperature_c</span></code> and
+<code class="docutils literal notranslate"><span class="pre">execution_plan.dry_minutes</span></code> (<code class="docutils literal notranslate"><span class="pre">update.hpp:130</span></code>).</p>
+<p>Those are one domain’s field names, hard-coded in the engine (<code class="docutils literal notranslate"><span class="pre">update.hpp:9</span></code>).
+A selection set that uses other keys produces an empty list, so the same
+contradiction expressed in different keys is accepted and counted. The
+attribute header has a <code class="docutils literal notranslate"><span class="pre">constraints</span></code> member for exactly this kind of statement
+(<code class="docutils literal notranslate"><span class="pre">model.hpp:69</span></code>); the loader copies it (<code class="docutils literal notranslate"><span class="pre">model.cpp:119</span></code>) and no update or
+inference code reads it. The check is also typed optimistically: it calls
+<code class="docutils literal notranslate"><span class="pre">get_int</span></code> on the selections (<code class="docutils literal notranslate"><span class="pre">update.hpp:120</span></code>), and that accessor answers
+zero for a string (<code class="docutils literal notranslate"><span class="pre">json.hpp:11</span></code>), so a selection of the wrong type can
+satisfy or violate the rule as the integer zero.</p>
+</section>
+<section id="there-is-no-rollback">
+<h2><span class="section-number">4.6. </span>There is no rollback<a class="headerlink" href="#there-is-no-rollback" title="Link to this heading"></a></h2>
+<p>The function edits the model as it iterates (<code class="docutils literal notranslate"><span class="pre">update.hpp:158</span></code>) and has no
+staging, snapshot or undo (<code class="docutils literal notranslate"><span class="pre">update.hpp:11</span></code>). A later selection that fails — an
+unknown target (<code class="docutils literal notranslate"><span class="pre">update.hpp:164</span></code>), a value outside the support
+(<code class="docutils literal notranslate"><span class="pre">update.hpp:176</span></code>), a missing <code class="docutils literal notranslate"><span class="pre">alpha</span></code> array (<code class="docutils literal notranslate"><span class="pre">update.hpp:194</span></code>) — returns
+immediately, and the increments already made for earlier selections stay.</p>
+<p>“Earlier” means earlier in the map’s key order, not earlier in
+<code class="docutils literal notranslate"><span class="pre">topology_order</span></code>: the selections are a <code class="docutils literal notranslate"><span class="pre">std::map</span></code> (<code class="docutils literal notranslate"><span class="pre">json.hpp:37</span></code>) and the
+loop walks it in lexicographic order (<code class="docutils literal notranslate"><span class="pre">update.hpp:158</span></code>). So which attributes
+survive a failed call is decided by how their names sort. The return code does
+not say whether anything moved; to know, compare the arrays before and after.</p>
+</section>
+<section id="what-one-feedback-proves-and-what-it-does-not">
+<h2><span class="section-number">4.7. </span>What one feedback proves, and what it does not<a class="headerlink" href="#what-one-feedback-proves-and-what-it-does-not" title="Link to this heading"></a></h2>
+<p>A successful call proves the loop ran: the observation passed validation
+(<code class="docutils literal notranslate"><span class="pre">update.hpp:149</span></code>), the selections were walked in key order
+(<code class="docutils literal notranslate"><span class="pre">update.hpp:158</span></code>), and each selection that was not a gate sentinel was mapped
+against its target’s support (<code class="docutils literal notranslate"><span class="pre">update.hpp:174</span></code>). It returns success only after
+the loop reaches its end (<code class="docutils literal notranslate"><span class="pre">update.hpp:239</span></code>), and the next inference reads
+whatever the loop wrote (<code class="docutils literal notranslate"><span class="pre">infer.hpp:116</span></code>).</p>
+<p>It does not prove that any count moved. A selection equal to the gate’s sentinel
+value is dropped before counting (<code class="docutils literal notranslate"><span class="pre">update.hpp:171</span></code>); a frozen attribute skips
+the fallback write (<code class="docutils literal notranslate"><span class="pre">update.hpp:185</span></code>); an observation that cannot be located
+skips the cell write (<code class="docutils literal notranslate"><span class="pre">update.hpp:206</span></code>). When the last two coincide, the call
+succeeds with no array changed.</p>
+<p>Nor does it prove the preference worth following. One count is one count
+(<code class="docutils literal notranslate"><span class="pre">update.hpp:13</span></code>); the record carries no identity, no timestamp and no weight
+(<code class="docutils literal notranslate"><span class="pre">update.hpp:32</span></code>), and the recommended value it carries is never read by the
+update — the loop iterates the selections (<code class="docutils literal notranslate"><span class="pre">update.hpp:158</span></code>). Nothing
+checks that the person who corrected the answer was right, and nothing compares
+the new count against an outcome. The engine’s only notion of evidence is that a
+value was chosen.</p>
+<p>That is the honest reading of the word “learning” here: a counted preference,
+not a validated one.</p>
+</section>
+<section id="what-this-page-does-not-claim">
+<h2><span class="section-number">4.8. </span>What this page does not claim<a class="headerlink" href="#what-this-page-does-not-claim" title="Link to this heading"></a></h2>
+<p>It does not claim that feedback converges, corrects a model or improves an
+answer; no such property is measured on this path. It does not claim that a
+refusal left the posterior untouched — the opposite is possible
+(<code class="docutils literal notranslate"><span class="pre">update.hpp:11</span></code>). It does not claim the conflict check generalises
+beyond its keys (<code class="docutils literal notranslate"><span class="pre">update.hpp:9</span></code>), or that <code class="docutils literal notranslate"><span class="pre">prior_strength</span></code> is calibrated for
+any domain. And it does not repeat the limits that
+<a class="reference internal" href="../evidence/boundaries.html"><span class="doc">What the library does not do</span></a> already lists with their pins.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mathematics.html" class="btn btn-neutral float-left" title="3. The mathematics of a counted posterior" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="adaptation-curves.html" class="btn btn-neutral float-right" title="5. What adaptation looks like over time" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, HeT-FTI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

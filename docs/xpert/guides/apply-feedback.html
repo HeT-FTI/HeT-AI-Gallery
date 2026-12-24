@@ -1,0 +1,555 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5. Applying feedback &mdash; xpert 0.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=db4ced98" />
+
+  
+    <link rel="shortcut icon" href="../_static/ALL_xpert_logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a58bc63e"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sidebar.js?v=cd59f2f2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="6. Thresholds and safety roles" href="thresholds-and-safety.html" />
+    <link rel="prev" title="4. Loading a Bayes model" href="load-a-bayes-model.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            xpert
+              <img src="../_static/ALL_xpert_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">1. Getting started: a first decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">2. Installing and consuming xpert</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">3. Architecture: observation, decision, feedback</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../framework/index.html">1. Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/core-abstractions.html">2. Core abstractions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/engines.html">3. Two engines: rule vs Bayesian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/vocabulary.html">4. Domain vocabulary and name bridging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/symbols.html">5. Symbols, units and frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/conventions.html">6. Conventions and error codes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/cost-model.html">7. What the zero-heap design costs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/fidelity.html">8. How much an example proves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/glossary.html">9. Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bayesian adaptation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/index.html">1. The Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/the-model.html">2. What a Bayesian model is here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/mathematics.html">3. The mathematics of a counted posterior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/learning-from-feedback.html">4. Learning from feedback: what one call changes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/adaptation-curves.html">5. What adaptation looks like over time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/simulated-behaviour.html">6. What the simulations show, and what they do not</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Domain examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/washing_machine.html">1. Washing machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dryer.html">2. Dryer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dishwasher.html">3. Dishwasher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/refrigerator.html">4. Refrigerator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/hvac_mode.html">5. Air conditioner</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/water_heater.html">6. Water heater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/irrigation.html">7. Irrigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ev_charging.html">8. EV charging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/maintenance.html">9. Maintenance decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/triage.html">10. Work-item triage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides by task</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">1. Guides by task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="choose-engine.html">2. Choosing an engine for this task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="write-a-rule-pack.html">3. Writing a rule pack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="load-a-bayes-model.html">4. Loading a Bayes model</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">5. Applying feedback</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#the-task">5.1. The task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-you-need">5.2. What you need</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#a-minimal-program">5.3. A minimal program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#where-the-numbers-come-from">5.4. Where the numbers come from</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-it-goes-wrong">5.5. How it goes wrong</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#evidence">5.6. Evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#figure">5.7. Figure</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="thresholds-and-safety.html">6. Thresholds and safety roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="c-and-cpp-callers.html">7. Calling the same kernel from C and from C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python-and-sil.html">8. What Python can do, and what it cannot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mcu-and-zero-heap.html">9. What must hold to run on an MCU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verify-a-pack.html">10. Proving a pack is correct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="add-a-domain.html">11. Adding a domain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="walkthrough.html">12. One load, step by step</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/core.html">Core types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/rule.html">Rule engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bayes.html">Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/pack.html">Domain packs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/platform.html">Platform primitives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api.html">C and Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/examples.html">Domain examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Evidence and limits</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/capabilities.html">1. What each capability owes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/boundaries.html">2. What the library does not do</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/usage.html">3. The claim ledger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/verification.html">4. What has run, and what has not</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/mcu-soc.html">5. MCU and SoC benchmark status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compliance/index.html">6. Compliance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development and provenance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development/index.html">1. Development and provenance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/reproducing.html">2. Reproducing the numbers on this site</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/sop.html">3. Changing a page safely</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xpert</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">5. </span>Applying feedback</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guides/apply-feedback.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="applying-feedback">
+<h1><span class="section-number">5. </span>Applying feedback<a class="headerlink" href="#applying-feedback" title="Link to this heading"></a></h1>
+<p>One call to <code class="docutils literal notranslate"><span class="pre">apply_feedback</span></code> increments counts. Which counts is the whole
+subject: the same call writes two different arrays depending on a flag inside
+the model, writes neither of them when the input cannot be placed, and can
+return an error after having already written one. This page answers what a
+single feedback changes and what it refuses. It does not answer how to pick a
+prior strength for your domain, and it does not claim that feedback makes a
+model correct.</p>
+<table class="page-card docutils align-default" id="id1">
+<caption><span class="caption-number">Table 5.1 </span><span class="caption-text">Page card</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><strong>Audience</strong></p></td>
+<td><p>an engineer wiring the “that was wrong, it should be this” button behind
+a recommendation</p></td>
+<td><p><strong>Question</strong></p></td>
+<td><p>what does one feedback change, and what does it silently not change?</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Before you start</strong></p></td>
+<td><p>a loaded model, a C++17 compiler and the ETL headers</p></td>
+<td><p><strong>After this page</strong></p></td>
+<td><p>you can say which array moves on the next call, and which stays frozen</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Evidence</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">f2-bayes-frozen-fallback</span></code>, <code class="docutils literal notranslate"><span class="pre">dishwasher_bayes-uniform-prior-fallback</span></code></p></td>
+<td><p><strong>Out of range</strong></p></td>
+<td><p>calibrating a model or choosing a prior for a real appliance; see
+<a class="reference internal" href="../reference/bayes.html"><span class="doc">Bayesian engine</span></a> for the entry points only</p></td>
+</tr>
+</tbody>
+</table>
+<section id="the-task">
+<h2><span class="section-number">5.1. </span>The task<a class="headerlink" href="#the-task" title="Link to this heading"></a></h2>
+<p>The loop is: recommend, someone disagrees, record what they chose instead. The
+record has to survive the next request or the model is not adaptive, and it has
+to be one integer wide per count or it will not fit where the library runs.</p>
+<p>A feedback is a request to move evidence, not a request to be right. The call
+walks a fixed path and each step can end it:</p>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 5.2 </span><span class="caption-text">One call, five decisions</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 30.0%" />
+<col style="width: 44.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>What decides</p></th>
+<th class="head"><p>What happens to the model</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>validate the observation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">validate_request</span></code> against the model’s own schema</p></td>
+<td><p>nothing is written; a required dimension that is absent or out of
+vocabulary returns <code class="docutils literal notranslate"><span class="pre">XPERT_ERR_FEEDBACK_RANGE</span></code> (<code class="docutils literal notranslate"><span class="pre">update.hpp:149</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>check the selections for contradiction</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">structural_conflicts</span></code>, which knows five washing-machine field names</p></td>
+<td><p>nothing is written; a contradiction returns
+<code class="docutils literal notranslate"><span class="pre">XPERT_ERR_FEEDBACK_INCONSISTENT</span></code> (<code class="docutils literal notranslate"><span class="pre">update.hpp:155</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p>skip a gated sentinel</p></td>
+<td><p>the attribute’s <code class="docutils literal notranslate"><span class="pre">gate.else_value</span></code></p></td>
+<td><p>that selection is dropped before any counting (<code class="docutils literal notranslate"><span class="pre">update.hpp:171</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>map the value to a bin</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">support_index</span></code> over the attribute’s own support</p></td>
+<td><p>outside the support returns <code class="docutils literal notranslate"><span class="pre">XPERT_ERR_FEEDBACK_RANGE</span></code>
+(<code class="docutils literal notranslate"><span class="pre">update.hpp:176</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p>increment</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">m0_frozen</span></code>, then whether the cell can be located</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">m0_alpha[bin]</span> <span class="pre">+=</span> <span class="pre">1</span></code> unless frozen (<code class="docutils literal notranslate"><span class="pre">update.hpp:188</span></code>);
+<code class="docutils literal notranslate"><span class="pre">alpha[cell,</span> <span class="pre">bin]</span> <span class="pre">+=</span> <span class="pre">1</span></code> only if every observed dimension was found
+(<code class="docutils literal notranslate"><span class="pre">update.hpp:234</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+<p>Nothing else changes. There is no version counter, no timestamp, no record of
+what was fed, and no way to undo a call. The model in memory is the only
+evidence that a feedback ever happened, and it is a row of floats.</p>
+</section>
+<section id="what-you-need">
+<h2><span class="section-number">5.2. </span>What you need<a class="headerlink" href="#what-you-need" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 36.0%" />
+<col style="width: 64.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Header</p></th>
+<th class="head"><p>What it is responsible for</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/engine/bayes/update.hpp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BayesFeedback</span></code>, <code class="docutils literal notranslate"><span class="pre">apply_feedback</span></code>, and the two helpers that decide
+whether a selection reaches a count at all</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/engine/bayes/prior.hpp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">inject_direct_prior</span></code>, the only place <code class="docutils literal notranslate"><span class="pre">prior_strength</span></code> appears</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/engine/bayes/infer.hpp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">infer</span></code>, so each state can be shown answering rather than only counted</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/examples/dishwasher.hpp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DishwasherBayesPack::make_uniform_model()</span></code>, a delivered model to
+update, so the page is not also a lesson in building one</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="a-minimal-program">
+<h2><span class="section-number">5.3. </span>A minimal program<a class="headerlink" href="#a-minimal-program" title="Link to this heading"></a></h2>
+<p>The model is the delivered dishwasher pack, and the cell is ceramic ware on
+light soil — one of twenty. Four scenarios run over that one cell because the
+same call means four different things depending on how the attribute was
+declared.</p>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-number">Code 5.8 </span><span class="caption-text">docs/sphinx/examples/apply_feedback.cxx — four scenarios over one cell</span><a class="headerlink" href="#id3" title="Link to this code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1">// A: no expert prior. One call moves the cell by one count.</span>
+<span class="linenos"> 2</span><span class="p">{</span>
+<span class="linenos"> 3</span><span class="w">    </span><span class="n">b</span><span class="o">::</span><span class="n">Model</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">base</span><span class="p">;</span>
+<span class="linenos"> 4</span><span class="w">    </span><span class="n">b</span><span class="o">::</span><span class="n">Array</span><span class="o">&amp;</span><span class="w"> </span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">attributes</span><span class="p">.</span><span class="n">at</span><span class="p">(</span><span class="s">&quot;program&quot;</span><span class="p">).</span><span class="n">arrays</span><span class="p">.</span><span class="n">at</span><span class="p">(</span><span class="s">&quot;alpha&quot;</span><span class="p">);</span>
+<span class="linenos"> 5</span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;A no prior, cell 0 = ceramic+light, one feedback selecting eco50</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="linenos"> 6</span><span class="w">    </span><span class="n">row_line</span><span class="p">(</span><span class="s">&quot;before&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">alpha</span><span class="p">,</span><span class="w"> </span><span class="n">kCell</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">obs</span><span class="p">);</span>
+<span class="linenos"> 7</span><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="n">feed</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">obs</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;program&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">eco</span><span class="p">));</span>
+<span class="linenos"> 8</span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  apply_feedback -&gt; %d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">code</span><span class="p">);</span>
+<span class="linenos"> 9</span><span class="w">    </span><span class="n">row_line</span><span class="p">(</span><span class="s">&quot;after&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">alpha</span><span class="p">,</span><span class="w"> </span><span class="n">kCell</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">obs</span><span class="p">);</span>
+<span class="linenos">10</span><span class="p">}</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="c1">// B: an expert prior. `prior_strength` is the concentration the +1s have to overcome.</span>
+<span class="linenos">13</span><span class="p">{</span>
+<span class="linenos">14</span><span class="w">    </span><span class="n">b</span><span class="o">::</span><span class="n">Model</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">base</span><span class="p">;</span>
+<span class="linenos">15</span><span class="w">    </span><span class="n">b</span><span class="o">::</span><span class="n">inject_direct_prior</span><span class="p">(</span><span class="n">model</span><span class="p">.</span><span class="n">attributes</span><span class="p">.</span><span class="n">at</span><span class="p">(</span><span class="s">&quot;program&quot;</span><span class="p">).</span><span class="n">arrays</span><span class="p">.</span><span class="n">at</span><span class="p">(</span><span class="s">&quot;alpha&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">kCell</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0f</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0f</span><span class="p">);</span>
+<span class="linenos">16</span><span class="w">    </span><span class="n">b</span><span class="o">::</span><span class="n">Array</span><span class="o">&amp;</span><span class="w"> </span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">attributes</span><span class="p">.</span><span class="n">at</span><span class="p">(</span><span class="s">&quot;program&quot;</span><span class="p">).</span><span class="n">arrays</span><span class="p">.</span><span class="n">at</span><span class="p">(</span><span class="s">&quot;alpha&quot;</span><span class="p">);</span>
+<span class="linenos">17</span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;B prior_strength=4 on eco50, cell 0, five feedbacks selecting intensive70</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="linenos">18</span><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">19</span><span class="w">        </span><span class="n">row_line</span><span class="p">(</span><span class="s">&quot;row&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">alpha</span><span class="p">,</span><span class="w"> </span><span class="n">kCell</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">obs</span><span class="p">);</span>
+<span class="linenos">20</span><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">21</span><span class="w">            </span><span class="n">feed</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">obs</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;program&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">intensive</span><span class="p">);</span>
+<span class="linenos">22</span><span class="w">        </span><span class="p">}</span>
+<span class="linenos">23</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos">24</span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  the prior row is 1 + 4 = 5; the rival needs 6, so five calls, not one</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="linenos">25</span><span class="p">}</span>
+<span class="linenos">26</span>
+<span class="linenos">27</span><span class="c1">// C: no observation. The cell cannot be located, and the fallback row is frozen.</span>
+<span class="linenos">28</span><span class="p">{</span>
+<span class="linenos">29</span><span class="w">    </span><span class="n">b</span><span class="o">::</span><span class="n">Model</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">base</span><span class="p">;</span>
+<span class="linenos">30</span><span class="w">    </span><span class="n">b</span><span class="o">::</span><span class="n">Array</span><span class="o">&amp;</span><span class="w"> </span><span class="n">m0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">attributes</span><span class="p">.</span><span class="n">at</span><span class="p">(</span><span class="s">&quot;program&quot;</span><span class="p">).</span><span class="n">arrays</span><span class="p">.</span><span class="n">at</span><span class="p">(</span><span class="s">&quot;m0_alpha&quot;</span><span class="p">);</span>
+<span class="linenos">31</span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;C no observation, m0_frozen as the builder sets it, five feedbacks selecting intensive70</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="linenos">32</span><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">33</span><span class="w">        </span><span class="n">m0_line</span><span class="p">(</span><span class="s">&quot;m0&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">m0</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">empty_obs</span><span class="p">);</span>
+<span class="linenos">34</span><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">35</span><span class="w">            </span><span class="n">feed</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">empty_obs</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;program&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">intensive</span><span class="p">);</span>
+<span class="linenos">36</span><span class="w">        </span><span class="p">}</span>
+<span class="linenos">37</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos">38</span><span class="p">}</span>
+<span class="linenos">39</span>
+<span class="linenos">40</span><span class="c1">// D: the same model with the freeze removed. Nothing else changes, and the answer moves.</span>
+<span class="linenos">41</span><span class="p">{</span>
+<span class="linenos">42</span><span class="w">    </span><span class="n">b</span><span class="o">::</span><span class="n">Model</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">base</span><span class="p">;</span>
+<span class="linenos">43</span><span class="w">    </span><span class="n">model</span><span class="p">.</span><span class="n">attributes</span><span class="p">.</span><span class="n">at</span><span class="p">(</span><span class="s">&quot;program&quot;</span><span class="p">).</span><span class="n">m0_frozen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="linenos">44</span><span class="w">    </span><span class="n">b</span><span class="o">::</span><span class="n">Array</span><span class="o">&amp;</span><span class="w"> </span><span class="n">m0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">attributes</span><span class="p">.</span><span class="n">at</span><span class="p">(</span><span class="s">&quot;program&quot;</span><span class="p">).</span><span class="n">arrays</span><span class="p">.</span><span class="n">at</span><span class="p">(</span><span class="s">&quot;m0_alpha&quot;</span><span class="p">);</span>
+<span class="linenos">45</span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;D the same model with m0_frozen=false, three feedbacks selecting intensive70</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="linenos">46</span><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">47</span><span class="w">        </span><span class="n">m0_line</span><span class="p">(</span><span class="s">&quot;m0&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">m0</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">empty_obs</span><span class="p">);</span>
+<span class="linenos">48</span><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">49</span><span class="w">            </span><span class="n">feed</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">empty_obs</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;program&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">intensive</span><span class="p">);</span>
+<span class="linenos">50</span><span class="w">        </span><span class="p">}</span>
+<span class="linenos">51</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos">52</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>It prints:</p>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-number">Code 5.9 </span><span class="caption-text">docs/sphinx/examples/apply_feedback.expected — the row, and the answer, after each call</span><a class="headerlink" href="#id4" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>apply_feedback: 20 cells over 5 x 4, labels glass40|eco50|normal65|intensive70
+A no prior, cell 0 = ceramic+light, one feedback selecting eco50
+  before n=0 [1 1 1 1] -&gt; glass40
+  apply_feedback -&gt; 0
+  after  n=1 [1 2 1 1] -&gt; eco50
+B prior_strength=4 on eco50, cell 0, five feedbacks selecting intensive70
+  row    n=0 [1 5 1 1] -&gt; eco50
+  row    n=1 [1 5 1 2] -&gt; eco50
+  row    n=2 [1 5 1 3] -&gt; eco50
+  row    n=3 [1 5 1 4] -&gt; eco50
+  row    n=4 [1 5 1 5] -&gt; eco50
+  row    n=5 [1 5 1 6] -&gt; intensive70
+  the prior row is 1 + 4 = 5; the rival needs 6, so five calls, not one
+C no observation, m0_frozen as the builder sets it, five feedbacks selecting intensive70
+  m0     n=0 [1 1 1 1] -&gt; glass40
+  m0     n=1 [1 1 1 1] -&gt; glass40
+  m0     n=2 [1 1 1 1] -&gt; glass40
+  m0     n=3 [1 1 1 1] -&gt; glass40
+  m0     n=4 [1 1 1 1] -&gt; glass40
+  m0     n=5 [1 1 1 1] -&gt; glass40
+D the same model with m0_frozen=false, three feedbacks selecting intensive70
+  m0     n=0 [1 1 1 1] -&gt; glass40
+  m0     n=1 [1 1 1 2] -&gt; intensive70
+  m0     n=2 [1 1 1 3] -&gt; intensive70
+  m0     n=3 [1 1 1 4] -&gt; intensive70
+refused:
+  a selection outside the support        -&gt; 31
+  a selection for an unknown target      -&gt; 12
+  a selection passed wrapped             -&gt; 31
+  contradictory washing selections       -&gt; 30
+no rollback:
+  before n=0 [1 1 1 1] -&gt; glass40
+  after  n=1 [1 2 1 1] -&gt; eco50
+  the call returned 31 and the program row already moved
+</pre></div>
+</div>
+</div>
+<p>Scenario A is the whole update in one line: <code class="docutils literal notranslate"><span class="pre">[1</span> <span class="pre">1</span> <span class="pre">1</span> <span class="pre">1]</span></code> becomes
+<code class="docutils literal notranslate"><span class="pre">[1</span> <span class="pre">2</span> <span class="pre">1</span> <span class="pre">1]</span></code> and the answer moves from <code class="docutils literal notranslate"><span class="pre">glass40</span></code> to <code class="docutils literal notranslate"><span class="pre">eco50</span></code>. Scenario B
+shows what an expert prior costs. Scenario C is the one worth stopping on: five
+feedback calls, six prints of <code class="docutils literal notranslate"><span class="pre">glass40</span></code>, and a row that never moved.
+Scenario D is C with one boolean changed.</p>
+</section>
+<section id="where-the-numbers-come-from">
+<h2><span class="section-number">5.4. </span>Where the numbers come from<a class="headerlink" href="#where-the-numbers-come-from" title="Link to this heading"></a></h2>
+<p>The base is one float per label (<code class="docutils literal notranslate"><span class="pre">uniform_model.hpp:206</span></code>), so a cell with no
+evidence holds <code class="docutils literal notranslate"><span class="pre">[1</span> <span class="pre">1</span> <span class="pre">1</span> <span class="pre">1]</span></code> and each call adds exactly <code class="docutils literal notranslate"><span class="pre">1.0</span></code> to one
+position (<code class="docutils literal notranslate"><span class="pre">update.hpp:234</span></code>). That is why one call is one count: there is no
+weight, no learning rate and no decay anywhere in the path.</p>
+<p><code class="docutils literal notranslate"><span class="pre">prior_strength</span></code> is not part of the update. It belongs to
+<code class="docutils literal notranslate"><span class="pre">inject_direct_prior</span></code> (<code class="docutils literal notranslate"><span class="pre">prior.hpp:26</span></code>), which writes one cell’s row as
+<code class="docutils literal notranslate"><span class="pre">base_prior</span></code> everywhere plus <code class="docutils literal notranslate"><span class="pre">prior_strength</span></code> on the preferred label
+(<code class="docutils literal notranslate"><span class="pre">prior.hpp:30</span></code>). With the base at 1 and a strength of 4, the row is
+<code class="docutils literal notranslate"><span class="pre">[1</span> <span class="pre">5</span> <span class="pre">1</span> <span class="pre">1]</span></code>, which sums to 8 — the arithmetic of four imaginary observations,
+not a different mechanism. The rival label needs six counts to overtake five,
+so it takes five calls, and the fifth is the one that matters:</p>
+<ul class="simple">
+<li><p>at four calls the row is <code class="docutils literal notranslate"><span class="pre">[1</span> <span class="pre">5</span> <span class="pre">1</span> <span class="pre">5]</span></code>, a tie, and a tie goes to the lower
+index (<code class="docutils literal notranslate"><span class="pre">infer.hpp:177</span></code>), which is why <code class="docutils literal notranslate"><span class="pre">eco50</span></code> still answers;</p></li>
+<li><p>at five calls it is <code class="docutils literal notranslate"><span class="pre">[1</span> <span class="pre">5</span> <span class="pre">1</span> <span class="pre">6]</span></code> and <code class="docutils literal notranslate"><span class="pre">intensive70</span></code> wins.</p></li>
+</ul>
+<p>Scenario C is frozen because <code class="docutils literal notranslate"><span class="pre">UniformModelBuilder</span></code> sets <code class="docutils literal notranslate"><span class="pre">m0_frozen</span></code> on
+every attribute it emits (<code class="docutils literal notranslate"><span class="pre">uniform_model.hpp:195</span></code>). The flag is not a
+property of the role or the label; it is a boolean in the header, defaulting to
+false when absent (<code class="docutils literal notranslate"><span class="pre">model.hpp:74</span></code>), and D shows that clearing it makes an
+unreadable input learnable in one call. That is the mechanism the threshold
+page calls “Safety does not learn”, and it is worth being precise: the flag is
+not derived from a safety class and nothing prevents a writer from clearing it.</p>
+</section>
+<section id="how-it-goes-wrong">
+<h2><span class="section-number">5.5. </span>How it goes wrong<a class="headerlink" href="#how-it-goes-wrong" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 38.0%" />
+<col style="width: 36.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Symptom</p></th>
+<th class="head"><p>Cause</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>a call returns 31 and the posterior has already changed</p></td>
+<td><p>the loop edits the model as it iterates and there is no rollback, so an
+error on a later attribute leaves the earlier increments in place
+(<code class="docutils literal notranslate"><span class="pre">update.hpp:176</span></code>, <code class="docutils literal notranslate"><span class="pre">update.hpp:234</span></code>)</p></td>
+<td><p>snapshot the rows before the call. The program adds an attribute that
+sorts after <code class="docutils literal notranslate"><span class="pre">program</span></code>, and prints the row before and after a refusal</p></td>
+</tr>
+<tr class="row-odd"><td><p>feedback on an input you could not read changes nothing, and reports 0</p></td>
+<td><p>the increment is guarded twice: <code class="docutils literal notranslate"><span class="pre">m0_frozen</span></code> skips the fallback row
+(<code class="docutils literal notranslate"><span class="pre">update.hpp:185</span></code>), and a missing observation skips the cell
+(<code class="docutils literal notranslate"><span class="pre">update.hpp:206</span></code>)</p></td>
+<td><p>print both arrays. Both unchanged means the freeze is on <em>and</em> the cell
+was never located; the program prints both cases side by side</p></td>
+</tr>
+<tr class="row-even"><td><p>a selection equal to the gate’s <code class="docutils literal notranslate"><span class="pre">else_value</span></code> is dropped without a word</p></td>
+<td><p>the sentinel branch continues before counting (<code class="docutils literal notranslate"><span class="pre">update.hpp:171</span></code>), so
+the record is accepted and nothing moves</p></td>
+<td><p>compare counts, not the return code. A return of 0 is not a promise that
+anything was incremented</p></td>
+</tr>
+<tr class="row-odd"><td><p>a rival overtakes one call earlier or later than you predicted</p></td>
+<td><p>the tie-break is strict greater-than (<code class="docutils literal notranslate"><span class="pre">infer.hpp:177</span></code>), so a row at
+equal counts keeps the lower index, and the number of calls depends on
+where the rival’s index sits relative to the leader’s</p></td>
+<td><p>predict with the tie-break in mind, or pick a rival with a higher index
+as this page does</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="evidence">
+<h2><span class="section-number">5.6. </span>Evidence<a class="headerlink" href="#evidence" title="Link to this heading"></a></h2>
+<p>Two claim ids cover part of this page. <code class="docutils literal notranslate"><span class="pre">f2-bayes-frozen-fallback</span></code> is exactly
+scenario C: in a delivered pack the observed cell learns while the
+missing-observation fallback does not. <code class="docutils literal notranslate"><span class="pre">dishwasher_bayes-uniform-prior-fallback</span></code>
+covers the starting state that makes A readable — the uniform prior answers its
+first declared category.</p>
+<p>No claim in the ledger covers the update itself: there is no id for “one call
+is one count”, none for “a call is not transactional”, and none for the
+conflict check being written against one domain. This page does not claim that
+feedback makes a model correct or calibrated, and it does not claim that a
+refusal left the model untouched — the program prints a case where it did not.</p>
+</section>
+<section id="figure">
+<h2><span class="section-number">5.7. </span>Figure<a class="headerlink" href="#figure" title="Link to this heading"></a></h2>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="../_images/OUT_apply_feedback_decision.png"><img alt="three learning lanes over six feedback counts, coloured by the answer each returns" src="../_images/OUT_apply_feedback_decision.png" width="900" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 5.4 </span><span class="caption-text">Columns are the number of calls and rows are the three scenarios that
+differ; <code class="docutils literal notranslate"><span class="pre">no-prior</span></code> sits at the bottom because that is index 0. The bottom
+row moves on the first call, the middle one on the fifth, the top one never —
+the same call, three different costs. <strong>It does not
+show that the model becomes right: the labels are the model’s own answers
+after counting, the counts come from a uniform prior, and nothing here was
+compared against a real dishwasher.</strong></span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-number">Code 5.10 </span><span class="caption-text">docs/sphinx/examples/apply_feedback.csv — the eighteen rows behind the figure</span><a class="headerlink" href="#id6" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># xpert decision table v1
+# domain=apply_feedback
+# dims=feedback:6,cell:3
+# values=feedback:0|1|2|3|4|5
+# values=cell:no-prior|prior-4|unobserved
+# labels=glass40|eco50|normal65|intensive70
+case,d0,d1,label
+0,0,0,glass40
+1,0,1,eco50
+2,0,2,glass40
+3,1,0,eco50
+4,1,1,eco50
+5,1,2,glass40
+6,2,0,eco50
+7,2,1,eco50
+8,2,2,glass40
+9,3,0,eco50
+10,3,1,eco50
+11,3,2,glass40
+12,4,0,eco50
+13,4,1,eco50
+14,4,2,glass40
+15,5,0,eco50
+16,5,1,intensive70
+17,5,2,glass40
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="load-a-bayes-model.html" class="btn btn-neutral float-left" title="4. Loading a Bayes model" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="thresholds-and-safety.html" class="btn btn-neutral float-right" title="6. Thresholds and safety roles" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, HeT-FTI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

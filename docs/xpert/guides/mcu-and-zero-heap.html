@@ -1,0 +1,655 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9. What must hold to run on an MCU &mdash; xpert 0.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=db4ced98" />
+
+  
+    <link rel="shortcut icon" href="../_static/ALL_xpert_logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a58bc63e"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sidebar.js?v=cd59f2f2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="10. Proving a pack is correct" href="verify-a-pack.html" />
+    <link rel="prev" title="8. What Python can do, and what it cannot" href="python-and-sil.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            xpert
+              <img src="../_static/ALL_xpert_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">1. Getting started: a first decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">2. Installing and consuming xpert</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">3. Architecture: observation, decision, feedback</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../framework/index.html">1. Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/core-abstractions.html">2. Core abstractions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/engines.html">3. Two engines: rule vs Bayesian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/vocabulary.html">4. Domain vocabulary and name bridging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/symbols.html">5. Symbols, units and frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/conventions.html">6. Conventions and error codes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/cost-model.html">7. What the zero-heap design costs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/fidelity.html">8. How much an example proves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/glossary.html">9. Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bayesian adaptation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/index.html">1. The Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/the-model.html">2. What a Bayesian model is here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/mathematics.html">3. The mathematics of a counted posterior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/learning-from-feedback.html">4. Learning from feedback: what one call changes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/adaptation-curves.html">5. What adaptation looks like over time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/simulated-behaviour.html">6. What the simulations show, and what they do not</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Domain examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/washing_machine.html">1. Washing machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dryer.html">2. Dryer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dishwasher.html">3. Dishwasher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/refrigerator.html">4. Refrigerator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/hvac_mode.html">5. Air conditioner</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/water_heater.html">6. Water heater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/irrigation.html">7. Irrigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ev_charging.html">8. EV charging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/maintenance.html">9. Maintenance decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/triage.html">10. Work-item triage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides by task</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">1. Guides by task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="choose-engine.html">2. Choosing an engine for this task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="write-a-rule-pack.html">3. Writing a rule pack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="load-a-bayes-model.html">4. Loading a Bayes model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="apply-feedback.html">5. Applying feedback</a></li>
+<li class="toctree-l1"><a class="reference internal" href="thresholds-and-safety.html">6. Thresholds and safety roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="c-and-cpp-callers.html">7. Calling the same kernel from C and from C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python-and-sil.html">8. What Python can do, and what it cannot</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">9. What must hold to run on an MCU</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#the-task">9.1. The task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-you-need">9.2. What you need</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#a-minimal-program">9.3. A minimal program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#where-the-numbers-come-from">9.4. Where the numbers come from</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-it-goes-wrong">9.5. How it goes wrong</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#evidence">9.6. Evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#figure">9.7. Figure</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="verify-a-pack.html">10. Proving a pack is correct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="add-a-domain.html">11. Adding a domain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="walkthrough.html">12. One load, step by step</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/core.html">Core types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/rule.html">Rule engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bayes.html">Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/pack.html">Domain packs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/platform.html">Platform primitives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api.html">C and Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/examples.html">Domain examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Evidence and limits</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/capabilities.html">1. What each capability owes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/boundaries.html">2. What the library does not do</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/usage.html">3. The claim ledger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/verification.html">4. What has run, and what has not</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/mcu-soc.html">5. MCU and SoC benchmark status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compliance/index.html">6. Compliance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development and provenance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development/index.html">1. Development and provenance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/reproducing.html">2. Reproducing the numbers on this site</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/sop.html">3. Changing a page safely</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xpert</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">9. </span>What must hold to run on an MCU</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guides/mcu-and-zero-heap.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="what-must-hold-to-run-on-an-mcu">
+<h1><span class="section-number">9. </span>What must hold to run on an MCU<a class="headerlink" href="#what-must-hold-to-run-on-an-mcu" title="Link to this heading"></a></h1>
+<p>The rule engine is designed for a part with no heap and no exceptions, and the
+project has never run it on one. This page answers what has to be true before
+you cross-compile it into an image, and what the build can and cannot tell you
+about that. It does not answer which board to pick — that is
+<a class="reference internal" href="../evidence/mcu-soc.html"><span class="doc">MCU and SoC benchmark status</span></a> — and it does not claim any number here was
+measured on silicon, because none was.</p>
+<table class="page-card docutils align-default" id="id1">
+<caption><span class="caption-number">Table 9.8 </span><span class="caption-text">Page card</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><strong>Audience</strong></p></td>
+<td><p>an engineer planning a firmware image around the rule engine</p></td>
+<td><p><strong>Question</strong></p></td>
+<td><p>what must hold, and what does the static inventory already rule out?</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Before you start</strong></p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">include/</span></code> tree, a <code class="docutils literal notranslate"><span class="pre">arm-none-eabi</span></code> toolchain, and the ETL headers</p></td>
+<td><p><strong>After this page</strong></p></td>
+<td><p>three constraints you can check before flashing, and one you cannot check
+at all</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Evidence</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rule-engine-zero-heap</span></code>, <code class="docutils literal notranslate"><span class="pre">interface-split-is-declared</span></code></p></td>
+<td><p><strong>Out of range</strong></p></td>
+<td><p>timing, RAM and ROM measurements on a board; see
+<a class="reference internal" href="../evidence/mcu-soc.html"><span class="doc">MCU and SoC benchmark status</span></a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="the-task">
+<h2><span class="section-number">9.1. </span>The task<a class="headerlink" href="#the-task" title="Link to this heading"></a></h2>
+<p>Three things have to hold, and they are not the same kind of thing. The engine
+must not allocate — that is a property of its code, and the project measures
+it. The translation unit must not need exceptions or RTTI — that is a property
+of the flags, and the project’s own build does <em>not</em> set them. And the image
+must hold the engine’s state in RAM — that is arithmetic, and the arithmetic
+has to be done against the part you picked, not against the host that compiled
+it.</p>
+<p>The three fail differently. A hidden allocation fails at runtime on an error
+path nobody exercised. A missing flag fails at link time with an <code class="docutils literal notranslate"><span class="pre">.ARM.exidx</span></code>
+error that names no source file. A RAM miscount fails in the field. You are
+done with this page when you can say which of the three you have checked, and
+which you have only assumed.</p>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 9.9 </span><span class="caption-text">Three constraints, three kinds of evidence</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 38.0%" />
+<col style="width: 38.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Constraint</p></th>
+<th class="head"><p>What establishes it</p></th>
+<th class="head"><p>What it does not establish</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>no allocation on the decision path</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nm</span> <span class="pre">-u</span></code> over the probe object, and no entry point from a fixed list</p></td>
+<td><p>anything about the Bayesian half, which allocates once in <code class="docutils literal notranslate"><span class="pre">load_model</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>no exceptions, no RTTI</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-fno-exceptions</span> <span class="pre">-fno-rtti</span></code> in the bare-metal Conan profile</p></td>
+<td><p>that the flags are set in <em>your</em> build. Nothing in the CMake adds them</p></td>
+</tr>
+<tr class="row-even"><td><p>the image fits</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sizeof</span></code> over the objects, plus a reserve for stack and vectors</p></td>
+<td><p>that the reserve is right. It is a number this page names, not a
+measurement</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="what-you-need">
+<h2><span class="section-number">9.2. </span>What you need<a class="headerlink" href="#what-you-need" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 66.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Header</p></th>
+<th class="head"><p>What it is responsible for</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/engine/rule/rule.hpp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RuleEngine</span></code>, which holds one <code class="docutils literal notranslate"><span class="pre">std::array&lt;FieldValue,</span> <span class="pre">kMaxOutputFields&gt;</span></code>
+and nothing else. That member is the whole of the engine’s RAM cost</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/core/decision.hpp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FieldValue</span></code>, which is a tagged struct with three payloads held at
+once rather than a union, so its size is the sum and not the largest</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/examples/washing_machine/washing_api.h</span></code></p></td>
+<td><p>the C structs a firmware caller holds by value. The request carries the
+garment array inline, which makes it the largest object on this page</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/examples/triage.hpp</span></code></p></td>
+<td><p>the pack the determinism half of the program evaluates. Header-only, so
+it costs nothing until it is instantiated</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="a-minimal-program">
+<h2><span class="section-number">9.3. </span>A minimal program<a class="headerlink" href="#a-minimal-program" title="Link to this heading"></a></h2>
+<p>The program prints what the compiler knows — the build flags of this
+translation unit, and the size of every object a firmware caller would
+allocate — then evaluates the whole triage table twice and checks that the two
+runs agree.</p>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-number">Code 9.5 </span><span class="caption-text">docs/sphinx/examples/mcu_and_zero_heap.cxx — the static inventory, a determinism pass, and a budget table</span><a class="headerlink" href="#id3" title="Link to this code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="linenos">  1</span><span class="c1">// What has to hold before this library can be linked into an MCU image: the static sizes the</span>
+<span class="linenos">  2</span><span class="c1">// rule path costs, the flags the translation unit was built with, and the RAM budget those</span>
+<span class="linenos">  3</span><span class="c1">// two imply.  Printed for the documentation.</span>
+<span class="linenos">  4</span><span class="c1">//</span>
+<span class="linenos">  5</span><span class="c1">// `docsexamples_gate.py` compares this program&#39;s stdout with `mcu_and_zero_heap.expected` and</span>
+<span class="linenos">  6</span><span class="c1">// its `--csv` output with `mcu_and_zero_heap.csv`.  Both files are generated from here.</span>
+<span class="linenos">  7</span><span class="c1">//</span>
+<span class="linenos">  8</span><span class="c1">// Every number below is `sizeof` on the host that ran the gate, not a reading from a board.</span>
+<span class="linenos">  9</span><span class="c1">// Nothing in this repository has run on silicon; `docs/evidence-matrix.md` says so in its own</span>
+<span class="linenos"> 10</span><span class="c1">// words and `framework/mcu-soc.rst` repeats it.  What this program can honestly show is the</span>
+<span class="linenos"> 11</span><span class="c1">// shape of the cost, and the one budget question a build can answer: does the object that</span>
+<span class="linenos"> 12</span><span class="c1">// must be statically allocated fit at all.</span>
+<span class="linenos"> 13</span><span class="c1">//</span>
+<span class="linenos"> 14</span><span class="c1">// The flags are the sharp part.  `__EXCEPTIONS` and `__GXX_RTTI` are 1 here because nothing</span>
+<span class="linenos"> 15</span><span class="c1">// in the build passes `-fno-exceptions`/`-fno-rtti`; only the bare-metal Conan profile adds</span>
+<span class="linenos"> 16</span><span class="c1">// them (`.github/misc/cross_compile_check.py:93`).  So the zero-heap claim is about the</span>
+<span class="linenos"> 17</span><span class="c1">// engine&#39;s own code path, and never about the binary that links it.</span>
+<span class="linenos"> 18</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstddef&gt;</span>
+<span class="linenos"> 19</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdint&gt;</span>
+<span class="linenos"> 20</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdio&gt;</span>
+<span class="linenos"> 21</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstring&gt;</span>
+<span class="linenos"> 22</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string_view&gt;</span>
+<span class="linenos"> 23</span>
+<span class="linenos"> 24</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;xpert/api/xpert_api.h&quot;</span>
+<span class="linenos"> 25</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;xpert/core/decision.hpp&quot;</span>
+<span class="linenos"> 26</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;xpert/engine/rule/rule.hpp&quot;</span>
+<span class="linenos"> 27</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;xpert/examples/triage.hpp&quot;</span>
+<span class="linenos"> 28</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;xpert/examples/washing_machine/rule_pack.hpp&quot;</span>
+<span class="linenos"> 29</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;xpert/examples/washing_machine/washing_api.h&quot;</span>
+<span class="linenos"> 30</span>
+<span class="linenos"> 31</span><span class="k">namespace</span><span class="w"> </span><span class="nn">ex</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nn">xpert</span><span class="o">::</span><span class="nn">examples</span><span class="o">::</span><span class="nn">triage</span><span class="p">;</span>
+<span class="linenos"> 32</span><span class="k">using</span><span class="w"> </span><span class="n">Pack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ex</span><span class="o">::</span><span class="n">TriageRulePack</span><span class="p">;</span>
+<span class="linenos"> 33</span><span class="k">using</span><span class="w"> </span><span class="n">Engine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xpert</span><span class="o">::</span><span class="n">rule</span><span class="o">::</span><span class="n">RuleEngine</span><span class="o">&lt;</span><span class="n">xpert</span><span class="o">::</span><span class="n">examples</span><span class="o">::</span><span class="n">washing_machine</span><span class="o">::</span><span class="n">WashingRulePack</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="linenos"> 34</span>
+<span class="linenos"> 35</span><span class="k">namespace</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 36</span>
+<span class="linenos"> 37</span><span class="c1">/// KiB budgets a Cortex-M image is actually partitioned into, smallest first.</span>
+<span class="linenos"> 38</span><span class="k">constexpr</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">kBudgets</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="p">,</span><span class="w"> </span><span class="mi">64</span><span class="p">};</span>
+<span class="linenos"> 39</span><span class="c1">/// Stack, vectors and the caller&#39;s own frames: named because a budget that ignores it is a</span>
+<span class="linenos"> 40</span><span class="c1">/// budget that fits every time.</span>
+<span class="linenos"> 41</span><span class="k">constexpr</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">kReserveBytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">512</span><span class="p">;</span>
+<span class="linenos"> 42</span><span class="c1">/// The loadouts a caller chooses between.</span>
+<span class="linenos"> 43</span><span class="k">constexpr</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">kLoadouts</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s">&quot;engine&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;engine+request&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;engine+request+result&quot;</span><span class="p">};</span>
+<span class="linenos"> 44</span>
+<span class="linenos"> 45</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="nf">bytes_for</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">loadout</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 46</span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Engine</span><span class="p">);</span>
+<span class="linenos"> 47</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">loadout</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 48</span><span class="w">        </span><span class="n">bytes</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">xpert_washing_request_t</span><span class="p">);</span>
+<span class="linenos"> 49</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos"> 50</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">loadout</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 51</span><span class="w">        </span><span class="n">bytes</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">xpert_washing_result_t</span><span class="p">);</span>
+<span class="linenos"> 52</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos"> 53</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">bytes</span><span class="p">;</span>
+<span class="linenos"> 54</span><span class="p">}</span>
+<span class="linenos"> 55</span>
+<span class="linenos"> 56</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="nf">fits</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">loadout</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">budget_kib</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 57</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">bytes_for</span><span class="p">(</span><span class="n">loadout</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">budget_kib</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">kReserveBytes</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot;fits&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">&quot;over&quot;</span><span class="p">;</span>
+<span class="linenos"> 58</span><span class="p">}</span>
+<span class="linenos"> 59</span>
+<span class="linenos"> 60</span><span class="kt">int</span><span class="w"> </span><span class="nf">emit_csv</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 61</span><span class="w">    </span><span class="k">constexpr</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">kB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">kBudgets</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">kBudgets</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+<span class="linenos"> 62</span><span class="w">    </span><span class="k">constexpr</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">kL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">kLoadouts</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">kLoadouts</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+<span class="linenos"> 63</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;# xpert decision table v1</span><span class="se">\n</span><span class="s"># domain=mcu_budget</span><span class="se">\n</span><span class="s"># dims=budget_kib:%zu,loadout:%zu</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">kB</span><span class="p">,</span><span class="w"> </span><span class="n">kL</span><span class="p">);</span>
+<span class="linenos"> 64</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;# values=budget_kib:&quot;</span><span class="p">);</span>
+<span class="linenos"> 65</span><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">kB</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 66</span><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%s%zu&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">&quot;|&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">kBudgets</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="linenos"> 67</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos"> 68</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;</span><span class="se">\n</span><span class="s"># values=loadout:&quot;</span><span class="p">);</span>
+<span class="linenos"> 69</span><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">kL</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 70</span><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%s%s&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">&quot;|&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">kLoadouts</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="linenos"> 71</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos"> 72</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;</span><span class="se">\n</span><span class="s"># labels=fits|over</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="linenos"> 73</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;case,d0,d1,label</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="linenos"> 74</span><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">kL</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 75</span><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">kB</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 76</span><span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%zu,%zu,%zu,%s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">kB</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">fits</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">kBudgets</span><span class="p">[</span><span class="n">i</span><span class="p">]));</span>
+<span class="linenos"> 77</span><span class="w">        </span><span class="p">}</span>
+<span class="linenos"> 78</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos"> 79</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos"> 80</span><span class="p">}</span>
+<span class="linenos"> 81</span>
+<span class="linenos"> 82</span><span class="c1">/// `sizeof` is per translation unit; the CSV&#39;s x axis is a list of budgets, so the program</span>
+<span class="linenos"> 83</span><span class="c1">/// says once what the model is and the figure cannot imply more than that.</span>
+<span class="linenos"> 84</span><span class="kt">void</span><span class="w"> </span><span class="nf">print_inventory</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 85</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;build flags of this translation unit: __EXCEPTIONS=%d __GXX_RTTI=%d __STDC_HOSTED__=%d</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+<span class="linenos"> 86</span><span class="cp">#ifdef __EXCEPTIONS</span>
+<span class="linenos"> 87</span><span class="w">           </span><span class="mi">1</span><span class="p">,</span>
+<span class="linenos"> 88</span><span class="cp">#else</span>
+<span class="linenos"> 89</span><span class="w">           </span><span class="mi">0</span><span class="p">,</span>
+<span class="linenos"> 90</span><span class="cp">#endif</span>
+<span class="linenos"> 91</span><span class="cp">#ifdef __GXX_RTTI</span>
+<span class="linenos"> 92</span><span class="w">           </span><span class="mi">1</span>
+<span class="linenos"> 93</span><span class="cp">#else</span>
+<span class="linenos"> 94</span><span class="w">           </span><span class="mi">0</span>
+<span class="linenos"> 95</span><span class="cp">#endif</span>
+<span class="linenos"> 96</span><span class="w">           </span><span class="p">,</span>
+<span class="linenos"> 97</span><span class="cp">#ifdef __STDC_HOSTED__</span>
+<span class="linenos"> 98</span><span class="w">           </span><span class="mi">1</span>
+<span class="linenos"> 99</span><span class="cp">#else</span>
+<span class="linenos">100</span><span class="w">           </span><span class="mi">0</span>
+<span class="linenos">101</span><span class="cp">#endif</span>
+<span class="linenos">102</span><span class="w">    </span><span class="p">);</span>
+<span class="linenos">103</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;sizes on this host, not on a target:</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="linenos">104</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  FieldValue                    %4zu B</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">xpert</span><span class="o">::</span><span class="n">FieldValue</span><span class="p">));</span>
+<span class="linenos">105</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  RuleEngine&lt;WashingRulePack&gt;   %4zu B</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Engine</span><span class="p">));</span>
+<span class="linenos">106</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  xpert_washing_item_t          %4zu B</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">xpert_washing_item_t</span><span class="p">));</span>
+<span class="linenos">107</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  xpert_washing_request_t       %4zu B</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">xpert_washing_request_t</span><span class="p">));</span>
+<span class="linenos">108</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  xpert_washing_result_t        %4zu B</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">xpert_washing_result_t</span><span class="p">));</span>
+<span class="linenos">109</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  WashRequest                   %4zu B</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+<span class="linenos">110</span><span class="w">           </span><span class="k">sizeof</span><span class="p">(</span><span class="n">xpert</span><span class="o">::</span><span class="n">examples</span><span class="o">::</span><span class="n">washing_machine</span><span class="o">::</span><span class="n">WashRequest</span><span class="p">));</span>
+<span class="linenos">111</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  WashResult                    %4zu B</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+<span class="linenos">112</span><span class="w">           </span><span class="k">sizeof</span><span class="p">(</span><span class="n">xpert</span><span class="o">::</span><span class="n">examples</span><span class="o">::</span><span class="n">washing_machine</span><span class="o">::</span><span class="n">WashResult</span><span class="p">));</span>
+<span class="linenos">113</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  Name (std::string_view)       %4zu B</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">xpert</span><span class="o">::</span><span class="n">Name</span><span class="p">));</span>
+<span class="linenos">114</span><span class="w">    </span><span class="c1">// The engine holds exactly one member, `std::array&lt;FieldValue, kMaxOutputFields&gt;`.  If</span>
+<span class="linenos">115</span><span class="w">    </span><span class="c1">// that stops being true this line changes, and every budget below is wrong by the delta.</span>
+<span class="linenos">116</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  engine == kMaxOutputFields x FieldValue: %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+<span class="linenos">117</span><span class="w">           </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Engine</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">xpert</span><span class="o">::</span><span class="n">rule</span><span class="o">::</span><span class="n">kMaxOutputFields</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">xpert</span><span class="o">::</span><span class="n">FieldValue</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot;yes&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">&quot;no&quot;</span><span class="p">);</span>
+<span class="linenos">118</span><span class="p">}</span>
+<span class="linenos">119</span>
+<span class="linenos">120</span><span class="p">}</span><span class="w"> </span><span class="c1">// namespace</span>
+<span class="linenos">121</span>
+<span class="linenos">122</span><span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="o">**</span><span class="w"> </span><span class="n">argv</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">123</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">argc</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">strcmp</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="s">&quot;--csv&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">124</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">emit_csv</span><span class="p">();</span>
+<span class="linenos">125</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos">126</span>
+<span class="linenos">127</span><span class="w">    </span><span class="n">print_inventory</span><span class="p">();</span>
+<span class="linenos">128</span>
+<span class="linenos">129</span><span class="w">    </span><span class="c1">// Two runs over the whole table in one process.  This is the in-process half of the</span>
+<span class="linenos">130</span><span class="w">    </span><span class="c1">// determinism claim; the other half compares two processes, which a doc example cannot.</span>
+<span class="linenos">131</span><span class="w">    </span><span class="k">constexpr</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">kCases</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Pack</span><span class="o">::</span><span class="n">kImpactCount</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Pack</span><span class="o">::</span><span class="n">kBlockingCount</span><span class="p">;</span>
+<span class="linenos">132</span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">label</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="n">kCases</span><span class="p">];</span>
+<span class="linenos">133</span><span class="w">    </span><span class="n">xpert</span><span class="o">::</span><span class="n">Certainty</span><span class="w"> </span><span class="n">certainty</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="n">kCases</span><span class="p">];</span>
+<span class="linenos">134</span><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">run</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">run</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">run</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">135</span><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">kCases</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">136</span><span class="w">            </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Pack</span><span class="o">::</span><span class="n">evaluate</span><span class="p">(</span><span class="n">Pack</span><span class="o">::</span><span class="n">input_case</span><span class="p">(</span><span class="n">i</span><span class="p">));</span>
+<span class="linenos">137</span><span class="w">            </span><span class="n">label</span><span class="p">[</span><span class="n">run</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Pack</span><span class="o">::</span><span class="n">output_label</span><span class="p">(</span><span class="n">out</span><span class="p">);</span>
+<span class="linenos">138</span><span class="w">            </span><span class="n">certainty</span><span class="p">[</span><span class="n">run</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">out</span><span class="p">.</span><span class="n">certainty</span><span class="p">;</span>
+<span class="linenos">139</span><span class="w">        </span><span class="p">}</span>
+<span class="linenos">140</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos">141</span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">differ</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">142</span><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">kCases</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">143</span><span class="w">        </span><span class="n">differ</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">label</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">label</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">certainty</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">certainty</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="n">i</span><span class="p">])</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">144</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos">145</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;determinism: %zu cases evaluated twice -&gt; %zu difference(s)</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">kCases</span><span class="p">,</span><span class="w"> </span><span class="n">differ</span><span class="p">);</span>
+<span class="linenos">146</span>
+<span class="linenos">147</span><span class="w">    </span><span class="c1">// The budget table.  `over` is the honest default for a 2 KiB part: the engine alone is</span>
+<span class="linenos">148</span><span class="w">    </span><span class="c1">// the whole of it, and it does not fit.</span>
+<span class="linenos">149</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;</span><span class="se">\n</span><span class="s">budget, with %zu B held back for stack and vectors:</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">kReserveBytes</span><span class="p">);</span>
+<span class="linenos">150</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  %-8s&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;KiB&quot;</span><span class="p">);</span>
+<span class="linenos">151</span><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">kLoadouts</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">kLoadouts</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span><span class="w"> </span><span class="o">++</span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">152</span><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">kLoadouts</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">kLoadouts</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot; %s&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">&quot; %-21s&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">kLoadouts</span><span class="p">[</span><span class="n">j</span><span class="p">]);</span>
+<span class="linenos">153</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos">154</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="linenos">155</span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">first_all</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">156</span><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">kBudgets</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">kBudgets</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">157</span><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;  %-8zu&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">kBudgets</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="linenos">158</span><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">kLoadouts</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">kLoadouts</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span><span class="w"> </span><span class="o">++</span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">159</span><span class="w">            </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">verdict</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fits</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">kBudgets</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="linenos">160</span><span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">kLoadouts</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">kLoadouts</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot; %s&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">&quot; %-21s&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">verdict</span><span class="p">);</span>
+<span class="linenos">161</span><span class="w">        </span><span class="p">}</span>
+<span class="linenos">162</span><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">first_all</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">strcmp</span><span class="p">(</span><span class="n">fits</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">kBudgets</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span><span class="w"> </span><span class="s">&quot;fits&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">163</span><span class="w">            </span><span class="n">first_all</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">kBudgets</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="linenos">164</span><span class="w">        </span><span class="p">}</span>
+<span class="linenos">165</span><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="linenos">166</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos">167</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;</span><span class="se">\n</span><span class="s">first budget that holds all three loadouts: %zu KiB</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">first_all</span><span class="p">);</span>
+<span class="linenos">168</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;the engine alone needs %zu B; a 2 KiB part cannot hold it</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Engine</span><span class="p">));</span>
+<span class="linenos">169</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">170</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>It prints:</p>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-number">Code 9.6 </span><span class="caption-text">docs/sphinx/examples/mcu_and_zero_heap.expected — flags, sizes, and which budgets hold</span><a class="headerlink" href="#id4" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>build flags of this translation unit: __EXCEPTIONS=1 __GXX_RTTI=1 __STDC_HOSTED__=1
+sizes on this host, not on a target:
+  FieldValue                      64 B
+  RuleEngine&lt;WashingRulePack&gt;   4096 B
+  xpert_washing_item_t            40 B
+  xpert_washing_request_t       1292 B
+  xpert_washing_result_t          56 B
+  WashRequest                   1032 B
+  WashResult                      96 B
+  Name (std::string_view)         16 B
+  engine == kMaxOutputFields x FieldValue: yes
+determinism: 16 cases evaluated twice -&gt; 0 difference(s)
+
+budget, with 512 B held back for stack and vectors:
+  KiB      engine                engine+request        engine+request+result
+  2        over                  over                  over
+  4        over                  over                  over
+  8        fits                  fits                  fits
+  16       fits                  fits                  fits
+  32       fits                  fits                  fits
+  64       fits                  fits                  fits
+
+first budget that holds all three loadouts: 8 KiB
+the engine alone needs 4096 B; a 2 KiB part cannot hold it
+</pre></div>
+</div>
+</div>
+<p>The first line is the one that decides how to read the rest:
+<code class="docutils literal notranslate"><span class="pre">__EXCEPTIONS=1</span> <span class="pre">__GXX_RTTI=1</span> <span class="pre">__STDC_HOSTED__=1</span></code>. This program is not
+freestanding, and neither is anything a default build produces. The
+<code class="docutils literal notranslate"><span class="pre">__STDC_HOSTED__=1</span></code> matters as much as the other two: a hosted translation
+unit may reach the heap through the standard library without any <code class="docutils literal notranslate"><span class="pre">new</span></code> in the
+source.</p>
+</section>
+<section id="where-the-numbers-come-from">
+<h2><span class="section-number">9.4. </span>Where the numbers come from<a class="headerlink" href="#where-the-numbers-come-from" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">RuleEngine&lt;WashingRulePack&gt;</span></code> is 4096 bytes, and the program proves why in the
+same breath: <code class="docutils literal notranslate"><span class="pre">kMaxOutputFields</span></code> is 64 and <code class="docutils literal notranslate"><span class="pre">FieldValue</span></code> is 64 bytes, so the
+engine is exactly one array and the <code class="docutils literal notranslate"><span class="pre">engine</span> <span class="pre">==</span> <span class="pre">kMaxOutputFields</span> <span class="pre">x</span> <span class="pre">FieldValue</span></code>
+line prints <code class="docutils literal notranslate"><span class="pre">yes</span></code>. That check is not decoration — a second member added to
+the class would leave every budget below correct against a struct that no
+longer exists.</p>
+<p><code class="docutils literal notranslate"><span class="pre">xpert_washing_request_t</span></code> is 1292 bytes and <code class="docutils literal notranslate"><span class="pre">WashRequest</span></code> is 1032, because
+the C struct carries 32 garment slots where the typed one carries the same
+count under a tighter element. Neither is allocated by the engine; both are the
+caller’s. That distinction is what the loadout axis of the table is for:
+<code class="docutils literal notranslate"><span class="pre">engine</span></code> alone, <code class="docutils literal notranslate"><span class="pre">engine</span> <span class="pre">+</span> <span class="pre">request</span></code>, and <code class="docutils literal notranslate"><span class="pre">engine</span> <span class="pre">+</span> <span class="pre">request</span> <span class="pre">+</span> <span class="pre">result</span></code>.</p>
+<p>The budgets are 2, 4, 8, 16, 32 and 64 KiB, and 512 bytes are held back for
+stack, the vector table and the caller’s own frames. That reserve is a named
+constant in the program, printed beside the table, and it is the number a
+reviewer should argue with first — at 4096 bytes of engine plus a 1292-byte
+request, the first budget that holds all three loadouts is 8 KiB, and a 4 KiB
+part fails on the request alone.</p>
+</section>
+<section id="how-it-goes-wrong">
+<h2><span class="section-number">9.5. </span>How it goes wrong<a class="headerlink" href="#how-it-goes-wrong" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 36.0%" />
+<col style="width: 38.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Symptom</p></th>
+<th class="head"><p>Cause</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>the image links on the host and fails on the target with an
+<code class="docutils literal notranslate"><span class="pre">.ARM.exidx</span></code> error</p></td>
+<td><p>nothing in <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> passes <code class="docutils literal notranslate"><span class="pre">-fno-exceptions</span></code>; only the
+bare-metal Conan profile does</p></td>
+<td><p>print the flags, as the program’s first line does. If <code class="docutils literal notranslate"><span class="pre">__EXCEPTIONS</span></code>
+is 1, the build is hosted whatever the target says</p></td>
+</tr>
+<tr class="row-odd"><td><p>sizes computed here are wrong on the target</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Name</span></code> is <code class="docutils literal notranslate"><span class="pre">std::string_view</span></code>, 16 bytes at x86-64 and 8 under
+<code class="docutils literal notranslate"><span class="pre">arch=armv7</span></code>; every struct that embeds one shrinks with it</p></td>
+<td><p>re-run the inventory cross-compiled, or budget from the target’s own
+<code class="docutils literal notranslate"><span class="pre">sizeof</span></code>. A host number is an upper bound at best</p></td>
+</tr>
+<tr class="row-even"><td><p>linking the C ABI pulls in an allocator</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bridge.cpp</span></code> calls <code class="docutils literal notranslate"><span class="pre">new</span> <span class="pre">xpert::bayes::Model</span></code> and builds
+<code class="docutils literal notranslate"><span class="pre">std::string</span></code> values, so the archive is not freestanding even though
+the engine is</p></td>
+<td><p>link the header-only engine, or accept the allocator. The zero-heap
+claim is about <code class="docutils literal notranslate"><span class="pre">RuleEngine</span></code>, never about the library</p></td>
+</tr>
+<tr class="row-odd"><td><p>the table says <code class="docutils literal notranslate"><span class="pre">fits</span></code> and the part still faults</p></td>
+<td><p>the reserve is 512 bytes and the request is 1292; the check counts the
+engine and the request, not the stack the caller actually uses</p></td>
+<td><p>measure the stack on the target. This table is arithmetic, and the
+reserve is a guess written down, not a measurement</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="evidence">
+<h2><span class="section-number">9.6. </span>Evidence<a class="headerlink" href="#evidence" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">rule-engine-zero-heap</span></code> covers the engine’s allocation behaviour and its
+determinism: no allocator symbol in the probe object, identical output across
+repeated evaluation. <code class="docutils literal notranslate"><span class="pre">interface-split-is-declared</span></code> covers why the rule path
+can be linked without the Bayesian one at all.</p>
+<p>This page does not claim the library has ever run on an MCU. It has not.
+<code class="docutils literal notranslate"><span class="pre">docs/evidence-matrix.md</span></code> says so in its own words — no board has run a pack,
+and every row that would need that evidence says “not measured” instead of
+borrowing a simulation. <code class="docutils literal notranslate"><span class="pre">docs/sphinx/source/evidence/mcu-soc.rst</span></code> opens by
+saying the project has no MCU or SoC hardware measurements. The cross-compile
+job proves an archive of the right architecture comes out of the toolchain and
+nothing more; the Renode and QEMU scripts under <code class="docutils literal notranslate"><span class="pre">test_package/</span></code> exist and no
+workflow invokes either; the only path to a board is a transfer step gated on
+a branch name and a repository variable, and no result from it is committed
+here. The sizes above are host sizes, the budget is arithmetic, and the
+determinism check is two runs in one process.</p>
+</section>
+<section id="figure">
+<h2><span class="section-number">9.7. </span>Figure<a class="headerlink" href="#figure" title="Link to this heading"></a></h2>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="../_images/OUT_mcu_and_zero_heap_decision.png"><img alt="three loadouts against six RAM budgets, coloured by whether the reserve is enough" src="../_images/OUT_mcu_and_zero_heap_decision.png" width="900" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 9.2 </span><span class="caption-text">One cell per loadout and budget, coloured by whether the engine, the request
+and a 512-byte reserve fit inside it. The boundary is the same in all three
+rows because the request and the result together are smaller than the
+difference between two adjacent budgets. <strong>It does not show a linker map, a
+stack depth or a target measurement.</strong> The inputs are three <code class="docutils literal notranslate"><span class="pre">sizeof</span></code>
+results from a host compiler and one reserve constant this page chose, so a
+cell reading <code class="docutils literal notranslate"><span class="pre">fits</span></code> is a claim about arithmetic and nothing else.</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-number">Code 9.7 </span><span class="caption-text">docs/sphinx/examples/mcu_and_zero_heap.csv — the eighteen rows behind the figure</span><a class="headerlink" href="#id6" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># xpert decision table v1
+# domain=mcu_budget
+# dims=budget_kib:6,loadout:3
+# values=budget_kib:2|4|8|16|32|64
+# values=loadout:engine|engine+request|engine+request+result
+# labels=fits|over
+case,d0,d1,label
+0,0,0,over
+1,1,0,over
+2,2,0,fits
+3,3,0,fits
+4,4,0,fits
+5,5,0,fits
+6,0,1,over
+7,1,1,over
+8,2,1,fits
+9,3,1,fits
+10,4,1,fits
+11,5,1,fits
+12,0,2,over
+13,1,2,over
+14,2,2,fits
+15,3,2,fits
+16,4,2,fits
+17,5,2,fits
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="python-and-sil.html" class="btn btn-neutral float-left" title="8. What Python can do, and what it cannot" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="verify-a-pack.html" class="btn btn-neutral float-right" title="10. Proving a pack is correct" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, HeT-FTI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

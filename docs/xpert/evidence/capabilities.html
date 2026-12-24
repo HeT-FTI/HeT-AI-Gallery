@@ -1,0 +1,417 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1. What each capability owes &mdash; xpert 0.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=db4ced98" />
+
+  
+    <link rel="shortcut icon" href="../_static/ALL_xpert_logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a58bc63e"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sidebar.js?v=cd59f2f2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="2. What the library does not do" href="boundaries.html" />
+    <link rel="prev" title="Domain examples" href="../reference/examples.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            xpert
+              <img src="../_static/ALL_xpert_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">1. Getting started: a first decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">2. Installing and consuming xpert</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">3. Architecture: observation, decision, feedback</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../framework/index.html">1. Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/core-abstractions.html">2. Core abstractions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/engines.html">3. Two engines: rule vs Bayesian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/vocabulary.html">4. Domain vocabulary and name bridging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/symbols.html">5. Symbols, units and frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/conventions.html">6. Conventions and error codes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/cost-model.html">7. What the zero-heap design costs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/fidelity.html">8. How much an example proves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/glossary.html">9. Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bayesian adaptation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/index.html">1. The Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/the-model.html">2. What a Bayesian model is here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/mathematics.html">3. The mathematics of a counted posterior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/learning-from-feedback.html">4. Learning from feedback: what one call changes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/adaptation-curves.html">5. What adaptation looks like over time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/simulated-behaviour.html">6. What the simulations show, and what they do not</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Domain examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/washing_machine.html">1. Washing machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dryer.html">2. Dryer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dishwasher.html">3. Dishwasher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/refrigerator.html">4. Refrigerator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/hvac_mode.html">5. Air conditioner</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/water_heater.html">6. Water heater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/irrigation.html">7. Irrigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ev_charging.html">8. EV charging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/maintenance.html">9. Maintenance decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/triage.html">10. Work-item triage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides by task</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../guides/index.html">1. Guides by task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/choose-engine.html">2. Choosing an engine for this task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/write-a-rule-pack.html">3. Writing a rule pack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/load-a-bayes-model.html">4. Loading a Bayes model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/apply-feedback.html">5. Applying feedback</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/thresholds-and-safety.html">6. Thresholds and safety roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/c-and-cpp-callers.html">7. Calling the same kernel from C and from C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/python-and-sil.html">8. What Python can do, and what it cannot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/mcu-and-zero-heap.html">9. What must hold to run on an MCU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/verify-a-pack.html">10. Proving a pack is correct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/add-a-domain.html">11. Adding a domain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../guides/walkthrough.html">12. One load, step by step</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/core.html">Core types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/rule.html">Rule engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bayes.html">Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/pack.html">Domain packs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/platform.html">Platform primitives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api.html">C and Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/examples.html">Domain examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Evidence and limits</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">1. What each capability owes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#why-a-capability-has-to-pay">1.1. Why a capability has to pay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-ledger">1.2. The ledger</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-to-read-a-cell">1.3. How to read a cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-cells-that-read-todo">1.4. The cells that read todo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#related">1.5. Related</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-this-page-does-not-claim">1.6. What this page does not claim</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="boundaries.html">2. What the library does not do</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usage.html">3. The claim ledger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verification.html">4. What has run, and what has not</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mcu-soc.html">5. MCU and SoC benchmark status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compliance/index.html">6. Compliance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development and provenance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development/index.html">1. Development and provenance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/reproducing.html">2. Reproducing the numbers on this site</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/sop.html">3. Changing a page safely</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xpert</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">1. </span>What each capability owes</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/evidence/capabilities.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="what-each-capability-owes">
+<h1><span class="section-number">1. </span>What each capability owes<a class="headerlink" href="#what-each-capability-owes" title="Link to this heading"></a></h1>
+<p>This page answers one question per capability: what it says when it fails, what
+it refuses before it starts, what it does not cover, which invariant it must
+keep, and what would go red if any of those changed. It does not ask whether a
+capability is strong. A capability with no diagnostic channel is one whose
+failure cannot be seen from outside, and that is a property this page can check
+while “strong” is not.</p>
+<table class="page-card docutils align-default" id="id1">
+<caption><span class="caption-number">Table 1.5 </span><span class="caption-text">Page card</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><strong>Audience</strong></p></td>
+<td><p>an engineer adding a capability, or a reviewer asking what one still owes</p></td>
+<td><p><strong>Question</strong></p></td>
+<td><p>what must a capability carry before it may be written down?</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Before you start</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">include/xpert/core/decision.hpp</span></code>, <code class="docutils literal notranslate"><span class="pre">include/xpert/core/error.hpp</span></code>,
+and the gate docstrings under <code class="docutils literal notranslate"><span class="pre">.github/project/</span></code></p></td>
+<td><p><strong>After this page</strong></p></td>
+<td><p>you can name the cell a new capability has not filled, and say whether it
+is a gap or a non-applicability</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Evidence</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rule-engine-zero-heap</span></code>, <code class="docutils literal notranslate"><span class="pre">bounded-containers-refuse</span></code>,
+<code class="docutils literal notranslate"><span class="pre">bayes-golden-kat</span></code>, <code class="docutils literal notranslate"><span class="pre">interface-split-is-declared</span></code>,
+<code class="docutils literal notranslate"><span class="pre">f2-rule-decidable-from-c</span></code></p></td>
+<td><p><strong>Out of range</strong></p></td>
+<td><p>whether the answers are right; that is <a class="reference internal" href="../compliance/evidence.html"><span class="doc">Evidence levels and the four gaps</span></a> and
+<a class="reference internal" href="verification.html"><span class="doc">What has run, and what has not</span></a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="why-a-capability-has-to-pay">
+<h2><span class="section-number">1.1. </span>Why a capability has to pay<a class="headerlink" href="#why-a-capability-has-to-pay" title="Link to this heading"></a></h2>
+<p>Two defects are invisible to prose. A capability that cannot say “I did not
+converge” returns the same value for zero and for unknown. A capability that
+cannot refuse a contradictory configuration falls back to a default and looks
+like it worked. Both compile, both pass a smoke test, and neither is visible in
+a page that lists what the library can do.</p>
+<p>A capability is described by what it will not accept, which is why the table
+below has no column for outcomes.</p>
+</section>
+<section id="the-ledger">
+<h2><span class="section-number">1.2. </span>The ledger<a class="headerlink" href="#the-ledger" title="Link to this heading"></a></h2>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 1.6 </span><span class="caption-text">One row per capability; a cell is a pointer, never a rating</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 13.0%" />
+<col style="width: 19.0%" />
+<col style="width: 19.0%" />
+<col style="width: 23.0%" />
+<col style="width: 14.0%" />
+<col style="width: 12.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Capability</p></th>
+<th class="head"><p>Diagnostic channel</p></th>
+<th class="head"><p>Admission</p></th>
+<th class="head"><p>Boundary</p></th>
+<th class="head"><p>Invariant</p></th>
+<th class="head"><p>Pinned by</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Rule evaluation</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Origin</span></code> and <code class="docutils literal notranslate"><span class="pre">Certainty</span></code> on every <code class="docutils literal notranslate"><span class="pre">FieldValue</span></code> (<code class="docutils literal notranslate"><span class="pre">decision.hpp:87</span></code>);
+a transport failure is a code (<code class="docutils literal notranslate"><span class="pre">rule.hpp:70</span></code>)</p></td>
+<td><p>a pack’s own error is passed through unchanged (<code class="docutils literal notranslate"><span class="pre">rule.hpp:76</span></code>)</p></td>
+<td><p>“retry” and “split” are domain fields, not error codes (<code class="docutils literal notranslate"><span class="pre">rule.hpp:53</span></code>)</p></td>
+<td><p>a reported count past the buffer is refused, not capped (<code class="docutils literal notranslate"><span class="pre">rule.hpp:89</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Bounds.RuleEnginePassesThroughAPacksOwnRefusal</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Zero-allocation rule path</strong></p></td>
+<td><p>todo – the object file either holds an allocator symbol or it does not,
+and no run-time channel reports one</p></td>
+<td><p>na – nothing is admitted or refused at run time</p></td>
+<td><p>the probe covers the engine object, not the archive (<code class="docutils literal notranslate"><span class="pre">heap_gate.py:11</span></code>)</p></td>
+<td><p>no allocator symbol, and identical bytes twice (<code class="docutils literal notranslate"><span class="pre">heap_gate.py:17</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rule-engine-zero-heap</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Bayesian inference</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Certainty::Fallback</span></code> and <code class="docutils literal notranslate"><span class="pre">Abstain</span></code>, plus a refusal on abstention
+(<code class="docutils literal notranslate"><span class="pre">infer.hpp:506</span></code>)</p></td>
+<td><p>a hard dimension that is absent or outside its vocabulary is refused
+(<code class="docutils literal notranslate"><span class="pre">infer.hpp:9</span></code>)</p></td>
+<td><p>the same warning: a <code class="docutils literal notranslate"><span class="pre">m0_fallback</span></code> dimension is not checked at all
+(<code class="docutils literal notranslate"><span class="pre">infer.hpp:9</span></code>)</p></td>
+<td><p>a frozen fallback does not learn while the cell does (<code class="docutils literal notranslate"><span class="pre">update.hpp:13</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bayes-golden-kat</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Feedback update</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_FEEDBACK_INCONSISTENT</span></code> for a contradictory selection
+(<code class="docutils literal notranslate"><span class="pre">update.hpp:155</span></code>)</p></td>
+<td><p>a selection outside the vocabulary is refused (<code class="docutils literal notranslate"><span class="pre">update.hpp:176</span></code>)</p></td>
+<td><p>a later error leaves earlier attributes already incremented
+(<code class="docutils literal notranslate"><span class="pre">update.hpp:11</span></code>)</p></td>
+<td><p>one call increments each attribute exactly once (<code class="docutils literal notranslate"><span class="pre">update.hpp:13</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BayesUpdate.JunkSelectionIsRejectedRatherThanSilentlyDropped</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Threshold roles</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_ROLE</span></code> (<code class="docutils literal notranslate"><span class="pre">thresholds.hpp:35</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Preference</span></code> cannot instantiate the frozen template (<code class="docutils literal notranslate"><span class="pre">thresholds.hpp:47</span></code>)</p></td>
+<td><p>todo – the run-time guard has no caller (<code class="docutils literal notranslate"><span class="pre">thresholds.hpp:9</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">expected()</span></code> equals <code class="docutils literal notranslate"><span class="pre">fallback()</span></code> until the first update
+(<code class="docutils literal notranslate"><span class="pre">thresholds.hpp:81</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ThresholdRole.SafetyAndEngineeringRejectUpdate</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Fixed-capacity input</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_RANGE</span></code> from the guard (<code class="docutils literal notranslate"><span class="pre">observation.hpp:64</span></code>)</p></td>
+<td><p>the guard runs before the append, so the overflow never reaches the
+container (<code class="docutils literal notranslate"><span class="pre">observation.hpp:64</span></code>)</p></td>
+<td><p>capacity is fixed at compile time; there is no grow path
+(<code class="docutils literal notranslate"><span class="pre">bounds_gate.py:29</span></code>)</p></td>
+<td><p>the proving test names the capacity symbol (<code class="docutils literal notranslate"><span class="pre">bounds_gate.py:39</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Bounds.ObservationRefusesTheFieldPastItsCapacity</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Pack conformance</strong></p></td>
+<td><p>todo – findings go to <code class="docutils literal notranslate"><span class="pre">skipped</span></code> and <code class="docutils literal notranslate"><span class="pre">ok()</span></code> ignores it
+(<code class="docutils literal notranslate"><span class="pre">conformance.hpp:9</span></code>)</p></td>
+<td><p>a member a pack does not implement is reported, not failed
+(<code class="docutils literal notranslate"><span class="pre">conformance.hpp:210</span></code>)</p></td>
+<td><p>a reference-aligned pack returns before the detailed checks record
+anything, so a checked report and an unchecked one differ only in <code class="docutils literal notranslate"><span class="pre">failures</span></code>
+(<code class="docutils literal notranslate"><span class="pre">conformance.hpp:11</span></code>)</p></td>
+<td><p>a declared dimension product that disagrees with the case count fails
+(<code class="docutils literal notranslate"><span class="pre">conformance.hpp:205</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Conformance.IncompletePacksAreNamedNotSilent</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>C ABI</strong></p></td>
+<td><p>an <code class="docutils literal notranslate"><span class="pre">xpert_err_t</span></code> return, and <code class="docutils literal notranslate"><span class="pre">xpert_err_str</span></code> for its name
+(<code class="docutils literal notranslate"><span class="pre">xpert_api.h:40</span></code>)</p></td>
+<td><p>a null argument is refused before any work (<code class="docutils literal notranslate"><span class="pre">bridge.cpp:405</span></code>)</p></td>
+<td><p>an unregistered pack id falls through to <code class="docutils literal notranslate"><span class="pre">XPERT_ERR_RANGE</span></code>
+(<code class="docutils literal notranslate"><span class="pre">bridge.cpp:165</span></code>)</p></td>
+<td><p>a wrong dimension count is refused, not clamped (<code class="docutils literal notranslate"><span class="pre">bridge.cpp:114</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">F2Abi.WrongDimensionCountAndUnknownPackAreRefused</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Platform primitives</strong></p></td>
+<td><p>todo – neither call returns a status, so a port that never supplied them
+reads like one that did (<code class="docutils literal notranslate"><span class="pre">clock.hpp:9</span></code>)</p></td>
+<td><p>na – nothing is validated; both functions take their arguments and return</p></td>
+<td><p>the pacing call returns a duration, so nothing is delayed unless the
+caller waits (<code class="docutils literal notranslate"><span class="pre">pacing.hpp:9</span></code>)</p></td>
+<td><p>the object starts disabled, and a seed of zero becomes one so two
+like-seeded objects stay repeatable (<code class="docutils literal notranslate"><span class="pre">pacing.hpp:11</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ResponsePacing.SeedReproducesSequence</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>State export and import</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">XPERT_ERR_STATE_CORRUPT</span></code> for a malformed blob (<code class="docutils literal notranslate"><span class="pre">infer.hpp:145</span></code>)</p></td>
+<td><p>todo – the rule engine’s import accepts any blob</p></td>
+<td><p>the rule engine exports an empty range and compares no version
+(<code class="docutils literal notranslate"><span class="pre">rule.hpp:104</span></code>)</p></td>
+<td><p>a state blob is a version and a byte view, and nothing else
+(<code class="docutils literal notranslate"><span class="pre">decision.hpp:117</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AdaptiveRollback.BayesSerializeRoundTripPreservesAlpha</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="how-to-read-a-cell">
+<h2><span class="section-number">1.3. </span>How to read a cell<a class="headerlink" href="#how-to-read-a-cell" title="Link to this heading"></a></h2>
+<p>Four forms appear, with four meanings:</p>
+<ul class="simple">
+<li><p><strong>A test id.</strong> An assertion exists under that name and a reviewer can open it.
+A claim id in the last column is the same idea with one extra hop: the claim
+names the gate that re-reads the code.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">none</span> <span class="pre">--</span> <span class="pre">reason</span></code>. <strong>Nothing is known to be missing on that axis</strong>, and the
+reason has to stand alone. It needs a claim at level 3 or above
+(<code class="docutils literal notranslate"><span class="pre">claim_gate.py:15</span></code>), and no row in the table earns it today.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">na</span> <span class="pre">--</span> <span class="pre">reason</span></code>. <strong>The axis does not apply</strong>; a structural property has no
+run-time refusal to show.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">todo</span> <span class="pre">--</span> <span class="pre">reason</span></code>. <strong>A known hole, written down.</strong> It is a defect with a
+name, and the cells below are the page’s findings.</p></li>
+</ul>
+</section>
+<section id="the-cells-that-read-todo">
+<h2><span class="section-number">1.4. </span>The cells that read todo<a class="headerlink" href="#the-cells-that-read-todo" title="Link to this heading"></a></h2>
+<p>Each of these is a capability whose failure a caller cannot observe, and each
+one costs something specific:</p>
+<ul class="simple">
+<li><p><strong>A rule-path allocation has no run-time channel</strong> (<code class="docutils literal notranslate"><span class="pre">heap_gate.py:11</span></code>). The
+answer exists at build time and nowhere else; on a running part an allocation
+is silent.</p></li>
+<li><p><strong>The conformance report can be green and empty</strong> (<code class="docutils literal notranslate"><span class="pre">conformance.hpp:9</span></code>).
+<code class="docutils literal notranslate"><span class="pre">ok()</span></code> ignores <code class="docutils literal notranslate"><span class="pre">skipped</span></code>, so a pack implementing none of the optional
+members reports as fine while the checks that never ran count for nothing.</p></li>
+<li><p><strong>The run-time threshold guard has no caller</strong> (<code class="docutils literal notranslate"><span class="pre">thresholds.hpp:9</span></code>). A code
+path that expects <code class="docutils literal notranslate"><span class="pre">XPERT_ERR_ROLE</span></code> at run time will not get one.</p></li>
+<li><p><strong>A platform port can be missing and look present</strong> (<code class="docutils literal notranslate"><span class="pre">clock.hpp:9</span></code>). A
+fallback that returns zero reads exactly like a clock that works.</p></li>
+<li><p><strong>A rule-engine import reads nothing</strong> (<code class="docutils literal notranslate"><span class="pre">rule.hpp:104</span></code>). <code class="docutils literal notranslate"><span class="pre">void</span></code> leaves no
+channel for a refusal even if the check were added.</p></li>
+</ul>
+<p>The E1–E4 view of these same capabilities is a separate artifact,
+<code class="docutils literal notranslate"><span class="pre">docs/evidence-matrix.md</span></code>; this page asks what each one owes, not how hard its
+evidence is. The four gaps that no tooling can close are not repeated here —
+they are on <a class="reference internal" href="../compliance/evidence.html"><span class="doc">Evidence levels and the four gaps</span></a>.</p>
+</section>
+<section id="related">
+<h2><span class="section-number">1.5. </span>Related<a class="headerlink" href="#related" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>the entry points themselves: <a class="reference internal" href="../reference/core.html"><span class="doc">Core types</span></a>, <a class="reference internal" href="../reference/rule.html"><span class="doc">Rule engine</span></a>,
+<a class="reference internal" href="../reference/bayes.html"><span class="doc">Bayesian engine</span></a>, <a class="reference internal" href="../reference/api.html"><span class="doc">C and Python API</span></a></p></li>
+<li><p>the limits with their pins: <a class="reference internal" href="boundaries.html"><span class="doc">What the library does not do</span></a></p></li>
+<li><p>where a claim’s level comes from: <a class="reference internal" href="usage.html"><span class="doc">The claim ledger</span></a></p></li>
+</ul>
+</section>
+<section id="what-this-page-does-not-claim">
+<h2><span class="section-number">1.6. </span>What this page does not claim<a class="headerlink" href="#what-this-page-does-not-claim" title="Link to this heading"></a></h2>
+<p>This page does not claim that any capability is sufficient, complete or safe: it
+records what each one emits when it fails, what it refuses, what it does not
+cover, and what would go red — and a <code class="docutils literal notranslate"><span class="pre">todo</span></code> cell is a capability whose failure
+nobody can observe.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../reference/examples.html" class="btn btn-neutral float-left" title="Domain examples" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="boundaries.html" class="btn btn-neutral float-right" title="2. What the library does not do" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, HeT-FTI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

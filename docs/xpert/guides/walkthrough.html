@@ -1,0 +1,554 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12. One load, step by step &mdash; xpert 0.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=db4ced98" />
+
+  
+    <link rel="shortcut icon" href="../_static/ALL_xpert_logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a58bc63e"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sidebar.js?v=cd59f2f2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Reference" href="../reference/index.html" />
+    <link rel="prev" title="11. Adding a domain" href="add-a-domain.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            xpert
+              <img src="../_static/ALL_xpert_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">1. Getting started: a first decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">2. Installing and consuming xpert</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">3. Architecture: observation, decision, feedback</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../framework/index.html">1. Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/core-abstractions.html">2. Core abstractions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/engines.html">3. Two engines: rule vs Bayesian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/vocabulary.html">4. Domain vocabulary and name bridging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/symbols.html">5. Symbols, units and frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/conventions.html">6. Conventions and error codes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/cost-model.html">7. What the zero-heap design costs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/fidelity.html">8. How much an example proves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/glossary.html">9. Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bayesian adaptation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/index.html">1. The Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/the-model.html">2. What a Bayesian model is here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/mathematics.html">3. The mathematics of a counted posterior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/learning-from-feedback.html">4. Learning from feedback: what one call changes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/adaptation-curves.html">5. What adaptation looks like over time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/simulated-behaviour.html">6. What the simulations show, and what they do not</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Domain examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/washing_machine.html">1. Washing machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dryer.html">2. Dryer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dishwasher.html">3. Dishwasher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/refrigerator.html">4. Refrigerator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/hvac_mode.html">5. Air conditioner</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/water_heater.html">6. Water heater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/irrigation.html">7. Irrigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ev_charging.html">8. EV charging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/maintenance.html">9. Maintenance decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/triage.html">10. Work-item triage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides by task</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">1. Guides by task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="choose-engine.html">2. Choosing an engine for this task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="write-a-rule-pack.html">3. Writing a rule pack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="load-a-bayes-model.html">4. Loading a Bayes model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="apply-feedback.html">5. Applying feedback</a></li>
+<li class="toctree-l1"><a class="reference internal" href="thresholds-and-safety.html">6. Thresholds and safety roles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="c-and-cpp-callers.html">7. Calling the same kernel from C and from C++</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python-and-sil.html">8. What Python can do, and what it cannot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mcu-and-zero-heap.html">9. What must hold to run on an MCU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verify-a-pack.html">10. Proving a pack is correct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="add-a-domain.html">11. Adding a domain</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">12. One load, step by step</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#the-task">12.1. The task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-you-need">12.2. What you need</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#a-minimal-program">12.3. A minimal program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#where-the-numbers-come-from">12.4. Where the numbers come from</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-it-goes-wrong">12.5. How it goes wrong</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#evidence">12.6. Evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#figure">12.7. Figure</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/core.html">Core types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/rule.html">Rule engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bayes.html">Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/pack.html">Domain packs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/platform.html">Platform primitives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api.html">C and Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/examples.html">Domain examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Evidence and limits</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/capabilities.html">1. What each capability owes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/boundaries.html">2. What the library does not do</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/usage.html">3. The claim ledger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/verification.html">4. What has run, and what has not</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/mcu-soc.html">5. MCU and SoC benchmark status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compliance/index.html">6. Compliance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development and provenance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development/index.html">1. Development and provenance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/reproducing.html">2. Reproducing the numbers on this site</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/sop.html">3. Changing a page safely</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xpert</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">12. </span>One load, step by step</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guides/walkthrough.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="one-load-step-by-step">
+<h1><span class="section-number">12. </span>One load, step by step<a class="headerlink" href="#one-load-step-by-step" title="Link to this heading"></a></h1>
+<p>Two engines live in this library and no domain declares both of them in a form
+one object can drive. This page follows a single dishwasher load — steel ware,
+heavy soil — through seven steps, and the last one measures that gap instead of
+papering over it. Every number below is printed by the program on this page.
+What it does not answer is whether either answer is right for a real machine, and
+it does not answer how to build a model file.</p>
+<table class="page-card docutils align-default" id="id1">
+<caption><span class="caption-number">Table 12.1 </span><span class="caption-text">Page card</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><strong>Audience</strong></p></td>
+<td><p>an engineer tracing one decision end to end, before writing either engine
+into an application</p></td>
+<td><p><strong>Question</strong></p></td>
+<td><p>what happens, in what order, and which of the two engines can I actually
+reach for this domain?</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Before you start</strong></p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">include/</span></code> tree, the five translation units under <code class="docutils literal notranslate"><span class="pre">src/</span></code>, a C++17
+compiler and the ETL headers</p></td>
+<td><p><strong>After this page</strong></p></td>
+<td><p>you can say which steps are library work the pack answers, which are
+dispatch, and which engine is unreachable and why</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Evidence</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">f2-rule-decidable-from-c</span></code>, <code class="docutils literal notranslate"><span class="pre">f2-bayes-observation-discriminates</span></code>,
+<code class="docutils literal notranslate"><span class="pre">interface-split-is-declared</span></code>, <code class="docutils literal notranslate"><span class="pre">rule-engine-zero-heap</span></code></p></td>
+<td><p><strong>Out of range</strong></p></td>
+<td><p>a domain driven by <code class="docutils literal notranslate"><span class="pre">rule::RuleEngine</span></code> and <code class="docutils literal notranslate"><span class="pre">bayes::infer</span></code> at once; no
+registered domain can do that. See <a class="reference internal" href="choose-engine.html"><span class="doc">Choosing an engine for this task</span></a> for the choice and
+<a class="reference internal" href="../framework/engines.html"><span class="doc">Two engines: rule vs Bayesian</span></a> for the split</p></td>
+</tr>
+</tbody>
+</table>
+<section id="the-task">
+<h2><span class="section-number">12.1. </span>The task<a class="headerlink" href="#the-task" title="Link to this heading"></a></h2>
+<p>A load arrives as observations, becomes a case, and leaves as a label. Between
+those two ends sit seven things that can each be wrong independently, and the
+order matters: the index you pass is only meaningful after the shape, the
+feedback is only meaningful after the cell, and the label is only meaningful
+against the vocabulary that names it.</p>
+<p>Dishwasher is the domain this page uses because its two halves are one header
+with one vocabulary — the four programmes are listed in the same order on both
+sides, so a label can be compared with a label. It is also the domain that
+exposes the honest limit: the rule half is reachable through the C dispatch, and
+the Bayesian half is reachable as a model, and neither is reachable through the
+engine that would drive both.</p>
+<p>You are done when you can name, for each of the seven steps, the header that
+performs it and the artefact that would go red if it were wrong.</p>
+</section>
+<section id="what-you-need">
+<h2><span class="section-number">12.2. </span>What you need<a class="headerlink" href="#what-you-need" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 66.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Header</p></th>
+<th class="head"><p>What it is responsible for</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/examples/dishwasher.hpp</span></code></p></td>
+<td><p>the pair: <code class="docutils literal notranslate"><span class="pre">DishwasherRulePack</span></code> with its five enumerators and the seven
+decision-table members, <code class="docutils literal notranslate"><span class="pre">DishwasherBayesPack</span></code> with the uniform model
+builder call</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/api/xpert_api.h</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">xpert_rule_shape</span></code> and <code class="docutils literal notranslate"><span class="pre">xpert_rule_decide</span></code>: the by-id dispatch over
+<code class="docutils literal notranslate"><span class="pre">RulePackList</span></code>. This is what the program calls, not
+<code class="docutils literal notranslate"><span class="pre">DishwasherRulePack::evaluate</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/engine/bayes/infer.hpp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">infer</span></code>: locate the cell, marginalise, gate, mask, take the argmax. A
+free function over a <code class="docutils literal notranslate"><span class="pre">Model</span></code>, not a class the pack satisfies</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/engine/bayes/update.hpp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">apply_feedback</span></code>: the only thing that changes what the model answers on
+the next call</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/pack/conformance.hpp</span></code></p></td>
+<td><p>the decision-table contract, and the fidelity gate in front of it: it runs
+only for a <code class="docutils literal notranslate"><span class="pre">Skeleton</span></code> pack</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/pack/domain_list.hpp</span></code></p></td>
+<td><p>the two registers. Step 7 walks them, and the registration of a Bayesian
+pack is what makes a domain answerable by both engines</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="a-minimal-program">
+<h2><span class="section-number">12.3. </span>A minimal program<a class="headerlink" href="#a-minimal-program" title="Link to this heading"></a></h2>
+<p>The first three steps, in order — observation, case, and the rule path through
+the shipped dispatch:</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-number">Code 12.1 </span><span class="caption-text">docs/sphinx/examples/walkthrough.cxx — steps 1 to 3, ending at the C entry point</span><a class="headerlink" href="#id2" title="Link to this code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="c1">// 1 -- the load names two observed fields.</span>
+<span class="linenos"> 2</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">named</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos"> 3</span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">kv</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">observed</span><span class="p">.</span><span class="n">obj</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 4</span><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">kv</span><span class="p">.</span><span class="n">first</span><span class="p">.</span><span class="n">empty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 5</span><span class="w">        </span><span class="n">named</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="linenos"> 6</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos"> 7</span><span class="p">}</span>
+<span class="linenos"> 8</span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;step 1  observation  %zu field(s) named: ware=%s soil=%s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">named</span><span class="p">,</span><span class="w"> </span><span class="n">ware_name</span><span class="p">.</span><span class="n">c_str</span><span class="p">(),</span>
+<span class="linenos"> 9</span><span class="w">       </span><span class="n">soil_name</span><span class="p">.</span><span class="n">c_str</span><span class="p">());</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="c1">// 2 -- the pair is one cell of a grid, and the grid is a product, not a literal.</span>
+<span class="linenos">12</span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;step 2  case count   %zu case(s) = &quot;</span><span class="p">,</span><span class="w"> </span><span class="n">RulePack</span><span class="o">::</span><span class="n">input_case_count</span><span class="p">());</span>
+<span class="linenos">13</span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">dims</span><span class="p">.</span><span class="n">size</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">14</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%s%zu&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">&quot; x &quot;</span><span class="p">,</span><span class="w"> </span><span class="n">dims</span><span class="p">[</span><span class="n">d</span><span class="p">]);</span>
+<span class="linenos">15</span><span class="p">}</span>
+<span class="linenos">16</span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="linenos">17</span>
+<span class="linenos">18</span><span class="c1">// 3 -- the rule path: shape first, then the label, both through the shipped dispatch.</span>
+<span class="linenos">19</span><span class="c1">// `xpert_rule_shape` is what makes the index below interpretable, and its dimension</span>
+<span class="linenos">20</span><span class="c1">// order is the one `xpert_rule_decide` takes.</span>
+<span class="linenos">21</span><span class="n">std</span><span class="o">::</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">shape</span><span class="p">[</span><span class="mi">8</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span>
+<span class="linenos">22</span><span class="n">std</span><span class="o">::</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">shape_dims</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">23</span><span class="k">const</span><span class="w"> </span><span class="n">xpert_err_t</span><span class="w"> </span><span class="n">shape_err</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xpert_rule_shape</span><span class="p">(</span><span class="s">&quot;dishwasher_rule&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">shape</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">shape_dims</span><span class="p">);</span>
+<span class="linenos">24</span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;step 3  rule path    xpert_rule_shape -&gt; %s dims=%u&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">err_name</span><span class="p">(</span><span class="n">shape_err</span><span class="p">),</span><span class="w"> </span><span class="n">shape_dims</span><span class="p">);</span>
+<span class="linenos">25</span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">shape_dims</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">26</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot; [%u]=%u&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">shape</span><span class="p">[</span><span class="n">d</span><span class="p">]);</span>
+<span class="linenos">27</span><span class="p">}</span>
+<span class="linenos">28</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">linear</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">29</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">stride</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="linenos">30</span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">shape_dims</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">31</span><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">want</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">d</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">kWareIndex</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">kSoilIndex</span><span class="p">;</span>
+<span class="linenos">32</span><span class="w">    </span><span class="n">linear</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">want</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">stride</span><span class="p">;</span>
+<span class="linenos">33</span><span class="w">    </span><span class="n">stride</span><span class="w"> </span><span class="o">*=</span><span class="w"> </span><span class="n">shape</span><span class="p">[</span><span class="n">d</span><span class="p">];</span>
+<span class="linenos">34</span><span class="p">}</span>
+<span class="linenos">35</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">rule_label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c_abi_label</span><span class="p">(</span><span class="s">&quot;dishwasher_rule&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">uint16_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">kWareIndex</span><span class="p">),</span>
+<span class="linenos">36</span><span class="w">                                          </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">uint16_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">kSoilIndex</span><span class="p">));</span>
+<span class="linenos">37</span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;</span><span class="se">\n</span><span class="s">        {%zu,%zu} is case %zu because dimension 0 varies fastest</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">kWareIndex</span><span class="p">,</span><span class="w"> </span><span class="n">kSoilIndex</span><span class="p">,</span><span class="w"> </span><span class="n">linear</span><span class="p">);</span>
+<span class="linenos">38</span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;        xpert_rule_decide(</span><span class="se">\&quot;</span><span class="s">dishwasher_rule</span><span class="se">\&quot;</span><span class="s">, {%zu,%zu}) -&gt; %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">kWareIndex</span><span class="p">,</span><span class="w"> </span><span class="n">kSoilIndex</span><span class="p">,</span>
+<span class="linenos">39</span><span class="w">       </span><span class="n">rule_label</span><span class="p">.</span><span class="n">c_str</span><span class="p">());</span>
+</pre></div>
+</div>
+</div>
+<p>and the seventh, which is the one that decides what this page may say:</p>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-number">Code 12.2 </span><span class="caption-text">docs/sphinx/examples/walkthrough.cxx — step 7, the reachability count</span><a class="headerlink" href="#id3" title="Link to this code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="c1">// 7 -- the sentence this page cannot avoid: how many domains both engines reach.</span>
+<span class="linenos">2</span><span class="k">const</span><span class="w"> </span><span class="n">EngineCoverage</span><span class="w"> </span><span class="n">coverage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">engine_coverage</span><span class="p">();</span>
+<span class="linenos">3</span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;step 7  both engines %zu pack(s) declare parse (%s); of those, %zu register a Bayes pack</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+<span class="linenos">4</span><span class="w">       </span><span class="n">coverage</span><span class="p">.</span><span class="n">with_parse</span><span class="p">,</span><span class="w"> </span><span class="n">coverage</span><span class="p">.</span><span class="n">who</span><span class="p">.</span><span class="n">c_str</span><span class="p">(),</span><span class="w"> </span><span class="n">coverage</span><span class="p">.</span><span class="n">with_parse_and_bayes</span><span class="p">);</span>
+<span class="linenos">5</span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;        is_rule_pack_v&lt;DishwasherRulePack&gt; = %d, and the engine still cannot drive it</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+<span class="linenos">6</span><span class="w">       </span><span class="n">xpert</span><span class="o">::</span><span class="n">is_rule_pack_v</span><span class="o">&lt;</span><span class="n">RulePack</span><span class="o">&gt;</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<p>It prints:</p>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-number">Code 12.3 </span><span class="caption-text">docs/sphinx/examples/walkthrough.expected — one load, seven steps</span><a class="headerlink" href="#id4" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>walkthrough: one dishwasher load, ware=steel soil=heavy
+step 1  observation  2 field(s) named: ware=steel soil=heavy
+step 2  case count   20 case(s) = 5 x 4
+step 3  rule path    xpert_rule_shape -&gt; XPERT_OK dims=2 [0]=5 [1]=4
+        {3,2} is case 13 because dimension 0 varies fastest
+        xpert_rule_decide(&quot;dishwasher_rule&quot;, {3,2}) -&gt; intensive70
+step 4  conformance  0 failure(s), 0 skipped, fidelity=Skeleton
+step 5  prior        target=program, 4 categories: glass40=0.25 eco50=0.25 normal65=0.25 intensive70=0.25
+        this load before any feedback -&gt; glass40
+step 6  one feedback selecting intensive70 -&gt; XPERT_OK
+        this load after the feedback -&gt; intensive70
+        0 of the other 19 cell(s) moved to intensive70
+        cells still on the first declared programme: 19 of 20
+step 7  both engines 1 pack(s) declare parse (washing_machine); of those, 0 register a Bayes pack
+        is_rule_pack_v&lt;DishwasherRulePack&gt; = 1, and the engine still cannot drive it
+</pre></div>
+</div>
+</div>
+<p>Step by step, then. <strong>1 — two fields.</strong> The load is an <code class="docutils literal notranslate"><span class="pre">Observation</span></code> with two
+names set, <code class="docutils literal notranslate"><span class="pre">ware</span></code> and <code class="docutils literal notranslate"><span class="pre">soil</span></code>. Two is the count of names the program sets, and
+it is also the count the pack declares dimensions for; a third field would be
+carried and ignored, and a missing one would read as unknown rather than as an
+error.</p>
+<p><strong>2 — twenty cases.</strong> <code class="docutils literal notranslate"><span class="pre">input_case_count()</span></code> is <code class="docutils literal notranslate"><span class="pre">kWareCount</span> <span class="pre">*</span> <span class="pre">kSoilCount</span></code>, five
+times four, printed as the product rather than as a literal. Twenty is not a
+number anybody typed: it moves when either enumerator gains a value, and the
+conformance check compares it against <code class="docutils literal notranslate"><span class="pre">input_dim_sizes()</span></code> for exactly that
+reason.</p>
+<p><strong>3 — one shape, then one label.</strong> <code class="docutils literal notranslate"><span class="pre">xpert_rule_shape</span></code> returns <code class="docutils literal notranslate"><span class="pre">XPERT_OK</span></code> and
+two dimensions, five and four. The index pair <code class="docutils literal notranslate"><span class="pre">{3,</span> <span class="pre">2}</span></code> is case 13 because
+dimension 0 varies fastest — the convention the pack’s own <code class="docutils literal notranslate"><span class="pre">input_case</span></code> uses and
+the one <code class="docutils literal notranslate"><span class="pre">xpert_rule_decide</span></code> documents. The dispatch then looks the id up in
+<code class="docutils literal notranslate"><span class="pre">RulePackList</span></code>, re-projects the indices to a linear index, and calls
+<code class="docutils literal notranslate"><span class="pre">evaluate</span></code> and <code class="docutils literal notranslate"><span class="pre">output_label</span></code> itself. The programme is <code class="docutils literal notranslate"><span class="pre">intensive70</span></code>.</p>
+<p><strong>4 — zero failures.</strong> The conformance check enumerated all twenty cells, found
+every declared label reachable, and found every unknown input conservative. It
+also reported zero skipped, and that is the interesting half: the check ran at
+all only because this pack’s fidelity is <code class="docutils literal notranslate"><span class="pre">Skeleton</span></code>, since a <code class="docutils literal notranslate"><span class="pre">Frozen</span></code> pack
+returns from the same function before the enumeration and leaves a report whose
+<code class="docutils literal notranslate"><span class="pre">failures</span></code> and <code class="docutils literal notranslate"><span class="pre">skipped</span></code> are both empty.</p>
+<p><strong>5 — four categories, one quarter each.</strong> The Bayesian half is a uniform prior:
+<code class="docutils literal notranslate"><span class="pre">alpha</span> <span class="pre">=</span> <span class="pre">1.0</span></code> in every cell for all four programmes, normalised to <code class="docutils literal notranslate"><span class="pre">0.25</span></code> each.
+<code class="docutils literal notranslate"><span class="pre">infer</span></code> on that cell has no reason to prefer anything, and <code class="docutils literal notranslate"><span class="pre">argmax</span></code> breaks the
+tie at the lowest index, so the answer before any feedback is <code class="docutils literal notranslate"><span class="pre">glass40</span></code> — the
+first declared programme, and here also the conservative one.</p>
+<p><strong>6 — one feedback, one cell.</strong> <code class="docutils literal notranslate"><span class="pre">apply_feedback</span></code> (<code class="docutils literal notranslate"><span class="pre">update.hpp:148</span></code>) with the
+selection <code class="docutils literal notranslate"><span class="pre">intensive70</span></code> returns <code class="docutils literal notranslate"><span class="pre">XPERT_OK</span></code> and increments <code class="docutils literal notranslate"><span class="pre">alpha</span></code> in exactly one of
+the twenty cells: the one the observation locates. Re-inferring the same load
+answers <code class="docutils literal notranslate"><span class="pre">intensive70</span></code>; the other nineteen cells still answer <code class="docutils literal notranslate"><span class="pre">glass40</span></code>,
+because a count in one cell says nothing about its neighbours. Zero of the other
+nineteen moved, and nineteen of twenty remain on the first declared programme.</p>
+<p><strong>7 — one pack declares a parse, and none of them registers a Bayes half.</strong> The
+last step walks <code class="docutils literal notranslate"><span class="pre">RulePackList</span></code> and asks, by SFINAE, which packs declare
+<code class="docutils literal notranslate"><span class="pre">parse</span></code> — the first hook <code class="docutils literal notranslate"><span class="pre">rule::RuleEngine::decide</span></code> calls. The answer is one:
+<code class="docutils literal notranslate"><span class="pre">washing_machine</span></code>. Then it asks whether that domain has a <code class="docutils literal notranslate"><span class="pre">&lt;domain&gt;_bayes</span></code>
+entry in <code class="docutils literal notranslate"><span class="pre">BayesPackList</span></code> (<code class="docutils literal notranslate"><span class="pre">domain_list.hpp:49</span></code>). The answer is zero. <code class="docutils literal notranslate"><span class="pre">DishwasherRulePack</span></code>, meanwhile,
+satisfies <code class="docutils literal notranslate"><span class="pre">is_rule_pack_v</span></code> — five member type names — and the engine still
+cannot drive it.</p>
+</section>
+<section id="where-the-numbers-come-from">
+<h2><span class="section-number">12.4. </span>Where the numbers come from<a class="headerlink" href="#where-the-numbers-come-from" title="Link to this heading"></a></h2>
+<p>Two, twenty, four, zero, four, nineteen, zero. Each is a printed consequence of a
+declaration rather than a constant: the observed field count is the number of keys
+the program set; twenty is <code class="docutils literal notranslate"><span class="pre">kWareCount</span> <span class="pre">*</span> <span class="pre">kSoilCount</span></code>; four is the length of the
+target’s <code class="docutils literal notranslate"><span class="pre">support.categories</span></code>; zero is <code class="docutils literal notranslate"><span class="pre">report.failures.size()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">report.skipped.size()</span></code>; the quarters are one divided by that same four; and
+nineteen is twenty minus the one cell the update reached.</p>
+<p>Step 7’s numbers come from two different places, which is the point. One is a
+count over <code class="docutils literal notranslate"><span class="pre">RulePackList</span></code> — ten types walked, of which some declare <code class="docutils literal notranslate"><span class="pre">parse</span></code>.
+The other is <code class="docutils literal notranslate"><span class="pre">find_bayes_manifest</span></code> over <code class="docutils literal notranslate"><span class="pre">BayesPackList</span></code> — nine types, none of
+them the washing machine. Neither list is written here: add a pack and the
+transcript changes.</p>
+<p>The four programme names are read from <code class="docutils literal notranslate"><span class="pre">model.attributes.at(&quot;program&quot;).support</span></code>,
+not from a list kept beside the chart, and not from <code class="docutils literal notranslate"><span class="pre">output_labels()</span></code>. The two
+happen to agree for this domain; <code class="docutils literal notranslate"><span class="pre">hvac_mode</span></code> is the one where the orders differ,
+and comparing by array position rather than by label text is the bug that costs
+you a page load.</p>
+</section>
+<section id="how-it-goes-wrong">
+<h2><span class="section-number">12.5. </span>How it goes wrong<a class="headerlink" href="#how-it-goes-wrong" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 36.0%" />
+<col style="width: 38.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Symptom</p></th>
+<th class="head"><p>Cause</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rule::RuleEngine&lt;DishwasherRulePack&gt;</span></code> does not compile</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">decide</span></code> calls <code class="docutils literal notranslate"><span class="pre">RulePack::parse</span></code> first. The nine example rule packs
+declare the decision-table surface and <code class="docutils literal notranslate"><span class="pre">evaluate</span></code>, but neither <code class="docutils literal notranslate"><span class="pre">parse</span></code>
+nor <code class="docutils literal notranslate"><span class="pre">write_decision</span></code>, so the compiler stops at the first missing name</p></td>
+<td><p>this is why the program calls <code class="docutils literal notranslate"><span class="pre">xpert_rule_decide</span></code>. Read step 7: one
+pack in ten declares <code class="docutils literal notranslate"><span class="pre">parse</span></code>, and it is the one with no Bayesian half</p></td>
+</tr>
+<tr class="row-odd"><td><p>the Bayesian answer is the same programme in every cell</p></td>
+<td><p>a uniform model gives every cell equal counts and <code class="docutils literal notranslate"><span class="pre">argmax</span></code> takes the
+lowest index, so with no evidence the answer cannot be anything but the
+first declared value</p></td>
+<td><p>count the labels before any feedback. Step 5 prints four equal
+probabilities; step 6 is the only place a cell differs, and it differs
+because a count was added there</p></td>
+</tr>
+<tr class="row-even"><td><p>feedback returns <code class="docutils literal notranslate"><span class="pre">XPERT_OK</span></code> and the answer does not move</p></td>
+<td><p>the selection is correct but the observation did not locate a cell: an
+unobserved dimension leaves the update to <code class="docutils literal notranslate"><span class="pre">m0_alpha</span></code> and skips <code class="docutils literal notranslate"><span class="pre">alpha</span></code>
+entirely. A wrapped selection where a bare one is expected is the other
+way to be accepted and change nothing</p></td>
+<td><p>re-infer the same load and compare. If it did not move, print the return
+code and the cell; <code class="docutils literal notranslate"><span class="pre">XPERT_ERR_FEEDBACK_RANGE</span></code> names the wrapped case and
+a silent no-op names the other</p></td>
+</tr>
+<tr class="row-odd"><td><p>the same index means different things to the two halves</p></td>
+<td><p>the rule side indexes <code class="docutils literal notranslate"><span class="pre">Ware</span></code> enumerators, the Bayesian side indexes the
+vocabulary strings in <code class="docutils literal notranslate"><span class="pre">shared.vocabularies</span></code>, and nothing in the type
+system ties one order to the other</p></td>
+<td><p>compare the two spellings, as steps 1 and 4 print them. A reordered
+enumerator still compiles, still conforms, and silently answers for the
+wrong material</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="evidence">
+<h2><span class="section-number">12.6. </span>Evidence<a class="headerlink" href="#evidence" title="Link to this heading"></a></h2>
+<p>Four claim ids cover part of this page. <code class="docutils literal notranslate"><span class="pre">f2-rule-decidable-from-c</span></code> covers step
+3: the by-id dispatch reaches every example rule pack from C, and out-of-range
+indices are refused rather than clamped. <code class="docutils literal notranslate"><span class="pre">f2-bayes-observation-discriminates</span></code> covers
+step 6: the exported model has conditioning dimensions, so an observation can
+separate two cells and a feedback can change one without changing the others.
+<code class="docutils literal notranslate"><span class="pre">interface-split-is-declared</span></code> covers steps 4 and 7 — the split is a declared
+mode with a probe per engine, not a shared implementation.
+<code class="docutils literal notranslate"><span class="pre">rule-engine-zero-heap</span></code> covers the determinism step 3 relies on, at the level a
+host measurement supports.</p>
+<p>No claim id covers the seven-step sequence, the numbers 2, 20, 4, 0, 4, 19 and 0,
+or the reachability count in step 7 — those are printed by this page’s own
+program and measured against nothing. This page does not claim a dual-engine
+walkthrough: no registered domain is drivable by <code class="docutils literal notranslate"><span class="pre">rule::RuleEngine</span></code> and
+<code class="docutils literal notranslate"><span class="pre">bayes::infer</span></code> at once, and step 7 is the measurement rather than a caveat. It
+does not claim the rule answer and the Bayesian answer agree after feedback — they
+agree here because the feedback was taken from the rule answer, which is a
+demonstration of the update and not of agreement.</p>
+</section>
+<section id="figure">
+<h2><span class="section-number">12.7. </span>Figure<a class="headerlink" href="#figure" title="Link to this heading"></a></h2>
+<figure class="align-center" id="id5">
+<a class="reference internal image-reference" href="../_images/OUT_walkthrough_decision.png"><img alt="the twenty dishwasher cells after one feedback, coloured by the programme returned" src="../_images/OUT_walkthrough_decision.png" width="900" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 12.1 </span><span class="caption-text">The Bayesian half over all twenty cells after step 6. One cell is
+<code class="docutils literal notranslate"><span class="pre">intensive70</span></code> — <code class="docutils literal notranslate"><span class="pre">steel</span> <span class="pre">+</span> <span class="pre">heavy</span></code>, the load this page follows — and the other
+nineteen are <code class="docutils literal notranslate"><span class="pre">glass40</span></code>, because the update incremented one cell’s <code class="docutils literal notranslate"><span class="pre">alpha</span></code>
+and left its neighbours untouched. <strong>It does not show a probability, a
+confidence or a rule table: every cell is an argmax over a distribution whose
+non-zero evidence, if any, sits in exactly one of them.</strong></span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-number">Code 12.4 </span><span class="caption-text">docs/sphinx/examples/walkthrough.csv — the twenty cells behind the figure</span><a class="headerlink" href="#id6" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># xpert decision table v1
+# domain=walkthrough
+# dims=ware:5,soil:4
+# values=ware:ceramic|glass|plastic|steel|unknown
+# values=soil:light|medium|heavy|unknown
+# labels=glass40|eco50|normal65|intensive70
+case,d0,d1,label
+0,0,0,glass40
+1,1,0,glass40
+2,2,0,glass40
+3,3,0,glass40
+4,4,0,glass40
+5,0,1,glass40
+6,1,1,glass40
+7,2,1,glass40
+8,3,1,glass40
+9,4,1,glass40
+10,0,2,glass40
+11,1,2,glass40
+12,2,2,glass40
+13,3,2,intensive70
+14,4,2,glass40
+15,0,3,glass40
+16,1,3,glass40
+17,2,3,glass40
+18,3,3,glass40
+19,4,3,glass40
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="add-a-domain.html" class="btn btn-neutral float-left" title="11. Adding a domain" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../reference/index.html" class="btn btn-neutral float-right" title="Reference" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, HeT-FTI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

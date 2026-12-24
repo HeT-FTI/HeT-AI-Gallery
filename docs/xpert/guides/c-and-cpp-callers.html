@@ -1,0 +1,558 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7. Calling the same kernel from C and from C++ &mdash; xpert 0.1.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=db4ced98" />
+
+  
+    <link rel="shortcut icon" href="../_static/ALL_xpert_logo.svg"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a58bc63e"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/sidebar.js?v=cd59f2f2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="8. What Python can do, and what it cannot" href="python-and-sil.html" />
+    <link rel="prev" title="6. Thresholds and safety roles" href="thresholds-and-safety.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            xpert
+              <img src="../_static/ALL_xpert_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Start here</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">1. Getting started: a first decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">2. Installing and consuming xpert</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">3. Architecture: observation, decision, feedback</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../framework/index.html">1. Concepts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/core-abstractions.html">2. Core abstractions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/engines.html">3. Two engines: rule vs Bayesian</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/vocabulary.html">4. Domain vocabulary and name bridging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/symbols.html">5. Symbols, units and frames</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/conventions.html">6. Conventions and error codes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/cost-model.html">7. What the zero-heap design costs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/fidelity.html">8. How much an example proves</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../framework/glossary.html">9. Glossary</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bayesian adaptation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/index.html">1. The Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/the-model.html">2. What a Bayesian model is here</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/mathematics.html">3. The mathematics of a counted posterior</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/learning-from-feedback.html">4. Learning from feedback: what one call changes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/adaptation-curves.html">5. What adaptation looks like over time</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bayesian/simulated-behaviour.html">6. What the simulations show, and what they do not</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Domain examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/washing_machine.html">1. Washing machine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dryer.html">2. Dryer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/dishwasher.html">3. Dishwasher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/refrigerator.html">4. Refrigerator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/hvac_mode.html">5. Air conditioner</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/water_heater.html">6. Water heater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/irrigation.html">7. Irrigation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/ev_charging.html">8. EV charging</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/maintenance.html">9. Maintenance decision</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/triage.html">10. Work-item triage</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides by task</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="index.html">1. Guides by task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="choose-engine.html">2. Choosing an engine for this task</a></li>
+<li class="toctree-l1"><a class="reference internal" href="write-a-rule-pack.html">3. Writing a rule pack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="load-a-bayes-model.html">4. Loading a Bayes model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="apply-feedback.html">5. Applying feedback</a></li>
+<li class="toctree-l1"><a class="reference internal" href="thresholds-and-safety.html">6. Thresholds and safety roles</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">7. Calling the same kernel from C and from C++</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#the-task">7.1. The task</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-you-need">7.2. What you need</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#a-minimal-program">7.3. A minimal program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#where-the-numbers-come-from">7.4. Where the numbers come from</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#how-it-goes-wrong">7.5. How it goes wrong</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#evidence">7.6. Evidence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#figure">7.7. Figure</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="python-and-sil.html">8. What Python can do, and what it cannot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mcu-and-zero-heap.html">9. What must hold to run on an MCU</a></li>
+<li class="toctree-l1"><a class="reference internal" href="verify-a-pack.html">10. Proving a pack is correct</a></li>
+<li class="toctree-l1"><a class="reference internal" href="add-a-domain.html">11. Adding a domain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="walkthrough.html">12. One load, step by step</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/core.html">Core types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/rule.html">Rule engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/bayes.html">Bayesian engine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/pack.html">Domain packs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/platform.html">Platform primitives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/api.html">C and Python API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/examples.html">Domain examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Evidence and limits</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/capabilities.html">1. What each capability owes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/boundaries.html">2. What the library does not do</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/usage.html">3. The claim ledger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/verification.html">4. What has run, and what has not</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../evidence/mcu-soc.html">5. MCU and SoC benchmark status</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../compliance/index.html">6. Compliance</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development and provenance</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../development/index.html">1. Development and provenance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/reproducing.html">2. Reproducing the numbers on this site</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/sop.html">3. Changing a page safely</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">xpert</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">7. </span>Calling the same kernel from C and from C++</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/guides/c-and-cpp-callers.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="calling-the-same-kernel-from-c-and-from-c">
+<h1><span class="section-number">7. </span>Calling the same kernel from C and from C++<a class="headerlink" href="#calling-the-same-kernel-from-c-and-from-c" title="Link to this heading"></a></h1>
+<p>One rule pack, two doors. The C ABI reaches it by id and index, the C++ header
+reaches it by enumerator, and both end in the same
+<code class="docutils literal notranslate"><span class="pre">TriageRulePack::evaluate</span></code>.
+This page answers how to make each call and how to tell whether they agreed. It
+does not answer which door your project should use — that is
+<a class="reference internal" href="../reference/api.html"><span class="doc">C and Python API</span></a> — and it does not claim that agreement on a
+label means the two callers learned the same thing.</p>
+<table class="page-card docutils align-default" id="id1">
+<caption><span class="caption-number">Table 7.4 </span><span class="caption-text">Page card</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><strong>Audience</strong></p></td>
+<td><p>an engineer with a C firmware build and a C++ host build of the same
+product</p></td>
+<td><p><strong>Question</strong></p></td>
+<td><p>what do I call from each side, and what comes back differently?</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Before you start</strong></p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">include/</span></code> tree, the five translation units under <code class="docutils literal notranslate"><span class="pre">src/</span></code>, and a
+C++17 compiler</p></td>
+<td><p><strong>After this page</strong></p></td>
+<td><p>both calls in one program, and a list of what only one of them can tell
+you</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Evidence</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">f2-rule-decidable-from-c</span></code>, <code class="docutils literal notranslate"><span class="pre">interface-split-is-declared</span></code></p></td>
+<td><p><strong>Out of range</strong></p></td>
+<td><p>binding the washing pack from C; it takes a garment array, not indices
+(see <a class="reference internal" href="../reference/api.html"><span class="doc">C and Python API</span></a>)</p></td>
+</tr>
+</tbody>
+</table>
+<section id="the-task">
+<h2><span class="section-number">7.1. </span>The task<a class="headerlink" href="#the-task" title="Link to this heading"></a></h2>
+<p>A C caller gets four functions that take a pack id: <code class="docutils literal notranslate"><span class="pre">xpert_rule_shape</span></code>,
+<code class="docutils literal notranslate"><span class="pre">xpert_rule_decide</span></code>, <code class="docutils literal notranslate"><span class="pre">xpert_bayes_uniform_export</span></code> and
+<code class="docutils literal notranslate"><span class="pre">xpert_pack_manifest_json</span></code>. A C++ caller gets the pack itself, as a type.
+Neither is a wrapper over the other — <code class="docutils literal notranslate"><span class="pre">xpert_rule_decide</span></code> walks the
+registered type list by id, and the typed call skips that walk entirely — but
+both land on one <code class="docutils literal notranslate"><span class="pre">evaluate</span></code>, so a project that ships both builds has two
+callers of one kernel and needs to know when they stop agreeing.</p>
+<p>They cannot disagree about the label without one of them being wrong: the C
+string is produced by the pack’s own <code class="docutils literal notranslate"><span class="pre">output_label</span></code>. They can and do
+disagree about what the answer <em>means</em>, because <code class="docutils literal notranslate"><span class="pre">xpert_rule_decide</span></code> returns
+a label and an error code and nothing else. You are done with this page when
+you have run the comparison and can say which of the sixteen cells the C door
+cannot describe.</p>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-number">Table 7.5 </span><span class="caption-text">Two doors, one evaluate</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 38.0%" />
+<col style="width: 38.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>What you call</p></th>
+<th class="head"><p>Where it is</p></th>
+<th class="head"><p>What it hands back</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert_rule_shape(&quot;triage_rule&quot;,</span> <span class="pre">…)</span></code></p></td>
+<td><p>declared in <code class="docutils literal notranslate"><span class="pre">xpert/api/xpert_api.h</span></code>, defined in <code class="docutils literal notranslate"><span class="pre">src/api/bridge.cpp</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">uint32_t</span></code> per dimension, and the dimension count. Nothing about
+what the dimensions mean</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert_rule_decide(&quot;triage_rule&quot;,</span> <span class="pre">indices,</span> <span class="pre">2,</span> <span class="pre">buf,</span> <span class="pre">cap)</span></code></p></td>
+<td><p>same header, same file</p></td>
+<td><p>one NUL-terminated label and an <code class="docutils literal notranslate"><span class="pre">xpert_err_t</span></code>. No certainty, no
+priority value, no per-field detail</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TriageRulePack::evaluate(TriageRulePack::Input{…})</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">xpert/examples/triage.hpp</span></code>, header-only</p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">TriageOut</span></code>: the priority and the <code class="docutils literal notranslate"><span class="pre">Certainty</span></code> that says whether
+the table decided the answer or the fallback branch did</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="what-you-need">
+<h2><span class="section-number">7.2. </span>What you need<a class="headerlink" href="#what-you-need" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 66.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Header</p></th>
+<th class="head"><p>What it is responsible for</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/api/xpert_api.h</span></code></p></td>
+<td><p>the four by-id entry points and <code class="docutils literal notranslate"><span class="pre">xpert_err_t</span></code>. C declarations; the
+library behind them is C++, so a C caller still links the C++ runtime</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/examples/triage.hpp</span></code></p></td>
+<td><p>the pack: the two input enums, <code class="docutils literal notranslate"><span class="pre">evaluate</span></code>, <code class="docutils literal notranslate"><span class="pre">input_case</span></code>,
+<code class="docutils literal notranslate"><span class="pre">input_dim_sizes</span></code>, <code class="docutils literal notranslate"><span class="pre">output_label</span></code>, and <code class="docutils literal notranslate"><span class="pre">manifest()</span></code> whose <code class="docutils literal notranslate"><span class="pre">id</span></code>
+is what the by-id door matches</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/pack/domain_list.hpp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RulePackList</span></code>, the compile-time list <code class="docutils literal notranslate"><span class="pre">xpert_rule_decide</span></code> walks.
+<code class="docutils literal notranslate"><span class="pre">washing_machine</span></code> is deliberately not in it</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">src/api/bridge.cpp</span></code></p></td>
+<td><p>the six-line bodies behind both entry points. It is a translation unit,
+not a header: link it, never <code class="docutils literal notranslate"><span class="pre">#include</span></code> it</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="a-minimal-program">
+<h2><span class="section-number">7.3. </span>A minimal program<a class="headerlink" href="#a-minimal-program" title="Link to this heading"></a></h2>
+<p>One program, both doors, sixteen cells. The C half reads the shape and then
+hands over indices — the C side has no enum to read it from — and the C++ half
+calls <code class="docutils literal notranslate"><span class="pre">evaluate</span></code> with the enumerators.</p>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-number">Code 7.5 </span><span class="caption-text">docs/sphinx/examples/c_and_cpp_callers.cxx — the C door, called for real</span><a class="headerlink" href="#id3" title="Link to this code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="w">    </span><span class="c1">// Door one: the C ABI.  `xpert_rule_shape` first, because the header says the caller</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="c1">// reads the shape and then hands indices -- the C side has no enum to read it from.</span>
+<span class="linenos"> 3</span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">shape</span><span class="p">[</span><span class="mi">8</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span>
+<span class="linenos"> 4</span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">dims</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos"> 5</span><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">xpert_err_t</span><span class="w"> </span><span class="n">shaped</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xpert_rule_shape</span><span class="p">(</span><span class="s">&quot;triage_rule&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">shape</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">dims</span><span class="p">);</span>
+<span class="linenos"> 6</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;xpert_rule_shape(</span><span class="se">\&quot;</span><span class="s">triage_rule</span><span class="se">\&quot;</span><span class="s">) -&gt; %s, %u dim(s), %u x %u</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">xpert_err_str</span><span class="p">(</span><span class="n">shaped</span><span class="p">),</span><span class="w"> </span><span class="n">dims</span><span class="p">,</span><span class="w"> </span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+<span class="linenos"> 7</span><span class="w">           </span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]);</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">ordered</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">check_order</span><span class="p">();</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;</span><span class="se">\n</span><span class="s">%-5s %-11s %-10s %-11s %-11s %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;case&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;impact&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;blocking&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;C label&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;C++ label&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;C++ certainty&quot;</span><span class="p">);</span>
+<span class="linenos">12</span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">agree</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">13</span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">fallback</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">14</span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">immediate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">15</span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">deterministic_immediate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">16</span><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Pack</span><span class="o">::</span><span class="n">input_case_count</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">17</span><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">d0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">Pack</span><span class="o">::</span><span class="n">kImpactCount</span><span class="p">;</span>
+<span class="linenos">18</span><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">d1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">Pack</span><span class="o">::</span><span class="n">kImpactCount</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">Pack</span><span class="o">::</span><span class="n">kBlockingCount</span><span class="p">;</span>
+<span class="linenos">19</span><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">indices</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">uint16_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">d0</span><span class="p">),</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">uint16_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">d1</span><span class="p">)};</span>
+<span class="linenos">20</span>
+<span class="linenos">21</span><span class="w">        </span><span class="kt">char</span><span class="w"> </span><span class="n">label</span><span class="p">[</span><span class="mi">64</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span>
+<span class="linenos">22</span><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">xpert_err_t</span><span class="w"> </span><span class="n">err</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xpert_rule_decide</span><span class="p">(</span><span class="s">&quot;triage_rule&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">indices</span><span class="p">,</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">uint16_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">dims</span><span class="p">),</span><span class="w"> </span><span class="n">label</span><span class="p">,</span>
+<span class="linenos">23</span><span class="w">                                                 </span><span class="k">sizeof</span><span class="p">(</span><span class="n">label</span><span class="p">));</span>
+<span class="linenos">24</span><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">XPERT_OK</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">25</span><span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%-5zu %-11s %-10s C refused: %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">kImpactNames</span><span class="p">[</span><span class="n">d0</span><span class="p">],</span><span class="w"> </span><span class="n">kBlockingNames</span><span class="p">[</span><span class="n">d1</span><span class="p">],</span><span class="w"> </span><span class="n">xpert_err_str</span><span class="p">(</span><span class="n">err</span><span class="p">));</span>
+<span class="linenos">26</span><span class="w">            </span><span class="k">continue</span><span class="p">;</span>
+<span class="linenos">27</span><span class="w">        </span><span class="p">}</span>
+<span class="linenos">28</span>
+<span class="linenos">29</span><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">typed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Pack</span><span class="o">::</span><span class="n">evaluate</span><span class="p">(</span><span class="n">Pack</span><span class="o">::</span><span class="n">Input</span><span class="p">{</span><span class="n">kImpacts</span><span class="p">[</span><span class="n">d0</span><span class="p">],</span><span class="w"> </span><span class="n">kBlockings</span><span class="p">[</span><span class="n">d1</span><span class="p">]});</span>
+<span class="linenos">30</span><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">cpp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cpp_label</span><span class="p">(</span><span class="n">typed</span><span class="p">);</span>
+<span class="linenos">31</span><span class="w">        </span><span class="n">agree</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">cpp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">label</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">32</span><span class="w">        </span><span class="n">fallback</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">typed</span><span class="p">.</span><span class="n">certainty</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">xpert</span><span class="o">::</span><span class="n">Certainty</span><span class="o">::</span><span class="n">Fallback</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">33</span><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">strcmp</span><span class="p">(</span><span class="n">label</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;immediate&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos">34</span><span class="w">            </span><span class="o">++</span><span class="n">immediate</span><span class="p">;</span>
+<span class="linenos">35</span><span class="w">            </span><span class="n">deterministic_immediate</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">typed</span><span class="p">.</span><span class="n">certainty</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">xpert</span><span class="o">::</span><span class="n">Certainty</span><span class="o">::</span><span class="n">Deterministic</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="linenos">36</span><span class="w">        </span><span class="p">}</span>
+<span class="linenos">37</span><span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%-5zu %-11s %-10s %-11s %-11s %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">kImpactNames</span><span class="p">[</span><span class="n">d0</span><span class="p">],</span><span class="w"> </span><span class="n">kBlockingNames</span><span class="p">[</span><span class="n">d1</span><span class="p">],</span><span class="w"> </span><span class="n">label</span><span class="p">,</span><span class="w"> </span><span class="n">cpp</span><span class="p">.</span><span class="n">c_str</span><span class="p">(),</span>
+<span class="linenos">38</span><span class="w">               </span><span class="n">certainty_name</span><span class="p">(</span><span class="n">typed</span><span class="p">.</span><span class="n">certainty</span><span class="p">));</span>
+<span class="linenos">39</span><span class="w">    </span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>It prints one line per cell plus a summary:</p>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-number">Code 7.6 </span><span class="caption-text">docs/sphinx/examples/c_and_cpp_callers.expected — sixteen cells through both doors</span><a class="headerlink" href="#id4" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>xpert_rule_shape(&quot;triage_rule&quot;) -&gt; ok, 2 dim(s), 4 x 4
+order-check: 8/8 index, enumerator and vocabulary agree
+
+case  impact      blocking   C label     C++ label   C++ certainty
+0     widespread  blocked    immediate   immediate   deterministic
+1     department  blocked    high        high        deterministic
+2     single      blocked    high        high        deterministic
+3     unknown     blocked    immediate   immediate   fallback
+4     widespread  degraded   high        high        deterministic
+5     department  degraded   normal      normal      deterministic
+6     single      degraded   normal      normal      deterministic
+7     unknown     degraded   immediate   immediate   fallback
+8     widespread  cosmetic   normal      normal      deterministic
+9     department  cosmetic   deferred    deferred    deterministic
+10    single      cosmetic   deferred    deferred    deterministic
+11    unknown     cosmetic   immediate   immediate   fallback
+12    widespread  unknown    immediate   immediate   fallback
+13    department  unknown    immediate   immediate   fallback
+14    single      unknown    immediate   immediate   fallback
+15    unknown     unknown    immediate   immediate   fallback
+
+labels agree: 16/16
+fallback cells: 7/16
+one C label covers 8 cells: 7 fallback + 1 decided
+
+cpp  TriageOut{Unknown, Blocked} -&gt; immediate, fallback (the C label cannot say which)
+probe no_such_pack    -&gt; out of range
+probe index 4 of 4    -&gt; out of range
+probe label_cap 4     -&gt; out of range
+probe washing machine -&gt; out of range
+probe null pack id    -&gt; null argument
+</pre></div>
+</div>
+</div>
+<p>Sixteen labels agree. Seven of the sixteen are the fallback branch, and the C
+door reports all seven as <code class="docutils literal notranslate"><span class="pre">immediate</span></code> — the same string it reports for the
+one cell the policy table actually decides (<code class="docutils literal notranslate"><span class="pre">widespread</span></code> + <code class="docutils literal notranslate"><span class="pre">blocked</span></code>). The
+figure below is that asymmetry drawn: seven cells are <code class="docutils literal notranslate"><span class="pre">fallback</span></code>, nine are
+<code class="docutils literal notranslate"><span class="pre">deterministic</span></code>, and the C caller sees no difference at all.</p>
+<p>The other half of the program is the C++ side doing what the C side cannot:
+reading <code class="docutils literal notranslate"><span class="pre">certainty</span></code>, and probing the four refusals.</p>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-number">Code 7.7 </span><span class="caption-text">docs/sphinx/examples/c_and_cpp_callers.cxx — the typed call, and four refusals from the C door</span><a class="headerlink" href="#id5" title="Link to this code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ex</span><span class="o">::</span><span class="n">TriageOut</span><span class="w"> </span><span class="n">typed_unknown</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Pack</span><span class="o">::</span><span class="n">evaluate</span><span class="p">(</span><span class="n">Pack</span><span class="o">::</span><span class="n">Input</span><span class="p">{</span><span class="n">ex</span><span class="o">::</span><span class="n">Impact</span><span class="o">::</span><span class="n">Unknown</span><span class="p">,</span><span class="w"> </span><span class="n">ex</span><span class="o">::</span><span class="n">Blocking</span><span class="o">::</span><span class="n">Blocked</span><span class="p">});</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;</span><span class="se">\n</span><span class="s">cpp  TriageOut{Unknown, Blocked} -&gt; %s, %s (the C label cannot say which)</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+<span class="linenos"> 3</span><span class="w">           </span><span class="n">cpp_label</span><span class="p">(</span><span class="n">typed_unknown</span><span class="p">).</span><span class="n">c_str</span><span class="p">(),</span><span class="w"> </span><span class="n">certainty_name</span><span class="p">(</span><span class="n">typed_unknown</span><span class="p">.</span><span class="n">certainty</span><span class="p">));</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">probe_label</span><span class="p">[</span><span class="mi">64</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span>
+<span class="linenos"> 6</span><span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">small</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span>
+<span class="linenos"> 7</span><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">ok_index</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">};</span>
+<span class="linenos"> 8</span><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">wide_index</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">};</span>
+<span class="linenos"> 9</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;probe no_such_pack    -&gt; %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+<span class="linenos">10</span><span class="w">           </span><span class="n">xpert_err_str</span><span class="p">(</span><span class="n">xpert_rule_decide</span><span class="p">(</span><span class="s">&quot;no_such_pack&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">ok_index</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">probe_label</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">probe_label</span><span class="p">))));</span>
+<span class="linenos">11</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;probe index 4 of 4    -&gt; %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+<span class="linenos">12</span><span class="w">           </span><span class="n">xpert_err_str</span><span class="p">(</span><span class="n">xpert_rule_decide</span><span class="p">(</span><span class="s">&quot;triage_rule&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">wide_index</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">probe_label</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">probe_label</span><span class="p">))));</span>
+<span class="linenos">13</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;probe label_cap 4     -&gt; %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+<span class="linenos">14</span><span class="w">           </span><span class="n">xpert_err_str</span><span class="p">(</span><span class="n">xpert_rule_decide</span><span class="p">(</span><span class="s">&quot;triage_rule&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">ok_index</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">small</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">small</span><span class="p">))));</span>
+<span class="linenos">15</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;probe washing machine -&gt; %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">xpert_err_str</span><span class="p">(</span><span class="n">xpert_rule_shape</span><span class="p">(</span><span class="s">&quot;washing_machine&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">shape</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">dims</span><span class="p">)));</span>
+<span class="linenos">16</span><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;probe null pack id    -&gt; %s</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span>
+<span class="linenos">17</span><span class="w">           </span><span class="n">xpert_err_str</span><span class="p">(</span><span class="n">xpert_rule_decide</span><span class="p">(</span><span class="k">nullptr</span><span class="p">,</span><span class="w"> </span><span class="n">ok_index</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">probe_label</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">probe_label</span><span class="p">))));</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="where-the-numbers-come-from">
+<h2><span class="section-number">7.4. </span>Where the numbers come from<a class="headerlink" href="#where-the-numbers-come-from" title="Link to this heading"></a></h2>
+<p>Sixteen is not typed anywhere. It is <code class="docutils literal notranslate"><span class="pre">input_case_count()</span></code>, which is
+<code class="docutils literal notranslate"><span class="pre">kImpactCount</span> <span class="pre">*</span> <span class="pre">kBlockingCount</span></code> in
+<code class="docutils literal notranslate"><span class="pre">include/xpert/examples/triage.hpp</span></code>, and the program iterates that count. The
+<code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">x</span> <span class="pre">4</span></code> in the first line is what <code class="docutils literal notranslate"><span class="pre">xpert_rule_shape</span></code> answered, not what the
+program assumed: the loop’s two indices come from <code class="docutils literal notranslate"><span class="pre">input_dim_sizes()</span></code> and the
+call is made with the <code class="docutils literal notranslate"><span class="pre">dims</span></code> the C door reported, so a pack whose shape moved
+would fail the decode rather than mislabel a cell.</p>
+<p>The four value names — <code class="docutils literal notranslate"><span class="pre">widespread</span></code>, <code class="docutils literal notranslate"><span class="pre">department</span></code>, <code class="docutils literal notranslate"><span class="pre">single</span></code>, <code class="docutils literal notranslate"><span class="pre">unknown</span></code>
+— are read twice, from two different places. The program prints them from its
+own <code class="docutils literal notranslate"><span class="pre">kImpactNames</span></code> array, and <code class="docutils literal notranslate"><span class="pre">check_order()</span></code> compares that array with both
+<code class="docutils literal notranslate"><span class="pre">input_case()</span></code>’s enumerators and the <code class="docutils literal notranslate"><span class="pre">vocabularies</span></code> block of
+<code class="docutils literal notranslate"><span class="pre">TriageBayesPack::make_uniform_model()</span></code>. Three files spell the same four
+values and nothing in the type system ties them together; the printed
+<code class="docutils literal notranslate"><span class="pre">order-check:</span> <span class="pre">8/8</span></code> is the only check that they still line up.</p>
+<p><code class="docutils literal notranslate"><span class="pre">fallback</span> <span class="pre">cells:</span> <span class="pre">7/16</span></code> is the whole <code class="docutils literal notranslate"><span class="pre">unknown</span></code> row and the whole <code class="docutils literal notranslate"><span class="pre">unknown</span></code>
+column, counted. The single overlap is <code class="docutils literal notranslate"><span class="pre">unknown</span></code> + <code class="docutils literal notranslate"><span class="pre">unknown</span></code>, which is why
+seven and not eight. <code class="docutils literal notranslate"><span class="pre">one</span> <span class="pre">C</span> <span class="pre">label</span> <span class="pre">covers</span> <span class="pre">8</span> <span class="pre">cells:</span> <span class="pre">7</span> <span class="pre">fallback</span> <span class="pre">+</span> <span class="pre">1</span> <span class="pre">decided</span></code> is
+the sentence the page exists for: <code class="docutils literal notranslate"><span class="pre">immediate</span></code> is not a decision in seven of
+its eight appearances.</p>
+</section>
+<section id="how-it-goes-wrong">
+<h2><span class="section-number">7.5. </span>How it goes wrong<a class="headerlink" href="#how-it-goes-wrong" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 26.0%" />
+<col style="width: 36.0%" />
+<col style="width: 38.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Symptom</p></th>
+<th class="head"><p>Cause</p></th>
+<th class="head"><p>Check</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert_rule_decide(&quot;washing_machine&quot;,</span> <span class="pre">…)</span></code> answers <code class="docutils literal notranslate"><span class="pre">out</span> <span class="pre">of</span> <span class="pre">range</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WashingRulePack</span></code> declares none of the <code class="docutils literal notranslate"><span class="pre">HasRuleSurface</span></code> members, so
+the generic door refuses it — with the same code it uses for a typo’d id</p></td>
+<td><p>call <code class="docutils literal notranslate"><span class="pre">xpert_rule_shape</span></code> first. <code class="docutils literal notranslate"><span class="pre">f2_abi_test.cpp</span></code> pins this
+deliberately: the washing machine has its own richer entry point and is not
+reachable by index</p></td>
+</tr>
+<tr class="row-odd"><td><p>a fallback is treated as a decision</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">xpert_rule_decide</span></code> returns a label and a code. <code class="docutils literal notranslate"><span class="pre">certainty</span></code> lives in
+<code class="docutils literal notranslate"><span class="pre">TriageOut</span></code> and never crosses the C boundary</p></td>
+<td><p>compare <code class="docutils literal notranslate"><span class="pre">certainty</span></code> on the typed half. A C consumer has no way to ask;
+if the distinction matters to it, it needs the typed call or a new
+out-parameter</p></td>
+</tr>
+<tr class="row-even"><td><p>three different mistakes arrive as one code</p></td>
+<td><p>an unregistered pack id, an index past the shape, and a <code class="docutils literal notranslate"><span class="pre">label_cap</span></code>
+too small all return <code class="docutils literal notranslate"><span class="pre">XPERT_ERR_RANGE</span></code>; the label buffer is left
+untouched</p></td>
+<td><p>the probe lines print all three. Check the id against
+<code class="docutils literal notranslate"><span class="pre">xpert_pack_manifest_json</span></code>, and size the label buffer from the
+vocabulary rather than from a guess</p></td>
+</tr>
+<tr class="row-odd"><td><p>a C caller built with <code class="docutils literal notranslate"><span class="pre">-fshort-enums</span></code> corrupts its own stack</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">xpert_err_t</span></code> is 4 bytes by default and 1 under that flag, and
+<code class="docutils literal notranslate"><span class="pre">xpert_bayes_load_model</span></code> writes through a caller-owned pointer</p></td>
+<td><p>never pass <code class="docutils literal notranslate"><span class="pre">-fshort-enums</span></code> to a build that calls the C ABI. Nothing in
+the headers detects the mismatch</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="evidence">
+<h2><span class="section-number">7.6. </span>Evidence<a class="headerlink" href="#evidence" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">f2-rule-decidable-from-c</span></code> covers the claim that each example rule pack is
+decidable from C by index without a per-domain wrapper; its test is
+<code class="docutils literal notranslate"><span class="pre">test_package/test/unit/f2_abi_test.cpp</span></code>, and this page calls the same two
+functions that test calls. <code class="docutils literal notranslate"><span class="pre">interface-split-is-declared</span></code> covers why the two
+doors are two entry points rather than one shared implementation.</p>
+<p>This page does not claim the C ABI can express everything the typed call can:
+it cannot express <code class="docutils literal notranslate"><span class="pre">certainty</span></code>, and nothing here adds that. It does not claim
+the two doors agree on any domain other than <code class="docutils literal notranslate"><span class="pre">triage_rule</span></code> — that is the one
+pack the program runs. And it does not claim the sixteen rows are a validation
+of the triage policy; they are the same policy table read twice, and the seven
+fallbacks are a property of the table, not of either door.</p>
+</section>
+<section id="figure">
+<h2><span class="section-number">7.7. </span>Figure<a class="headerlink" href="#figure" title="Link to this heading"></a></h2>
+<figure class="align-center" id="id6">
+<a class="reference internal image-reference" href="../_images/OUT_c_and_cpp_callers_decision.png"><img alt="the sixteen triage cells, coloured by whether the policy table decided the answer or the fallback branch did" src="../_images/OUT_c_and_cpp_callers_decision.png" width="900" />
+</a>
+<figcaption>
+<p><span class="caption-number">Figure 7.2 </span><span class="caption-text">Each cell is one pair of calls — the C door and the typed door — and the
+colour is the <code class="docutils literal notranslate"><span class="pre">Certainty</span></code> only the typed door returns. The <code class="docutils literal notranslate"><span class="pre">unknown</span></code> row
+and column are the fallback branch, and they are the cells whose C label is
+<code class="docutils literal notranslate"><span class="pre">immediate</span></code> for the same reason the one determined cell is. <strong>It does not
+show a probability, a confidence level or a priority value.</strong> It shows which
+branch produced the label, and the word <code class="docutils literal notranslate"><span class="pre">immediate</span></code> in seven of these cells
+means “the input was incomplete”, not “escalate now”.</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-number">Code 7.8 </span><span class="caption-text">docs/sphinx/examples/c_and_cpp_callers.csv — the sixteen rows behind the figure</span><a class="headerlink" href="#id7" title="Link to this code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># xpert decision table v1
+# domain=triage_rule
+# dims=impact:4,blocking:4
+# values=impact:widespread|department|single|unknown
+# values=blocking:blocked|degraded|cosmetic|unknown
+# labels=deterministic|fallback
+case,d0,d1,label
+0,0,0,deterministic
+1,1,0,deterministic
+2,2,0,deterministic
+3,3,0,fallback
+4,0,1,deterministic
+5,1,1,deterministic
+6,2,1,deterministic
+7,3,1,fallback
+8,0,2,deterministic
+9,1,2,deterministic
+10,2,2,deterministic
+11,3,2,fallback
+12,0,3,fallback
+13,1,3,fallback
+14,2,3,fallback
+15,3,3,fallback
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="thresholds-and-safety.html" class="btn btn-neutral float-left" title="6. Thresholds and safety roles" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="python-and-sil.html" class="btn btn-neutral float-right" title="8. What Python can do, and what it cannot" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, HeT-FTI.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
