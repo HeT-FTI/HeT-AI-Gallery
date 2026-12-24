@@ -3,7 +3,7 @@
     "title": "轻舟 · AI Gallery",
     "subtitle": "算法、模型与工程组件的统一入口",
     "eyebrow": "GALLERY INDEX",
-    "assetVersion": "20261124-4",
+    "assetVersion": "20261224-1",
     "logo": "assets/site/logo.png",
     "brandMark": "轻",
     "repoUrl": "https://github.com/HeT-FTI/HeT-AI-Gallery",
@@ -559,6 +559,53 @@
         {
           "preset": "version",
           "value": "1.0.0"
+        }
+      ]
+    },
+    {
+      "name": "xpert",
+      "displayName": "xpert",
+      "origin": "first-party",
+      "kind": "library",
+      "status": "incubating",
+      "domains": [
+        "control"
+      ],
+      "order": 9,
+      "version": "0.1.1",
+      "license": "Apache-2.0",
+      "summary": "通用专家系统框架：确定性规则引擎与贝叶斯自适应引擎，一套声明、两种决策。",
+      "description": "通用专家系统框架：确定性规则引擎与贝叶斯自适应引擎，一套声明、两种决策。核心为 C++17，提供 C11 可调用接口；规则引擎在编译期求值、决策路径不分配内存，可用于 MCU；贝叶斯引擎依据显式反馈更新，目前在 Linux 板上完成上板验证。",
+      "highlights": [
+        "C++17",
+        "C11 ABI",
+        "规则引擎",
+        "贝叶斯"
+      ],
+      "tags": [
+        "决策",
+        "自适应",
+        "嵌入式"
+      ],
+      "url": "docs/xpert/",
+      "monogram": "X",
+      "color": "#2584DB",
+      "note": "",
+      "author": "MengWANG-HeT",
+      "cover": "assets/covers/xpert.svg",
+      "logo": "assets/logos/xpert.svg",
+      "badges": [
+        {
+          "preset": "author",
+          "value": "MengWANG-HeT"
+        },
+        {
+          "preset": "version",
+          "value": "0.1.1"
+        },
+        {
+          "preset": "license",
+          "value": "Apache-2.0"
         }
       ]
     },

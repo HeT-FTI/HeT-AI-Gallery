@@ -31,3 +31,6 @@ repos:
 
   - name: foc
     url: git@github.com:HeT-FTI/foc.git
+
+  - name: xpert
+    url: git@github.com:HeT-FTI/xpert.git
