@@ -1,8 +1,10 @@
 MCU and SoC benchmark status
 ============================
 
-The target split is not yet a performance claim. The project has no MCU or
-SoC hardware measurements for these cases. A simulator can check behaviour,
+The target split is not yet a performance claim. The only hardware measurement is the rule
+engine's per-call latency from CI run 51541863127 (commit ``c95a3ec``), on two Cortex-M and
+four Linux boards; the report is a CI artifact and is not committed here, and there is no
+memory evidence. A simulator can check behaviour,
 but cannot supply the physical timing or memory evidence needed to decide
 whether a target meets its budget.
 

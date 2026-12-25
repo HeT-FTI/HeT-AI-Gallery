@@ -33,9 +33,10 @@ Three tiers, three different statements
        (``kat_gate.py:34``); a simulator cannot stand for silicon
        (``claim_gate.py:17``)
    * - **On silicon**
-     - nothing
-     - a pack has run on a board; no latency or memory figure exists anywhere in this
-       repository (``release_evidence.py:192``)
+     - the rule benchmark runs on six boards and reports a per-call latency (CI run
+       51541863127); that report is a CI artifact, not a file in this repository
+     - the Bayesian engine on any board, and any memory figure; no latency or memory
+       figure is committed anywhere in this repository (``release_evidence.py:193``)
 
 The third tier is the one that is easy to overstate. A simulated pass and a host pass
 are both green, and only one of them says the code executes on a different instruction

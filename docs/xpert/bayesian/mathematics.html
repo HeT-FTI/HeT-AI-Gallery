@@ -306,7 +306,7 @@ order of the values is therefore part of the decision, and
 builder writes it as zero (<code class="docutils literal notranslate"><span class="pre">uniform_model.hpp:168</span></code>), and the pack conformance
 check refuses a model that declares any other index, because the uniform
 fallback’s argmax is <code class="docutils literal notranslate"><span class="pre">support[0]</span></code> and that value must be the conservative one
-(<code class="docutils literal notranslate"><span class="pre">conformance.hpp:321</span></code>). Inference never reads the field — the tie rule
+(<code class="docutils literal notranslate"><span class="pre">conformance.hpp:329</span></code>). Inference never reads the field — the tie rule
 decides — but the declaration is what stops the ordering from being an accident
 that a reordered category list could quietly reverse.</p>
 </section>

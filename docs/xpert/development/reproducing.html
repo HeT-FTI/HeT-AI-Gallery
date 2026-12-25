@@ -310,6 +310,21 @@ Both gates still abstain per file with the paths they looked at, so a machine wi
 reports what it did not check instead of failing (<code class="docutils literal notranslate"><span class="pre">docsexamples_gate.py:51</span></code>,
 <code class="docutils literal notranslate"><span class="pre">doxexamples_gate.py:281</span></code>); the difference is that a cloud run no longer lands in that
 state.</p>
+<p>A local machine can land in that state another way: a Conan cache that holds more than one
+ETL version. <code class="docutils literal notranslate"><span class="pre">gates.py</span> <span class="pre">tidy</span></code> reads ETL only from <code class="docutils literal notranslate"><span class="pre">ETL_INC</span></code> and stops at
+<code class="docutils literal notranslate"><span class="pre">etl/expected.h</span></code> without it, and both example-program gates refuse to pick between two
+matching include trees, because a guess could compile the programs against the wrong
+headers. Point <code class="docutils literal notranslate"><span class="pre">ETL_INC</span></code> at the version <code class="docutils literal notranslate"><span class="pre">conandata.yml</span></code> pins and the same commands
+decide:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">ETL_VER</span><span class="o">=</span><span class="k">$(</span>sed<span class="w"> </span>-n<span class="w"> </span><span class="s1">&#39;s|.*&quot;etl/\([0-9.]*\)&quot;.*|\1|p&#39;</span><span class="w"> </span>conandata.yml<span class="k">)</span>
+<span class="nv">PKG_ID</span><span class="o">=</span><span class="k">$(</span>conan<span class="w"> </span>list<span class="w"> </span><span class="s2">&quot;etl/</span><span class="si">${</span><span class="nv">ETL_VER</span><span class="si">}</span><span class="s2">:*&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-oE<span class="w"> </span><span class="s1">&#39;[0-9a-f]{40}&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-1<span class="k">)</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">ETL_INC</span><span class="o">=</span><span class="s2">&quot;</span><span class="k">$(</span>conan<span class="w"> </span>cache<span class="w"> </span>path<span class="w"> </span><span class="s2">&quot;etl/</span><span class="si">${</span><span class="nv">ETL_VER</span><span class="si">}</span><span class="s2">:</span><span class="si">${</span><span class="nv">PKG_ID</span><span class="si">}</span><span class="s2">&quot;</span><span class="k">)</span><span class="s2">/include&quot;</span>
+python3<span class="w"> </span>.github/misc/gates.py<span class="w"> </span>tidy
+bash<span class="w"> </span>.github/project/ci.sh
+</pre></div>
+</div>
+<p>With it set, a local run compiles every example program and the tidy gate passes; without
+it, each gate says how many checks it did not run.</p>
 </section>
 <section id="one-machine-s-full-run-2026-12-09">
 <h2><span class="section-number">2.8. </span>One machine’s full run, 2026-12-09<a class="headerlink" href="#one-machine-s-full-run-2026-12-09" title="Link to this heading"></a></h2>

@@ -149,6 +149,24 @@ reports what it did not check instead of failing (``docsexamples_gate.py:51``,
 ``doxexamples_gate.py:281``); the difference is that a cloud run no longer lands in that
 state.
 
+A local machine can land in that state another way: a Conan cache that holds more than one
+ETL version. ``gates.py tidy`` reads ETL only from ``ETL_INC`` and stops at
+``etl/expected.h`` without it, and both example-program gates refuse to pick between two
+matching include trees, because a guess could compile the programs against the wrong
+headers. Point ``ETL_INC`` at the version ``conandata.yml`` pins and the same commands
+decide:
+
+.. code-block:: bash
+
+   ETL_VER=$(sed -n 's|.*"etl/\([0-9.]*\)".*|\1|p' conandata.yml)
+   PKG_ID=$(conan list "etl/${ETL_VER}:*" | grep -oE '[0-9a-f]{40}' | head -1)
+   export ETL_INC="$(conan cache path "etl/${ETL_VER}:${PKG_ID}")/include"
+   python3 .github/misc/gates.py tidy
+   bash .github/project/ci.sh
+
+With it set, a local run compiles every example program and the tidy gate passes; without
+it, each gate says how many checks it did not run.
+
 One machine's full run, 2026-12-09
 ----------------------------------
 

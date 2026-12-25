@@ -337,15 +337,15 @@ cannot report a failure: each declaration returns the builder itself, and the
 cell count multiplies the dimension sizes into an <code class="docutils literal notranslate"><span class="pre">std::int64_t</span></code> with no
 overflow check (<code class="docutils literal notranslate"><span class="pre">uniform_model.hpp:9</span></code>).</p>
 <p>The conformance check for a Bayesian pack reads the model the builder produces:
-each attribute must have an <code class="docutils literal notranslate"><span class="pre">alpha</span></code> array (<code class="docutils literal notranslate"><span class="pre">conformance.hpp:301</span></code>), carry a
-uniform alpha (<code class="docutils literal notranslate"><span class="pre">conformance.hpp:305</span></code>), declare <code class="docutils literal notranslate"><span class="pre">support</span></code>
-(<code class="docutils literal notranslate"><span class="pre">conformance.hpp:314</span></code>) with <code class="docutils literal notranslate"><span class="pre">conservative_index</span></code> zero (<code class="docutils literal notranslate"><span class="pre">conformance.hpp:320</span></code>),
-and answer index zero (<code class="docutils literal notranslate"><span class="pre">conformance.hpp:352</span></code>) with equal probabilities on an
-empty observation (<code class="docutils literal notranslate"><span class="pre">conformance.hpp:362</span></code>).</p>
+each attribute must have an <code class="docutils literal notranslate"><span class="pre">alpha</span></code> array (<code class="docutils literal notranslate"><span class="pre">conformance.hpp:309</span></code>), carry a
+uniform alpha (<code class="docutils literal notranslate"><span class="pre">conformance.hpp:313</span></code>), declare <code class="docutils literal notranslate"><span class="pre">support</span></code>
+(<code class="docutils literal notranslate"><span class="pre">conformance.hpp:322</span></code>) with <code class="docutils literal notranslate"><span class="pre">conservative_index</span></code> zero (<code class="docutils literal notranslate"><span class="pre">conformance.hpp:328</span></code>),
+and answer index zero (<code class="docutils literal notranslate"><span class="pre">conformance.hpp:360</span></code>) with equal probabilities on an
+empty observation (<code class="docutils literal notranslate"><span class="pre">conformance.hpp:370</span></code>).</p>
 <p>A report is only as wide as its checks. <code class="docutils literal notranslate"><span class="pre">ok()</span></code> is <code class="docutils literal notranslate"><span class="pre">failures.empty()</span></code> and
 ignores the <code class="docutils literal notranslate"><span class="pre">skipped</span></code> list (<code class="docutils literal notranslate"><span class="pre">conformance.hpp:92</span></code>), so a pack that does not
 provide a uniform model reports ok while none of those checks ran
-(<code class="docutils literal notranslate"><span class="pre">conformance.hpp:379</span></code>). Read the two lists, not the boolean.</p>
+(<code class="docutils literal notranslate"><span class="pre">conformance.hpp:387</span></code>). Read the two lists, not the boolean.</p>
 </section>
 <section id="the-file-on-disk">
 <h2><span class="section-number">2.6. </span>The file on disk<a class="headerlink" href="#the-file-on-disk" title="Link to this heading"></a></h2>

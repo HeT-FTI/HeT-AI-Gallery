@@ -158,16 +158,16 @@ cell count multiplies the dimension sizes into an ``std::int64_t`` with no
 overflow check (``uniform_model.hpp:9``).
 
 The conformance check for a Bayesian pack reads the model the builder produces:
-each attribute must have an ``alpha`` array (``conformance.hpp:301``), carry a
-uniform alpha (``conformance.hpp:305``), declare ``support``
-(``conformance.hpp:314``) with ``conservative_index`` zero (``conformance.hpp:320``),
-and answer index zero (``conformance.hpp:352``) with equal probabilities on an
-empty observation (``conformance.hpp:362``).
+each attribute must have an ``alpha`` array (``conformance.hpp:309``), carry a
+uniform alpha (``conformance.hpp:313``), declare ``support``
+(``conformance.hpp:322``) with ``conservative_index`` zero (``conformance.hpp:328``),
+and answer index zero (``conformance.hpp:360``) with equal probabilities on an
+empty observation (``conformance.hpp:370``).
 
 A report is only as wide as its checks. ``ok()`` is ``failures.empty()`` and
 ignores the ``skipped`` list (``conformance.hpp:92``), so a pack that does not
 provide a uniform model reports ok while none of those checks ran
-(``conformance.hpp:379``). Read the two lists, not the boolean.
+(``conformance.hpp:387``). Read the two lists, not the boolean.
 
 The file on disk
 ----------------

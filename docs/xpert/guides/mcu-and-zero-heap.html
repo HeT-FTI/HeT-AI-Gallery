@@ -561,16 +561,18 @@ reserve is a guess written down, not a measurement</p></td>
 determinism: no allocator symbol in the probe object, identical output across
 repeated evaluation. <code class="docutils literal notranslate"><span class="pre">interface-split-is-declared</span></code> covers why the rule path
 can be linked without the Bayesian one at all.</p>
-<p>This page does not claim the library has ever run on an MCU. It has not.
-<code class="docutils literal notranslate"><span class="pre">docs/evidence-matrix.md</span></code> says so in its own words — no board has run a pack,
-and every row that would need that evidence says “not measured” instead of
-borrowing a simulation. <code class="docutils literal notranslate"><span class="pre">docs/sphinx/source/evidence/mcu-soc.rst</span></code> opens by
-saying the project has no MCU or SoC hardware measurements. The cross-compile
+<p>This page does not claim the library meets any MCU budget. The one board result is the rule
+engine’s per-call latency from CI run 51541863127 (commit <code class="docutils literal notranslate"><span class="pre">c95a3ec</span></code>), on six boards; the
+Bayesian engine has never run on one, and no RAM, ROM or adoption figure exists.
+<code class="docutils literal notranslate"><span class="pre">docs/evidence-matrix.md</span></code> says so in its own words, and every row that would need more than
+that says “not measured” instead of borrowing a simulation.
+<code class="docutils literal notranslate"><span class="pre">docs/sphinx/source/evidence/mcu-soc.rst</span></code> opens by saying which hardware measurements the
+project has. The cross-compile
 job proves an archive of the right architecture comes out of the toolchain and
 nothing more; the Renode and QEMU scripts under <code class="docutils literal notranslate"><span class="pre">test_package/</span></code> exist and no
 workflow invokes either; the only path to a board is a transfer step gated on
-a branch name and a repository variable, and no result from it is committed
-here. The sizes above are host sizes, the budget is arithmetic, and the
+a branch name and a repository variable, and its report is a CI artifact, not a
+file committed here. The sizes above are host sizes, the budget is arithmetic, and the
 determinism check is two runs in one process.</p>
 </section>
 <section id="figure">

@@ -160,8 +160,10 @@
              
   <section id="mcu-and-soc-benchmark-status">
 <h1><span class="section-number">5. </span>MCU and SoC benchmark status<a class="headerlink" href="#mcu-and-soc-benchmark-status" title="Link to this heading"></a></h1>
-<p>The target split is not yet a performance claim. The project has no MCU or
-SoC hardware measurements for these cases. A simulator can check behaviour,
+<p>The target split is not yet a performance claim. The only hardware measurement is the rule
+engine’s per-call latency from CI run 51541863127 (commit <code class="docutils literal notranslate"><span class="pre">c95a3ec</span></code>), on two Cortex-M and
+four Linux boards; the report is a CI artifact and is not committed here, and there is no
+memory evidence. A simulator can check behaviour,
 but cannot supply the physical timing or memory evidence needed to decide
 whether a target meets its budget.</p>
 <section id="current-cases">

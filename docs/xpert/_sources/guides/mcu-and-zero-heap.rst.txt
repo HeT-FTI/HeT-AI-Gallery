@@ -176,16 +176,18 @@ determinism: no allocator symbol in the probe object, identical output across
 repeated evaluation. ``interface-split-is-declared`` covers why the rule path
 can be linked without the Bayesian one at all.
 
-This page does not claim the library has ever run on an MCU. It has not.
-``docs/evidence-matrix.md`` says so in its own words — no board has run a pack,
-and every row that would need that evidence says "not measured" instead of
-borrowing a simulation. ``docs/sphinx/source/evidence/mcu-soc.rst`` opens by
-saying the project has no MCU or SoC hardware measurements. The cross-compile
+This page does not claim the library meets any MCU budget. The one board result is the rule
+engine's per-call latency from CI run 51541863127 (commit ``c95a3ec``), on six boards; the
+Bayesian engine has never run on one, and no RAM, ROM or adoption figure exists.
+``docs/evidence-matrix.md`` says so in its own words, and every row that would need more than
+that says "not measured" instead of borrowing a simulation.
+``docs/sphinx/source/evidence/mcu-soc.rst`` opens by saying which hardware measurements the
+project has. The cross-compile
 job proves an archive of the right architecture comes out of the toolchain and
 nothing more; the Renode and QEMU scripts under ``test_package/`` exist and no
 workflow invokes either; the only path to a board is a transfer step gated on
-a branch name and a repository variable, and no result from it is committed
-here. The sizes above are host sizes, the budget is arithmetic, and the
+a branch name and a repository variable, and its report is a CI artifact, not a
+file committed here. The sizes above are host sizes, the budget is arithmetic, and the
 determinism check is two runs in one process.
 
 Figure

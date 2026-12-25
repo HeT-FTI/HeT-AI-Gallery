@@ -186,7 +186,7 @@ order of the values is therefore part of the decision, and
 builder writes it as zero (``uniform_model.hpp:168``), and the pack conformance
 check refuses a model that declares any other index, because the uniform
 fallback's argmax is ``support[0]`` and that value must be the conservative one
-(``conformance.hpp:321``). Inference never reads the field — the tie rule
+(``conformance.hpp:329``). Inference never reads the field — the tie rule
 decides — but the declaration is what stops the ordering from being an accident
 that a reordered category list could quietly reverse.
 

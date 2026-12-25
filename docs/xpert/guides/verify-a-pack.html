@@ -232,7 +232,7 @@ and say which sentence in this repository has no check behind it at all.</p>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/pack/conformance.hpp</span></code></p></td>
 <td><p>the two report entry points. <code class="docutils literal notranslate"><span class="pre">check_rule_pack</span></code> reads the manifest, then —
-only for a <code class="docutils literal notranslate"><span class="pre">Skeleton</span></code> pack (<code class="docutils literal notranslate"><span class="pre">conformance.hpp:171</span></code>) — enumerates the
+only for a <code class="docutils literal notranslate"><span class="pre">Skeleton</span></code> pack (<code class="docutils literal notranslate"><span class="pre">conformance.hpp:179</span></code>) — enumerates the
 decision table</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">xpert/pack/pack.hpp</span></code></p></td>
@@ -277,7 +277,7 @@ library rather than re-derived here:</p>
 <span class="linenos"> 9</span>
 <span class="linenos">10</span><span class="c1">/// One pack&#39;s three answers.  `manifest_claims` is printed beside them because it is the</span>
 <span class="linenos">11</span><span class="c1">/// only part of the conformance report a reference-aligned pack ever reaches: the fidelity</span>
-<span class="linenos">12</span><span class="c1">/// gate at `conformance.hpp:154` returns before the decision-table section, and the</span>
+<span class="linenos">12</span><span class="c1">/// gate at `conformance.hpp:162` returns before the decision-table section, and the</span>
 <span class="linenos">13</span><span class="c1">/// resulting report is indistinguishable from a fully checked one.</span>
 <span class="linenos">14</span><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Pack</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Verdict</span><span class="w"> </span><span class="n">rule_verdict</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="linenos">15</span><span class="w">    </span><span class="n">Verdict</span><span class="w"> </span><span class="n">v</span><span class="p">;</span>
