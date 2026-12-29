@@ -3,7 +3,7 @@ window.__GALLERY_DATA__ = {
     "title": "轻舟 · AI Gallery",
     "subtitle": "算法、模型与工程组件的统一入口",
     "eyebrow": "GALLERY INDEX",
-    "assetVersion": "193bbf283c97e823e73bfdcb492f1d7357b5a100",
+    "assetVersion": "d701334451578e6b4b09e6c0a4fa5802a0fb5992",
     "logo": "_static/pngs/logo.png",
     "brandMark": "轻",
     "repoUrl": "https://github.com/HeT-FTI/HeT-AI-Gallery",
